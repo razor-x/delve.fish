@@ -4,14 +4,14 @@ fish = "4"
 tombi = "1"
 
 [tasks.test]
-description = "Test"
-run = "true"
+description = "Run unit tests"
+run = 'for file in tests/unit/*.fish; do fish --no-config "$file" || exit 1; done'
 
 [tasks.lint]
 description = "Check"
 run = [
-  "fish --no-config -c 'fish_indent --check functions/*.fish completions/*.fish'",
-  "for file in functions/*.fish completions/*.fish; do fish --no-execute \"$file\" || exit 1; done",
+  "fish --no-config -c 'fish_indent --check functions/*.fish completions/*.fish tests/**.fish'",
+  "for file in functions/*.fish completions/*.fish tests/*.fish tests/unit/*.fish; do fish --no-execute \"$file\" || exit 1; done",
   "tombi lint",
   "tombi format --check",
 ]
@@ -19,6 +19,6 @@ run = [
 [tasks.format]
 description = "Format"
 run = [
-  "fish --no-config -c 'fish_indent --write functions/*.fish completions/*.fish'",
+  "fish --no-config -c 'fish_indent --write functions/*.fish completions/*.fish tests/**.fish'",
   "tombi format",
 ]

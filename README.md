@@ -177,11 +177,15 @@ Format code with
 $ mise run format
 ```
 
-Run tests with
+Run all unit tests or just the tests for one command:
 
 ```
 $ mise run test
+$ mise exec -- fish --no-config tests/unit/format.fish
 ```
+
+The unit tests use stand-ins for external tools. To try the real tools,
+use the [devel-world playground](devel-world/).
 
 ### Publishing
 
