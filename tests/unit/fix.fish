@@ -2,9 +2,17 @@ source (status dirname)/../helpers.fish; or exit 1
 
 functions --copy print_args ruff
 
+function golangci-lint
+    print_args $argv[1..2] (path extension $argv[3])
+    echo fixed >$argv[3]
+    return 1
+end
+
 test_filter_errors fix fixer
-@test 'fix requires a filename for Go' "$(invoke fix -e go)" = 'exit 2
-stderr: fix: fixing .go files requires a filename'
+set --local output (fix -e go <input 2>stderr)
+@test 'fix preserves the Go issue status' $status -eq 1
+@test 'fix writes only the corrected Go source to stdout' "$output" = fixed
+@test 'fix routes Go diagnostics to stderr' "$(string collect <stderr)" = 'run|--fix|.go'
 @test 'fix preserves spaces in filenames' "$(invoke fix 'my file.py')" = 'check|--fix|my file.py'
 @test 'fix accepts an extension override' "$(invoke fix --extension py input)" = 'check|--fix|input'
 @test 'fix reads Python from stdin' "$(invoke fix -e .py)" = 'check|--fix|--stdin-filename|tmp.py|-'

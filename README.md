@@ -39,11 +39,18 @@ lint python/unlinted.py
 ### `fix`
 
 Apply the linter's automatic fixes in place.
-Only CSS, JavaScript, JSX, TypeScript, TSX, Python, and Ruby support fixes from stdin.
+With stdin, `fix` prints the corrected source instead.
+PHP requires a filename.
 
 ```fish
 fix python/unlinted.py
+fix -e go < go/unlinted.go
 ```
+
+For Go stdin, `fix` runs `golangci-lint` on a single file in a temporary subdirectory of the current directory.
+Run it inside the module to resolve `internal` imports.
+`golangci-lint` can return status 1 even after applying fixes.
+Delve preserves that status and sends diagnostics to stderr.
 
 ### `check`
 

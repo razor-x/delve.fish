@@ -17,6 +17,23 @@ set --local issues (fix "$go" 2>&1)
 @test 'fix reports the redundant Go formatting call' (string match -q '*S1038*' $issues) $status -eq 0
 @test 'fix removes the redundant Go formatting call' (cmp -s devel-world/go/main.go "$go") $status -eq 0
 
+set --local fixtures (path resolve devel-world/go)
+pushd "$TMPDIR"; or exit 1
+fix -e go <"$fixtures/unlinted.go" >output 2>diagnostics
+@test 'fix preserves the Go lint status for stdin' $status -eq 1
+@test 'fix prints only corrected Go code' (cmp -s "$fixtures/main.go" output) $status -eq 0
+@test 'fix reports S1038 on stderr' (string match -q '*S1038*' <diagnostics) $status -eq 0
+fix -e go <"$fixtures/main.go" >output
+@test 'fix accepts clean Go stdin' $status -eq 0
+@test 'fix preserves clean Go code' (cmp -s "$fixtures/main.go" output) $status -eq 0
+echo 'linters: [' >.golangci.yml
+fix -e go <"$fixtures/main.go" >output 2>diagnostics
+@test 'fix returns the Go configuration error status' $status -eq 3
+@test 'fix reports the invalid Go configuration' (string match -q '*load config*' <diagnostics) $status -eq 0
+@test 'fix prints no source on Go configuration errors' ! -s output
+@test 'fix removes temporary Go files' (count .delve.*) -eq 0
+popd
+
 set --local php "$TMPDIR/unlinted.php"
 cp devel-world/php/unlinted.php "$php"; or exit 1
 fix "$php" >/dev/null

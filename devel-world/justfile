@@ -19,17 +19,15 @@ fix:
     -fix typescript/unlinted.ts
     -fix typescript/react/unlinted.tsx
 
-# TODO
-# fix_stdin:
-#     -cat css/unlinted.css | fix -e css
-#     -cat graphql/unlinted.graphql | fix -e graphql
-#     -cat javascript/unlinted.js | fix -e js
-#     -cat javascript/react/unlinted.jsx | fix -e jsx
-#     -cat php/unlinted.php | fix -e php
-#     -cat python/unlinted.py | fix -e py
-#     -cat ruby/unlinted.rb | fix -e rb
-#     -cat typescript/unlinted.ts | fix -e ts
-#     -cat typescript/react/unlinted.tsx | fix -e tsx
+fix_stdin:
+    -fix -e css < css/unlinted.css
+    -fix -e go < go/unlinted.go
+    -fix -e js < javascript/unlinted.js
+    -fix -e jsx < javascript/react/unlinted.jsx
+    -fix -e py < python/unlinted.py
+    -fix -e rb < ruby/unlinted.rb
+    -fix -e ts < typescript/unlinted.ts
+    -fix -e tsx < typescript/react/unlinted.tsx
 
 format:
     format c/unformatted.c
