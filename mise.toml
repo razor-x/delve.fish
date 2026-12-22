@@ -8,7 +8,7 @@ tombi = "1"
 bun = "1"
 clj-kondo = "2026"
 "conda:lua" = { version = "5", os = ["linux", "macos"] }
-"conda:php" = { version = "8", os = ["linux", "macos"] }
+"conda:php" = { version = "8", os = ["linux"] }
 "conda:zsh" = { version = "5", os = ["linux", "macos"] }
 deno = "2"
 "gem:pry" = "0"
