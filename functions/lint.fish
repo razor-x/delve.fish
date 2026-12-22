@@ -114,6 +114,13 @@ function lint \
             else
                 set --append cmd --stdin-file-path="tmp.$extension"
             end
+        case .toml
+            set --function cmd tombi lint
+            if $read_from_file
+                set --append cmd "$file"
+            else
+                set --append cmd -
+            end
         case .lua
             set --function cmd selene
             if $read_from_file

@@ -17,6 +17,7 @@ function __fish_complete_lint_files
         "$token"*.jsonc \
         "$token"*.css \
         "$token"*.graphql \
+        "$token"*.toml \
         "$token"*.lua \
         "$token"*.php \
         "$token"*.py \
@@ -44,6 +45,7 @@ function __fish_complete_lint_extensions
         jsonc 'JSON with Comments' \
         css CSS \
         graphql GraphQL \
+        toml TOML \
         lua Lua \
         php PHP \
         py Python \

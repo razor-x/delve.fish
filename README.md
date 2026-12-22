@@ -117,6 +117,7 @@ serve --listen 127.0.0.1:8080
 | `.py` | `ruff` | `ruff` | `ruff` | `pyright` | - | `python` | `bpython` |
 | `.rb` | `rubocop` | `rubocop` | `rubocop` | - | - | `ruby` | `pry` |
 | `.sh` | `shfmt` | `shellcheck` | - | - | - | `bash` | `sh` |
+| `.toml` | `tombi` | `tombi` | - | - | - | - | - |
 | `.ts` | `biome` | `biome` | `biome` | `tsc` | `bun` | `bun` | `deno` |
 | `.tsx` | `biome` | `biome` | `biome` | `tsc` | `bun` | `bun` | - |
 | `.yaml`, `.yml` | `yq` | - | - | - | - | - | - |
@@ -177,15 +178,18 @@ Format code with
 $ mise run format
 ```
 
-Run all [Fishtape](https://github.com/jorgebucaran/fishtape) unit tests or just the tests for one command:
+Run all [Fishtape](https://github.com/jorgebucaran/fishtape) tests,
+one suite, or a single file:
 
 ```
 $ mise run test
+$ mise run test:unit
+$ mise run test:integration
 $ mise run test tests/unit/format.fish
 ```
 
-The unit tests use stand-ins for external tools. To try the real tools,
-use the [devel-world playground](devel-world/).
+Unit tests use stand-ins for external tools.
+Integration tests run real tools on [devel-world](devel-world/) examples.
 
 ### Publishing
 

@@ -132,6 +132,13 @@ function format \
             else
                 set --append cmd -
             end
+        case .toml
+            set --function cmd tombi format
+            if $read_from_file
+                set --append cmd "$file"
+            else
+                set --append cmd -
+            end
         case .yaml .yml
             set --function cmd yq --prettyPrint
             if $read_from_file
