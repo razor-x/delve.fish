@@ -1,105 +1,20 @@
-# Project Skeleton
+# delve.fish
 
-[![GitHub Actions](https://github.com/makenew/project/actions/workflows/check.yml/badge.svg)](https://github.com/makenew/project/actions/workflows/check.yml)
+[![GitHub Actions](https://github.com/razor-x/delve.fish/actions/workflows/check.yml/badge.svg)](https://github.com/razor-x/delve.fish/actions/workflows/check.yml)
 
-Skeleton for a software project.
+I am Delver. I know how format, lint, fix, check, compile, run all the code.
 
 ## Description
 
-<!-- makenew:start -->
-
-Bootstrap a new project in less than a minute.
-
-### Features
-
-- Manage development tools and run tasks with [mise].
-- Spec-driven development with [OpenSpec].
-- Linting and code formatting with [Biome] and [Tombi].
-- Automated version management with [semantic-release][feature-semantic-release].
-- Continuous checks and tests with [GitHub Actions].
-- Consistent coding with [EditorConfig].
-- Start coding instantly with [GitHub Codespaces].
-
-[Biome]: https://biomejs.dev/
-[EditorConfig]: https://editorconfig.org/
-[GitHub Actions]: https://github.com/features/actions
-[GitHub Codespaces]: https://github.com/features/codespaces
-[OpenSpec]: https://github.com/Fission-AI/OpenSpec
-[Tombi]: https://tombi-toml.github.io/tombi/
-[feature-semantic-release]: https://semantic-release.gitbook.io/semantic-release/
-
-### Bootstrapping a New Project
-
-You will need [mise].
-
-1. Create an empty (**non-initialized**) repository on GitHub.
-1. Clone the main branch of this repository with
-
-   ```
-   $ git clone --single-branch https://github.com/makenew/project.git new-project
-   $ cd new-project
-   ```
-
-   Optionally, reset to the latest [release] with
-
-   ```
-   $ git reset --hard <version-tag>
-   ```
-1. Run
-
-   ```
-   $ ./makenew.sh
-   ```
-
-   This will replace the boilerplate, delete itself,
-   remove the git remote, remove upstream tags,
-   and stage changes for commit.
-1. Install the development dependencies and configure [OpenSpec] with
-
-   ```
-   $ mise trust
-   $ mise install
-   $ openspec init
-   ```
-1. Review, commit, and push the changes to GitHub with
-
-   ```
-   $ git add --update
-   $ git diff --cached
-   $ git commit -m "Replace makenew boilerplate"
-   $ git remote add origin git@github.com:<user>/<new-project>.git
-   $ git push -u origin main
-   ```
-
-[release]: https://github.com/makenew/project/releases
-
-### Updating from this skeleton
-
-If you want to pull in future updates from this skeleton,
-you can fetch and merge in changes from this repository.
-
-Add this as a new remote with
-
-```
-$ git remote add upstream git@github.com:makenew/project.git
-```
-
-You can then fetch and merge changes with
-
-```
-$ git fetch --no-tags upstream
-$ git merge upstream/main
-```
-
-<!-- makenew:end -->
+TODO
 
 ## Development and Testing
 
 ### Quickstart
 
 ```
-$ git clone https://github.com/makenew/project.git
-$ cd project
+$ git clone https://github.com/razor-x/delve.fish.git
+$ cd delve.fish
 $ mise trust
 $ mise install
 ```
@@ -117,10 +32,10 @@ The [source code] is hosted on GitHub.
 Clone the project with
 
 ```
-$ git clone https://github.com/makenew/project.git
+$ git clone https://github.com/razor-x/delve.fish.git
 ```
 
-[source code]: https://github.com/makenew/project
+[source code]: https://github.com/razor-x/delve.fish
 
 ### Requirements
 
@@ -189,7 +104,7 @@ $ gh workflow run version.yml --raw-field version=<version>
 ```
 
 [GitHub CLI]: https://cli.github.com/
-[version workflow_dispatch on GitHub Actions]: https://github.com/makenew/project/actions?query=workflow%3Aversion
+[version workflow_dispatch on GitHub Actions]: https://github.com/razor-x/delve.fish/actions?query=workflow%3Aversion
 
 ## GitHub Actions
 
@@ -216,7 +131,7 @@ Please submit and comment on bug reports and feature requests.
 
 To submit a patch:
 
-1. Fork it (<https://github.com/makenew/project/fork>).
+1. Fork it (<https://github.com/razor-x/delve.fish/fork>).
 1. Create your feature branch (`git checkout -b my-new-feature`).
 1. Make changes.
 1. Commit your changes (`git commit -am 'Add some feature'`).
