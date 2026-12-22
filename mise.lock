@@ -1779,6 +1779,12 @@ aube = { path = ".mise/locks/npm-pyright/1.1.414", digest = "sha256:69cd62e5613c
 backend = "npm:pyright"
 specifiers = ["1"]
 
+[[tools."npm:typescript"]]
+version = "5.9.3"
+aube = { path = ".mise/locks/npm-typescript/5.9.3", digest = "sha256:83466b7cc7acaadb8d809eccb210549417ef845c57d6d20481f6f935bdf99f30" }
+backend = "npm:typescript"
+specifiers = ["5"]
+
 [[tools."pipx:bpython"]]
 version = "0.26"
 backend = "pipx:bpython"

@@ -8,6 +8,8 @@ function test_check --argument-names fixture diagnostic code
 end
 
 test_check devel-world/python/unchecked.py reportAssignmentType 1
+test_check devel-world/typescript/unchecked.ts TS2322 2
+test_check devel-world/typescript/react/unchecked.tsx TS2741 2
 
 test_check devel-world/php/unchecked.php null-operand 1
 set --local output (check -e php <devel-world/php/unchecked.php 2>&1)
