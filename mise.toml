@@ -8,6 +8,7 @@ tombi = "1"
 "conda:lua" = { version = "5", os = ["linux", "macos"] }
 "conda:zsh" = { version = "5", os = ["linux", "macos"] }
 "github:Kampfkarren/selene" = "0"
+ruff = "0"
 shellcheck = "0"
 shfmt = "3"
 stylua = "2"

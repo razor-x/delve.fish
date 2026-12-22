@@ -14,6 +14,8 @@ test_rewrite format devel-world/lua/unformatted.lua 'function hello_world()
 	print("Hello, World!")
 end'
 
+test_rewrite format devel-world/python/unformatted.py "$(string collect <devel-world/python/lib.py)"
+
 test_rewrite format devel-world/toml/unformatted.toml 'hello = "World"'
 
 for lang in javascript typescript

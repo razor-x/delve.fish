@@ -4,6 +4,8 @@ for fixture in devel-world/{javascript,typescript}/{,react/}unlinted.*
     test_rewrite fix $fixture "$(string replace '!!x' x <$fixture)"
 end
 
+test_rewrite fix devel-world/python/unlinted.py "$(tail -n +2 devel-world/python/unlinted.py)"
+
 set --local css "$TMPDIR/unlinted.css"
 cp devel-world/css/unlinted.css "$css"; or exit 1
 set --local diagnostics (fix "$css" 2>&1)
