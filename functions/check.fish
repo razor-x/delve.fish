@@ -64,11 +64,18 @@ function check \
 
     set --function stdin_extensions \
         .c \
+        .go \
         .php
 
     if $use_stdin; and not contains "$extension" $stdin_extensions
         echo "check: checking $extension files requires a filename" >&2
         return 2
+    end
+
+    if $use_stdin; and test "$extension" = .go
+        set --function tmp_dir (mktemp -d ./.delve.XXXXXXXXXX)
+        or return
+        set --function file "$tmp_dir/stdin.go"
     end
 
     switch "$extension"
@@ -99,6 +106,14 @@ function check \
         case '*'
             echo "check: no checker available for $extension files" >&2
             return 2
+    end
+
+    if set --query --function tmp_dir
+        cat >"$file"; and $cmd
+        set --function result $status
+        rm -f -- "$file"
+        rmdir -- "$tmp_dir"
+        return $result
     end
 
     $cmd

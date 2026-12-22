@@ -9,9 +9,12 @@ end
 
 function test_check_stdin --argument-names fixture diagnostic code
     set --local ext (path extension $fixture)
+    set fixture (path resolve "$fixture")
+    pushd "$TMPDIR"; or exit 1
     set --local output (cat "$fixture" | check -e $ext 2>&1)
     @test "check rejects $ext stdin with $diagnostic" $status -eq $code
     @test "check reports $diagnostic for $ext stdin" (string match --quiet "*$diagnostic*" $output) $status -eq 0
+    popd
 end
 
 begin
@@ -26,6 +29,16 @@ begin
 end
 
 test_check devel-world/go/unchecked.go 'cannot use "not an int"' 1
+test_check_stdin devel-world/go/unchecked.go 'cannot use "not an int"' 1
+mkdir -p "$TMPDIR/demo/internal/value"; or exit 1
+pushd "$TMPDIR/demo"; or exit 1
+echo 'module example.org/demo' >go.mod
+echo 'package value; const N = 42' >internal/value/value.go
+set --local go_source 'package main; import "example.org/demo/internal/value"; var N = value.N'
+@test 'check resolves internal Go imports in the current module' (echo "$go_source" | check -e go) $status -eq 0
+@test 'check removes its temporary Go directory' (count .delve.*) -eq 0
+popd
+
 test_check devel-world/python/unchecked.py reportAssignmentType 1
 test_check devel-world/typescript/unchecked.ts TS2322 2
 test_check devel-world/typescript/react/unchecked.tsx TS2741 2

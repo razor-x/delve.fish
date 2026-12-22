@@ -50,6 +50,8 @@ fix python/unlinted.py
 Run a static analyzer or type checker.
 For C on stdin, `clang-check` looks for quoted headers in the current directory.
 Pass a filename to use the project's compilation database.
+For Go, `check` runs `go vet` on a single file in a temporary subdirectory of the current directory.
+Run it inside the module so Go can resolve `internal` imports.
 PHP also supports stdin.
 
 ```fish
