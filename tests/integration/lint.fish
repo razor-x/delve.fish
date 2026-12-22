@@ -1,17 +1,30 @@
-set --prepend fish_function_path (path resolve functions)
+source (status dirname)/../integration.fish; or exit 1
 
-set --local fixture devel-world/toml/unlinted.toml
-set --local file "$TMPDIR/unlinted.toml"
-cp "$fixture" "$file"; or exit 1
+test_lint devel-world/shell/unlinted.sh SC2154 1
+test_lint devel-world/shell/unlinted.sh SC2154 1 .bash
+test_lint devel-world/shell/unlinted.zsh SC1071 1
 
-set --local diagnostics (lint "$file" 2>&1)
-@test 'lint rejects a TOML file with a duplicate key' $status -eq 1
-@test 'lint identifies the duplicate TOML key in the file' (string match --quiet '*duplicate key: hello*' $diagnostics) $status -eq 0
-@test 'lint leaves the TOML file unchanged' (cmp -s "$fixture" "$file") $status -eq 0
+test_lint devel-world/clojure/unlinted.clj 'inline def' 2
+test_lint devel-world/fish/unlinted.fish 'Missing end' 127
+test_lint devel-world/go/unlinted.go S1038 1
+test_lint devel-world/lua/unlinted.lua unused_variable 1
+test_lint devel-world/php/unlinted.php block-statement 0
+test_lint devel-world/python/unlinted.py F401 1
+test_lint devel-world/ruby/unlinted.rb Lint/UselessAssignment 1
 
-set diagnostics (lint -e toml <"$file" 2>&1)
-@test 'lint rejects duplicate TOML keys on stdin' $status -eq 1
-@test 'lint identifies the duplicate TOML key on stdin' (string match --quiet '*duplicate key: hello*' $diagnostics) $status -eq 0
-
+test_lint devel-world/toml/unlinted.toml 'duplicate key: hello' 1
 @test 'lint accepts valid TOML files' (lint devel-world/toml/unformatted.toml) $status -eq 0
 @test 'lint accepts valid TOML on stdin' (lint -e toml <devel-world/toml/unformatted.toml) $status -eq 0
+
+for fixture in devel-world/{javascript,typescript}/{,react/}unlinted.*
+    test_lint $fixture noExtraBooleanCast 0
+end
+for ext in .json .jsonc
+    test_lint devel-world/json/unlinted.json noDuplicateObjectKeys 1 $ext
+end
+test_lint devel-world/css/unlinted.css noUnknownProperty 1
+test_lint devel-world/graphql/unlinted.graphql useGraphqlNamedOperations 1
+
+# TODO: Re-enable this assertion when Biome accepts clean stdin.
+@echo 'SKIP lint accepts clean JavaScript on stdin'
+# @test 'lint accepts clean JavaScript on stdin' (lint -e js <devel-world/javascript/main.js >/dev/null) $status -eq 0

@@ -1,13 +1,64 @@
-set --prepend fish_function_path (path resolve functions)
+source (status dirname)/../integration.fish; or exit 1
 
-set --local fixture devel-world/toml/unformatted.toml
-set --local file "$TMPDIR/unformatted.toml"
-cp "$fixture" "$file"; or exit 1
+for ext in .sh .bash .zsh
+    test_rewrite format devel-world/shell/unformatted.sh 'hello_world() {
+	echo "Hello, World!"
+}' $ext
+end
 
-set --local formatted (format -e toml <"$file")
-@test 'format accepts TOML on stdin' $status -eq 0
-@test 'format writes formatted TOML to stdout' "$formatted" = 'hello = "World"'
-@test 'format leaves the TOML input unchanged in stdin mode' (cmp -s "$fixture" "$file") $status -eq 0
+test_rewrite format devel-world/c/unformatted.c "$(string collect <devel-world/c/main.c)"
 
-@test 'format accepts a TOML file' (format "$file") $status -eq 0
-@test 'format rewrites TOML in place' "$(string collect <"$file")" = 'hello = "World"'
+test_rewrite format devel-world/clojure/unformatted.clj '(def
+  hello_world
+  (println "Hello, World!"))'
+
+test_rewrite format devel-world/fish/unformatted.fish 'function hello_world
+    echo "Hello, World!"
+end'
+
+test_rewrite format devel-world/go/unformatted.go "$(string collect <devel-world/go/main.go)"
+
+test_rewrite format devel-world/lua/unformatted.lua 'function hello_world()
+	print("Hello, World!")
+end'
+
+test_rewrite format devel-world/markdown/unformatted.md '# Hello, World!'
+
+test_rewrite format devel-world/php/unformatted.php "$(string collect <devel-world/php/lib.php)"
+test_rewrite format devel-world/python/unformatted.py "$(string collect <devel-world/python/lib.py)"
+
+test_rewrite format devel-world/ruby/unformatted.rb "$(string collect <devel-world/ruby/lib.rb)"
+
+test_rewrite format devel-world/toml/unformatted.toml 'hello = "World"'
+
+for lang in javascript typescript
+    set --local ext (string sub --length 1 $lang)s
+    test_rewrite format devel-world/$lang/unformatted.$ext "$(string collect <devel-world/$lang/lib.$ext)"
+    set --local jsx devel-world/$lang/react/unformatted.{$ext}x
+    test_rewrite format $jsx "$(string replace '<App/>' '<App />' <$jsx)"
+end
+
+for ext in .yaml .yml
+    test_rewrite format devel-world/yaml/unformatted.yaml '---
+hello: World' $ext
+end
+
+for ext in .json .jsonc
+    test_rewrite format devel-world/json/unformatted.json '{ "hello": "world" }' $ext
+end
+
+test_rewrite format devel-world/css/unformatted.css 'body {
+  color: white;
+}'
+test_rewrite format devel-world/graphql/unformatted.graphql 'query Hello {
+  world
+}'
+test_rewrite format devel-world/html/unformatted.html '<!doctype html>
+<html>
+  <head>
+    <title>Hello, World!</title>
+  </head>
+  <body>
+    <h1>Hello, World!</h1>
+  </body>
+</html>'
