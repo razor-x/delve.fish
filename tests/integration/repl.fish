@@ -11,3 +11,5 @@ test_repl sh 'printf "%s, %s!" Hello World'
 test_repl zsh 'echo Hello, World\!'
 test_repl fish 'echo Hello, World!'
 test_repl devel-world/fish/lib.fish hello_world
+test_repl lua 'print("Hello, " .. "World!")'
+test_repl devel-world/lua/lib.lua 'hello_world()'
