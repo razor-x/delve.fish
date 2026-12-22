@@ -5,6 +5,7 @@ fish = "4"
 tombi = "1"
 
 [task_templates.integration.tools]
+"conda:zsh" = { version = "5", os = ["linux", "macos"] }
 shellcheck = "0"
 shfmt = "3"
 

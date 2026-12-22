@@ -16,3 +16,4 @@ end
 test_run devel-world/fish/main.fish
 test_run devel-world/shell/main.sh
 test_run devel-world/shell/main.sh .bash
+test_run devel-world/shell/main.zsh

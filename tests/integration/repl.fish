@@ -8,5 +8,6 @@ end
 
 test_repl bash 'printf "%s, %s!" Hello World'
 test_repl sh 'printf "%s, %s!" Hello World'
+test_repl zsh 'echo Hello, World\!'
 test_repl fish 'echo Hello, World!'
 test_repl devel-world/fish/lib.fish hello_world
