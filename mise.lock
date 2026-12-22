@@ -762,6 +762,10 @@ checksum = "sha256:06c2a60f3474812965c3f6bfe86fa4cf96dc8fc21ba3975b7fd90e104f779
 url = "https://conda.anaconda.org/conda-forge/linux-64/cyrus-sasl-2.1.28-h932d562_3.conda"
 checksum = "sha256:709c72af808cc3251a2a002b7f7a7082eaaf93649f432b6f23a344cbcf399e3b"
 
+[conda-packages.linux-x64-baseline."gdbm-1.18-h0a1914f_2@5ccb58a007fe5626d5765256a0c18b6f"]
+url = "https://conda.anaconda.org/conda-forge/linux-64/gdbm-1.18-h0a1914f_2.tar.bz2"
+checksum = "sha256:8b9606dc896bd9262d09ab2ef1cb55c4ee43f352473209b58b37a9289dd7b00c"
+
 [conda-packages.linux-x64-baseline."gmp-6.3.0-hfd2156b_3@5ccb58a007fe5626d5765256a0c18b6f"]
 url = "https://conda.anaconda.org/conda-forge/linux-64/gmp-6.3.0-hfd2156b_3.conda"
 checksum = "sha256:f36c336efc874f346a53a9011f67e997f9faac505562cc18c13b6d399cfe61c7"
@@ -790,6 +794,10 @@ checksum = "sha256:88d3bdc12db7b95dfd5eff2cbe100b46e570633c222b6223e377320c62422
 url = "https://conda.anaconda.org/conda-forge/linux-64/ld_impl_linux-64-2.46.1-bootstrap_ha15bf96_3.conda"
 checksum = "sha256:c3111ef2fcc5372d3c9fc36116f571107f7cd5de94a0f443a803fc037a5aeea7"
 
+[conda-packages.linux-x64-baseline."libcap-2.78-h084b8d7_1@5ccb58a007fe5626d5765256a0c18b6f"]
+url = "https://conda.anaconda.org/conda-forge/linux-64/libcap-2.78-h084b8d7_1.conda"
+checksum = "sha256:8cb25174d6b6fac95d31e86cfe41faffc8ee9dacbf2bfd22e6c23377e8f338c1"
+
 [conda-packages.linux-x64-baseline."libclang-cpp23.1-23.1.7-default_h4751824_0@5ccb58a007fe5626d5765256a0c18b6f"]
 url = "https://conda.anaconda.org/conda-forge/linux-64/libclang-cpp23.1-23.1.7-default_h4751824_0.conda"
 checksum = "sha256:9b718f199dd974eb161ddb821f60ccc16a53aca074a8789361b51dcfa676fa21"
@@ -813,6 +821,10 @@ checksum = "sha256:95d27d2942f5fc6e381bfd5e3113476aa67e92a79f74c482685fb423cc114
 [conda-packages.linux-x64-baseline."libgcc-devel_linux-64-16.2.0-he3ce08f_108@18d15a582b33db35de5b9b2165de46b2"]
 url = "https://conda.anaconda.org/conda-forge/noarch/libgcc-devel_linux-64-16.2.0-he3ce08f_108.conda"
 checksum = "sha256:05da5d4cb10fda2b6e4d3d41f21f6fa582cdeed28da12e336af42cbd4c74ace6"
+
+[conda-packages.linux-x64-baseline."libgcc-ng-16.2.0-h69a702a_8@5ccb58a007fe5626d5765256a0c18b6f"]
+url = "https://conda.anaconda.org/conda-forge/linux-64/libgcc-ng-16.2.0-h69a702a_8.conda"
+checksum = "sha256:d45c4de71f45a5b423c642c2e3ab0aea1d60979e8c0b18c89b93fa26d69df0ea"
 
 [conda-packages.linux-x64-baseline."libgomp-16.2.0-he0feb66_8@5ccb58a007fe5626d5765256a0c18b6f"]
 url = "https://conda.anaconda.org/conda-forge/linux-64/libgomp-16.2.0-he0feb66_8.conda"
@@ -1222,6 +1234,10 @@ checksum = "sha256:06c2a60f3474812965c3f6bfe86fa4cf96dc8fc21ba3975b7fd90e104f779
 url = "https://conda.anaconda.org/conda-forge/linux-64/cyrus-sasl-2.1.28-h932d562_3.conda"
 checksum = "sha256:709c72af808cc3251a2a002b7f7a7082eaaf93649f432b6f23a344cbcf399e3b"
 
+[conda-packages.linux-x64-musl-baseline."gdbm-1.18-h0a1914f_2@5ccb58a007fe5626d5765256a0c18b6f"]
+url = "https://conda.anaconda.org/conda-forge/linux-64/gdbm-1.18-h0a1914f_2.tar.bz2"
+checksum = "sha256:8b9606dc896bd9262d09ab2ef1cb55c4ee43f352473209b58b37a9289dd7b00c"
+
 [conda-packages.linux-x64-musl-baseline."gmp-6.3.0-hfd2156b_3@5ccb58a007fe5626d5765256a0c18b6f"]
 url = "https://conda.anaconda.org/conda-forge/linux-64/gmp-6.3.0-hfd2156b_3.conda"
 checksum = "sha256:f36c336efc874f346a53a9011f67e997f9faac505562cc18c13b6d399cfe61c7"
@@ -1250,6 +1266,10 @@ checksum = "sha256:88d3bdc12db7b95dfd5eff2cbe100b46e570633c222b6223e377320c62422
 url = "https://conda.anaconda.org/conda-forge/linux-64/ld_impl_linux-64-2.46.1-bootstrap_ha15bf96_3.conda"
 checksum = "sha256:c3111ef2fcc5372d3c9fc36116f571107f7cd5de94a0f443a803fc037a5aeea7"
 
+[conda-packages.linux-x64-musl-baseline."libcap-2.78-h084b8d7_1@5ccb58a007fe5626d5765256a0c18b6f"]
+url = "https://conda.anaconda.org/conda-forge/linux-64/libcap-2.78-h084b8d7_1.conda"
+checksum = "sha256:8cb25174d6b6fac95d31e86cfe41faffc8ee9dacbf2bfd22e6c23377e8f338c1"
+
 [conda-packages.linux-x64-musl-baseline."libclang-cpp23.1-23.1.7-default_h4751824_0@5ccb58a007fe5626d5765256a0c18b6f"]
 url = "https://conda.anaconda.org/conda-forge/linux-64/libclang-cpp23.1-23.1.7-default_h4751824_0.conda"
 checksum = "sha256:9b718f199dd974eb161ddb821f60ccc16a53aca074a8789361b51dcfa676fa21"
@@ -1273,6 +1293,10 @@ checksum = "sha256:95d27d2942f5fc6e381bfd5e3113476aa67e92a79f74c482685fb423cc114
 [conda-packages.linux-x64-musl-baseline."libgcc-devel_linux-64-16.2.0-he3ce08f_108@18d15a582b33db35de5b9b2165de46b2"]
 url = "https://conda.anaconda.org/conda-forge/noarch/libgcc-devel_linux-64-16.2.0-he3ce08f_108.conda"
 checksum = "sha256:05da5d4cb10fda2b6e4d3d41f21f6fa582cdeed28da12e336af42cbd4c74ace6"
+
+[conda-packages.linux-x64-musl-baseline."libgcc-ng-16.2.0-h69a702a_8@5ccb58a007fe5626d5765256a0c18b6f"]
+url = "https://conda.anaconda.org/conda-forge/linux-64/libgcc-ng-16.2.0-h69a702a_8.conda"
+checksum = "sha256:d45c4de71f45a5b423c642c2e3ab0aea1d60979e8c0b18c89b93fa26d69df0ea"
 
 [conda-packages.linux-x64-musl-baseline."libgomp-16.2.0-he0feb66_8@5ccb58a007fe5626d5765256a0c18b6f"]
 url = "https://conda.anaconda.org/conda-forge/linux-64/libgomp-16.2.0-he0feb66_8.conda"
@@ -1686,6 +1710,10 @@ checksum = "sha256:045e62838ec78ad75974552ebeeccbee5a4a843272da47c7a67e99fd9cc25
 url = "https://conda.anaconda.org/conda-forge/osx-64/zstd-1.6.0-h7710f1d_0.conda"
 checksum = "sha256:d56bf285212f994bd5a5dada92a97a417b4f8c5effdf0e4039c54ad6d57b6b06"
 
+[conda-packages.macos-x64-baseline."bzip2-1.0.8-h374f1ed_10@981feda30d3822e8472ce1f0b2a75abb"]
+url = "https://conda.anaconda.org/conda-forge/osx-64/bzip2-1.0.8-h374f1ed_10.conda"
+checksum = "sha256:4ed83961876dc8844a6f0df49c07b408efbaea275ffb0b37133e24c006990b3a"
+
 [conda-packages.macos-x64-baseline."ca-certificates-2026.11.20-hbd8a1cb_0@18d15a582b33db35de5b9b2165de46b2"]
 url = "https://conda.anaconda.org/conda-forge/noarch/ca-certificates-2026.11.20-hbd8a1cb_0.conda"
 checksum = "sha256:8c104262bf331b14478e36c6cedd63b558d4b7ff96f218742a91878353edeed1"
@@ -1733,6 +1761,10 @@ checksum = "sha256:ebda6fd2e4c1c0d33ace28c4ed37a608ae468091c6f65fcb62ff0cacc45cb
 [conda-packages.macos-x64-baseline."compiler-rt_osx-64-23.1.7-h694c41f_1@18d15a582b33db35de5b9b2165de46b2"]
 url = "https://conda.anaconda.org/conda-forge/noarch/compiler-rt_osx-64-23.1.7-h694c41f_1.conda"
 checksum = "sha256:430f44ec6a90885311a33a2edb72a41dfb88dd208f24424fe2bff6bc2a78f400"
+
+[conda-packages.macos-x64-baseline."gdbm-1.18-h8a0c380_2@981feda30d3822e8472ce1f0b2a75abb"]
+url = "https://conda.anaconda.org/conda-forge/osx-64/gdbm-1.18-h8a0c380_2.tar.bz2"
+checksum = "sha256:babcb995c2771c5f7ea6b4dea92556fa211b06674669d8d14e5e5513ad8fcba9"
 
 [conda-packages.macos-x64-baseline."icu-79.1-py314h75928e5_0@981feda30d3822e8472ce1f0b2a75abb"]
 url = "https://conda.anaconda.org/conda-forge/osx-64/icu-79.1-py314h75928e5_0.conda"
@@ -1810,6 +1842,14 @@ checksum = "sha256:12c1d676b9a0e8109b576672519312c5428308f3f3d7706f8717e2f536d5d
 url = "https://conda.anaconda.org/conda-forge/osx-64/openssl-4.1.1-hcf23c39_0.conda"
 checksum = "sha256:7f11bd831882c7e82fa80319803db6cf2999c54defda2f347a0c1c5bfadb8727"
 
+[conda-packages.macos-x64-baseline."pcre2-10.49-h31793e3_0@981feda30d3822e8472ce1f0b2a75abb"]
+url = "https://conda.anaconda.org/conda-forge/osx-64/pcre2-10.49-h31793e3_0.conda"
+checksum = "sha256:2937e932b0de85d38990dd10fa163a8b9c0ae552310c89f27252afcd34115d63"
+
+[conda-packages.macos-x64-baseline."readline-8.3-h79c474b_2@981feda30d3822e8472ce1f0b2a75abb"]
+url = "https://conda.anaconda.org/conda-forge/osx-64/readline-8.3-h79c474b_2.conda"
+checksum = "sha256:4ddda328e3aa998b1d7909880f9064c679935edf3089ec087d6ca1e1db323342"
+
 [conda-packages.macos-x64-baseline."sigtool-codesign-0.1.3-h52da363_2@981feda30d3822e8472ce1f0b2a75abb"]
 url = "https://conda.anaconda.org/conda-forge/osx-64/sigtool-codesign-0.1.3-h52da363_2.conda"
 checksum = "sha256:5bbf88e8e0534cd76dce7e78723fbb5c06d9d769239837fb48aaf1407b1f9515"
@@ -1845,7 +1885,19 @@ url = "https://github.com/biomejs/biome/releases/download/%40biomejs/biome%402.6
 url_api = "https://api.github.com/repos/biomejs/biome/releases/assets/870454254"
 provenance = "github-attestations"
 
+[tools.biome."platforms.linux-x64-baseline"]
+checksum = "sha256:c94c3ec02725db5bbeef2904990238f0321e8ba7c6a9f98b94f294719b0d3173"
+url = "https://github.com/biomejs/biome/releases/download/%40biomejs/biome%402.6.11/biome-linux-x64"
+url_api = "https://api.github.com/repos/biomejs/biome/releases/assets/870454254"
+provenance = "github-attestations"
+
 [tools.biome."platforms.linux-x64-musl"]
+checksum = "sha256:c94c3ec02725db5bbeef2904990238f0321e8ba7c6a9f98b94f294719b0d3173"
+url = "https://github.com/biomejs/biome/releases/download/%40biomejs/biome%402.6.11/biome-linux-x64"
+url_api = "https://api.github.com/repos/biomejs/biome/releases/assets/870454254"
+provenance = "github-attestations"
+
+[tools.biome."platforms.linux-x64-musl-baseline"]
 checksum = "sha256:c94c3ec02725db5bbeef2904990238f0321e8ba7c6a9f98b94f294719b0d3173"
 url = "https://github.com/biomejs/biome/releases/download/%40biomejs/biome%402.6.11/biome-linux-x64"
 url_api = "https://api.github.com/repos/biomejs/biome/releases/assets/870454254"
@@ -1863,7 +1915,19 @@ url = "https://github.com/biomejs/biome/releases/download/%40biomejs/biome%402.6
 url_api = "https://api.github.com/repos/biomejs/biome/releases/assets/870454255"
 provenance = "github-attestations"
 
+[tools.biome."platforms.macos-x64-baseline"]
+checksum = "sha256:5f0719892639cbc60736db80f904a17dfbe678ac8828400c2aa6f568cae2f8ed"
+url = "https://github.com/biomejs/biome/releases/download/%40biomejs/biome%402.6.11/biome-darwin-x64"
+url_api = "https://api.github.com/repos/biomejs/biome/releases/assets/870454255"
+provenance = "github-attestations"
+
 [tools.biome."platforms.windows-x64"]
+checksum = "sha256:e9d5bfdb7fbcad553b1b3633b2001c6bba7d0c231c59618aaca8e749d3b7eb07"
+url = "https://github.com/biomejs/biome/releases/download/%40biomejs/biome%402.6.11/biome-win32-x64.exe"
+url_api = "https://api.github.com/repos/biomejs/biome/releases/assets/870454257"
+provenance = "github-attestations"
+
+[tools.biome."platforms.windows-x64-baseline"]
 checksum = "sha256:e9d5bfdb7fbcad553b1b3633b2001c6bba7d0c231c59618aaca8e749d3b7eb07"
 url = "https://github.com/biomejs/biome/releases/download/%40biomejs/biome%402.6.11/biome-win32-x64.exe"
 url_api = "https://api.github.com/repos/biomejs/biome/releases/assets/870454257"
@@ -2808,7 +2872,29 @@ conda_deps = [
     "libgomp-16.2.0-he0feb66_8@5ccb58a007fe5626d5765256a0c18b6f",
 ]
 
+[tools."conda:lua"."platforms.linux-x64-baseline"]
+checksum = "sha256:dcf9f670f00f31fe52f553d00cd4745e0d716737b475ea2d39318ae8c704ba50"
+url = "https://conda.anaconda.org/conda-forge/linux-64/lua-5.5.0-h76c996d_0.conda"
+conda_deps = [
+    "readline-8.3-h45f7bd0_2@5ccb58a007fe5626d5765256a0c18b6f",
+    "ncurses-6.6-hdb14827_1@5ccb58a007fe5626d5765256a0c18b6f",
+    "libgcc-16.2.0-ha9f2e26_8@5ccb58a007fe5626d5765256a0c18b6f",
+    "_openmp_mutex-4.5-20_gnu@5ccb58a007fe5626d5765256a0c18b6f",
+    "libgomp-16.2.0-he0feb66_8@5ccb58a007fe5626d5765256a0c18b6f",
+]
+
 [tools."conda:lua"."platforms.linux-x64-musl"]
+checksum = "sha256:dcf9f670f00f31fe52f553d00cd4745e0d716737b475ea2d39318ae8c704ba50"
+url = "https://conda.anaconda.org/conda-forge/linux-64/lua-5.5.0-h76c996d_0.conda"
+conda_deps = [
+    "readline-8.3-h45f7bd0_2@5ccb58a007fe5626d5765256a0c18b6f",
+    "ncurses-6.6-hdb14827_1@5ccb58a007fe5626d5765256a0c18b6f",
+    "libgcc-16.2.0-ha9f2e26_8@5ccb58a007fe5626d5765256a0c18b6f",
+    "_openmp_mutex-4.5-20_gnu@5ccb58a007fe5626d5765256a0c18b6f",
+    "libgomp-16.2.0-he0feb66_8@5ccb58a007fe5626d5765256a0c18b6f",
+]
+
+[tools."conda:lua"."platforms.linux-x64-musl-baseline"]
 checksum = "sha256:dcf9f670f00f31fe52f553d00cd4745e0d716737b475ea2d39318ae8c704ba50"
 url = "https://conda.anaconda.org/conda-forge/linux-64/lua-5.5.0-h76c996d_0.conda"
 conda_deps = [
@@ -2828,6 +2914,14 @@ conda_deps = [
 ]
 
 [tools."conda:lua"."platforms.macos-x64"]
+checksum = "sha256:e59bb0b4960dc82289824b2bc1eb2a0c9f40ae07c7f50f07744ec03831d9905f"
+url = "https://conda.anaconda.org/conda-forge/osx-64/lua-5.5.0-h4dfa24d_0.conda"
+conda_deps = [
+    "readline-8.3-h79c474b_2@981feda30d3822e8472ce1f0b2a75abb",
+    "ncurses-6.6-hcc0dc9a_1@981feda30d3822e8472ce1f0b2a75abb",
+]
+
+[tools."conda:lua"."platforms.macos-x64-baseline"]
 checksum = "sha256:e59bb0b4960dc82289824b2bc1eb2a0c9f40ae07c7f50f07744ec03831d9905f"
 url = "https://conda.anaconda.org/conda-forge/osx-64/lua-5.5.0-h4dfa24d_0.conda"
 conda_deps = [
@@ -3124,7 +3218,41 @@ conda_deps = [
     "bzip2-1.0.8-hda65f42_10@5ccb58a007fe5626d5765256a0c18b6f",
 ]
 
+[tools."conda:zsh"."platforms.linux-x64-baseline"]
+checksum = "sha256:6e1bd319897f604b5c095d96d3cc731f9acea85a181bc04b87c82410e175dc19"
+url = "https://conda.anaconda.org/conda-forge/linux-64/zsh-5.9.3-hfb6a9fe_0.conda"
+conda_deps = [
+    "pcre2-10.49-h8b3dc9c_0@5ccb58a007fe5626d5765256a0c18b6f",
+    "libgcc-16.2.0-ha9f2e26_8@5ccb58a007fe5626d5765256a0c18b6f",
+    "gdbm-1.18-h0a1914f_2@5ccb58a007fe5626d5765256a0c18b6f",
+    "libgcc-ng-16.2.0-h69a702a_8@5ccb58a007fe5626d5765256a0c18b6f",
+    "ncurses-6.6-hdb14827_1@5ccb58a007fe5626d5765256a0c18b6f",
+    "libcap-2.78-h084b8d7_1@5ccb58a007fe5626d5765256a0c18b6f",
+    "_openmp_mutex-4.5-20_gnu@5ccb58a007fe5626d5765256a0c18b6f",
+    "libgomp-16.2.0-he0feb66_8@5ccb58a007fe5626d5765256a0c18b6f",
+    "readline-8.3-h45f7bd0_2@5ccb58a007fe5626d5765256a0c18b6f",
+    "libzlib-1.3.2-hc0fcb76_4@5ccb58a007fe5626d5765256a0c18b6f",
+    "bzip2-1.0.8-hda65f42_10@5ccb58a007fe5626d5765256a0c18b6f",
+]
+
 [tools."conda:zsh"."platforms.linux-x64-musl"]
+checksum = "sha256:6e1bd319897f604b5c095d96d3cc731f9acea85a181bc04b87c82410e175dc19"
+url = "https://conda.anaconda.org/conda-forge/linux-64/zsh-5.9.3-hfb6a9fe_0.conda"
+conda_deps = [
+    "pcre2-10.49-h8b3dc9c_0@5ccb58a007fe5626d5765256a0c18b6f",
+    "libgcc-16.2.0-ha9f2e26_8@5ccb58a007fe5626d5765256a0c18b6f",
+    "gdbm-1.18-h0a1914f_2@5ccb58a007fe5626d5765256a0c18b6f",
+    "libgcc-ng-16.2.0-h69a702a_8@5ccb58a007fe5626d5765256a0c18b6f",
+    "ncurses-6.6-hdb14827_1@5ccb58a007fe5626d5765256a0c18b6f",
+    "libcap-2.78-h084b8d7_1@5ccb58a007fe5626d5765256a0c18b6f",
+    "_openmp_mutex-4.5-20_gnu@5ccb58a007fe5626d5765256a0c18b6f",
+    "libgomp-16.2.0-he0feb66_8@5ccb58a007fe5626d5765256a0c18b6f",
+    "readline-8.3-h45f7bd0_2@5ccb58a007fe5626d5765256a0c18b6f",
+    "libzlib-1.3.2-hc0fcb76_4@5ccb58a007fe5626d5765256a0c18b6f",
+    "bzip2-1.0.8-hda65f42_10@5ccb58a007fe5626d5765256a0c18b6f",
+]
+
+[tools."conda:zsh"."platforms.linux-x64-musl-baseline"]
 checksum = "sha256:6e1bd319897f604b5c095d96d3cc731f9acea85a181bc04b87c82410e175dc19"
 url = "https://conda.anaconda.org/conda-forge/linux-64/zsh-5.9.3-hfb6a9fe_0.conda"
 conda_deps = [
@@ -3165,6 +3293,18 @@ conda_deps = [
     "bzip2-1.0.8-h374f1ed_10@981feda30d3822e8472ce1f0b2a75abb",
 ]
 
+[tools."conda:zsh"."platforms.macos-x64-baseline"]
+checksum = "sha256:39945ca68b9f295c7a1867c58016039e624e8d1ac65602baaf808071fa4c8046"
+url = "https://conda.anaconda.org/conda-forge/osx-64/zsh-5.9.3-h2b0c876_0.conda"
+conda_deps = [
+    "pcre2-10.49-h31793e3_0@981feda30d3822e8472ce1f0b2a75abb",
+    "ncurses-6.6-hcc0dc9a_1@981feda30d3822e8472ce1f0b2a75abb",
+    "gdbm-1.18-h8a0c380_2@981feda30d3822e8472ce1f0b2a75abb",
+    "readline-8.3-h79c474b_2@981feda30d3822e8472ce1f0b2a75abb",
+    "libzlib-1.3.2-ha1762fc_4@981feda30d3822e8472ce1f0b2a75abb",
+    "bzip2-1.0.8-h374f1ed_10@981feda30d3822e8472ce1f0b2a75abb",
+]
+
 [[tools.deno]]
 version = "2.9.9"
 backend = "core:deno"
@@ -3182,7 +3322,15 @@ url = "https://dl.deno.land/release/v2.9.9/deno-aarch64-unknown-linux-gnu.zip"
 checksum = "sha256:96da89ab0779d69b8448930e5ec04b0313577a0efc6a7ed401e3fb01c5e8cf15"
 url = "https://dl.deno.land/release/v2.9.9/deno-x86_64-unknown-linux-gnu.zip"
 
+[tools.deno."platforms.linux-x64-baseline"]
+checksum = "sha256:96da89ab0779d69b8448930e5ec04b0313577a0efc6a7ed401e3fb01c5e8cf15"
+url = "https://dl.deno.land/release/v2.9.9/deno-x86_64-unknown-linux-gnu.zip"
+
 [tools.deno."platforms.linux-x64-musl"]
+checksum = "sha256:96da89ab0779d69b8448930e5ec04b0313577a0efc6a7ed401e3fb01c5e8cf15"
+url = "https://dl.deno.land/release/v2.9.9/deno-x86_64-unknown-linux-gnu.zip"
+
+[tools.deno."platforms.linux-x64-musl-baseline"]
 checksum = "sha256:96da89ab0779d69b8448930e5ec04b0313577a0efc6a7ed401e3fb01c5e8cf15"
 url = "https://dl.deno.land/release/v2.9.9/deno-x86_64-unknown-linux-gnu.zip"
 
@@ -3194,7 +3342,15 @@ url = "https://dl.deno.land/release/v2.9.9/deno-aarch64-apple-darwin.zip"
 checksum = "sha256:33b6169c2a0a91ab5a95e94a26e000054f5ae0a1574ee8093a827698ada4a703"
 url = "https://dl.deno.land/release/v2.9.9/deno-x86_64-apple-darwin.zip"
 
+[tools.deno."platforms.macos-x64-baseline"]
+checksum = "sha256:33b6169c2a0a91ab5a95e94a26e000054f5ae0a1574ee8093a827698ada4a703"
+url = "https://dl.deno.land/release/v2.9.9/deno-x86_64-apple-darwin.zip"
+
 [tools.deno."platforms.windows-x64"]
+checksum = "sha256:77e69aa3c94aa3f7dd2e0ffdf49257033a55e2492143e261d184450c8188f54e"
+url = "https://dl.deno.land/release/v2.9.9/deno-x86_64-pc-windows-msvc.zip"
+
+[tools.deno."platforms.windows-x64-baseline"]
 checksum = "sha256:77e69aa3c94aa3f7dd2e0ffdf49257033a55e2492143e261d184450c8188f54e"
 url = "https://dl.deno.land/release/v2.9.9/deno-x86_64-pc-windows-msvc.zip"
 
@@ -3221,7 +3377,19 @@ checksum_source = "mise-versions"
 url = "https://github.com/fish-shell/fish-shell/releases/download/4.9.3/fish-4.9.3-linux-x86_64.tar.xz"
 url_api = "https://api.github.com/repos/fish-shell/fish-shell/releases/assets/551107873"
 
+[tools.fish."platforms.linux-x64-baseline"]
+checksum = "sha256:8f643d10ad1abb0ef7072764c01ceb5cf61b2d373fda400cf60f0bad69b7e095"
+checksum_source = "mise-versions"
+url = "https://github.com/fish-shell/fish-shell/releases/download/4.9.3/fish-4.9.3-linux-x86_64.tar.xz"
+url_api = "https://api.github.com/repos/fish-shell/fish-shell/releases/assets/551107873"
+
 [tools.fish."platforms.linux-x64-musl"]
+checksum = "sha256:8f643d10ad1abb0ef7072764c01ceb5cf61b2d373fda400cf60f0bad69b7e095"
+checksum_source = "mise-versions"
+url = "https://github.com/fish-shell/fish-shell/releases/download/4.9.3/fish-4.9.3-linux-x86_64.tar.xz"
+url_api = "https://api.github.com/repos/fish-shell/fish-shell/releases/assets/551107873"
+
+[tools.fish."platforms.linux-x64-musl-baseline"]
 checksum = "sha256:8f643d10ad1abb0ef7072764c01ceb5cf61b2d373fda400cf60f0bad69b7e095"
 checksum_source = "mise-versions"
 url = "https://github.com/fish-shell/fish-shell/releases/download/4.9.3/fish-4.9.3-linux-x86_64.tar.xz"
@@ -3234,6 +3402,12 @@ url = "https://github.com/fish-shell/fish-shell/releases/download/4.9.3/fish-4.9
 url_api = "https://api.github.com/repos/fish-shell/fish-shell/releases/assets/551147059"
 
 [tools.fish."platforms.macos-x64"]
+checksum = "sha256:fb489929e25e66b8c026a1da8935f68f828134e115a1706f360ed73149b843a9"
+checksum_source = "mise-versions"
+url = "https://github.com/fish-shell/fish-shell/releases/download/4.9.3/fish-4.9.3.pkg"
+url_api = "https://api.github.com/repos/fish-shell/fish-shell/releases/assets/551147059"
+
+[tools.fish."platforms.macos-x64-baseline"]
 checksum = "sha256:fb489929e25e66b8c026a1da8935f68f828134e115a1706f360ed73149b843a9"
 checksum_source = "mise-versions"
 url = "https://github.com/fish-shell/fish-shell/releases/download/4.9.3/fish-4.9.3.pkg"
@@ -3272,7 +3446,19 @@ checksum_source = "mise-versions"
 url = "https://github.com/Kampfkarren/selene/releases/download/0.33.0/selene-0.33.0-linux.zip"
 url_api = "https://api.github.com/repos/Kampfkarren/selene/releases/assets/814219134"
 
+[tools."github:Kampfkarren/selene"."platforms.linux-x64-baseline"]
+checksum = "sha256:713a9c35758e51ca008a00f6fdc2bdfe36504a04212f06e63013fa5a6fe41168"
+checksum_source = "mise-versions"
+url = "https://github.com/Kampfkarren/selene/releases/download/0.33.0/selene-0.33.0-linux.zip"
+url_api = "https://api.github.com/repos/Kampfkarren/selene/releases/assets/814219134"
+
 [tools."github:Kampfkarren/selene"."platforms.linux-x64-musl"]
+checksum = "sha256:713a9c35758e51ca008a00f6fdc2bdfe36504a04212f06e63013fa5a6fe41168"
+checksum_source = "mise-versions"
+url = "https://github.com/Kampfkarren/selene/releases/download/0.33.0/selene-0.33.0-linux.zip"
+url_api = "https://api.github.com/repos/Kampfkarren/selene/releases/assets/814219134"
+
+[tools."github:Kampfkarren/selene"."platforms.linux-x64-musl-baseline"]
 checksum = "sha256:713a9c35758e51ca008a00f6fdc2bdfe36504a04212f06e63013fa5a6fe41168"
 checksum_source = "mise-versions"
 url = "https://github.com/Kampfkarren/selene/releases/download/0.33.0/selene-0.33.0-linux.zip"
@@ -3290,7 +3476,19 @@ checksum_source = "mise-versions"
 url = "https://github.com/Kampfkarren/selene/releases/download/0.33.0/selene-0.33.0-macos.zip"
 url_api = "https://api.github.com/repos/Kampfkarren/selene/releases/assets/814219491"
 
+[tools."github:Kampfkarren/selene"."platforms.macos-x64-baseline"]
+checksum = "sha256:f320eede54718c3c64239c435aedbecf26bd76fc9841cd5fd5b77622057ac37d"
+checksum_source = "mise-versions"
+url = "https://github.com/Kampfkarren/selene/releases/download/0.33.0/selene-0.33.0-macos.zip"
+url_api = "https://api.github.com/repos/Kampfkarren/selene/releases/assets/814219491"
+
 [tools."github:Kampfkarren/selene"."platforms.windows-x64"]
+checksum = "sha256:6f8f04a0958bc2a68ba7c2498db38395f31621c871d9a39a34d3d864e6b12795"
+checksum_source = "mise-versions"
+url = "https://github.com/Kampfkarren/selene/releases/download/0.33.0/selene-0.33.0-windows.zip"
+url_api = "https://api.github.com/repos/Kampfkarren/selene/releases/assets/814219348"
+
+[tools."github:Kampfkarren/selene"."platforms.windows-x64-baseline"]
 checksum = "sha256:6f8f04a0958bc2a68ba7c2498db38395f31621c871d9a39a34d3d864e6b12795"
 checksum_source = "mise-versions"
 url = "https://github.com/Kampfkarren/selene/releases/download/0.33.0/selene-0.33.0-windows.zip"
@@ -3504,7 +3702,15 @@ url = "https://raw.githubusercontent.com/jorgebucaran/fishtape/4.1.1/functions/f
 checksum = "sha256:c9c92c42ee816bbf5fab8b4c17a0ef3a35ceb774b983a07df0010d0ca3e143c0"
 url = "https://raw.githubusercontent.com/jorgebucaran/fishtape/4.1.1/functions/fishtape.fish"
 
+[tools."http:fishtape"."platforms.linux-x64-baseline"]
+checksum = "sha256:c9c92c42ee816bbf5fab8b4c17a0ef3a35ceb774b983a07df0010d0ca3e143c0"
+url = "https://raw.githubusercontent.com/jorgebucaran/fishtape/4.1.1/functions/fishtape.fish"
+
 [tools."http:fishtape"."platforms.linux-x64-musl"]
+checksum = "sha256:c9c92c42ee816bbf5fab8b4c17a0ef3a35ceb774b983a07df0010d0ca3e143c0"
+url = "https://raw.githubusercontent.com/jorgebucaran/fishtape/4.1.1/functions/fishtape.fish"
+
+[tools."http:fishtape"."platforms.linux-x64-musl-baseline"]
 checksum = "sha256:c9c92c42ee816bbf5fab8b4c17a0ef3a35ceb774b983a07df0010d0ca3e143c0"
 url = "https://raw.githubusercontent.com/jorgebucaran/fishtape/4.1.1/functions/fishtape.fish"
 
@@ -3516,7 +3722,15 @@ url = "https://raw.githubusercontent.com/jorgebucaran/fishtape/4.1.1/functions/f
 checksum = "sha256:c9c92c42ee816bbf5fab8b4c17a0ef3a35ceb774b983a07df0010d0ca3e143c0"
 url = "https://raw.githubusercontent.com/jorgebucaran/fishtape/4.1.1/functions/fishtape.fish"
 
+[tools."http:fishtape"."platforms.macos-x64-baseline"]
+checksum = "sha256:c9c92c42ee816bbf5fab8b4c17a0ef3a35ceb774b983a07df0010d0ca3e143c0"
+url = "https://raw.githubusercontent.com/jorgebucaran/fishtape/4.1.1/functions/fishtape.fish"
+
 [tools."http:fishtape"."platforms.windows-x64"]
+checksum = "sha256:c9c92c42ee816bbf5fab8b4c17a0ef3a35ceb774b983a07df0010d0ca3e143c0"
+url = "https://raw.githubusercontent.com/jorgebucaran/fishtape/4.1.1/functions/fishtape.fish"
+
+[tools."http:fishtape"."platforms.windows-x64-baseline"]
 checksum = "sha256:c9c92c42ee816bbf5fab8b4c17a0ef3a35ceb774b983a07df0010d0ca3e143c0"
 url = "https://raw.githubusercontent.com/jorgebucaran/fishtape/4.1.1/functions/fishtape.fish"
 
@@ -3909,7 +4123,19 @@ url = "https://github.com/astral-sh/ruff/releases/download/0.17.8/ruff-x86_64-un
 url_api = "https://api.github.com/repos/astral-sh/ruff/releases/assets/896881758"
 provenance = "github-attestations"
 
+[tools.ruff."platforms.linux-x64-baseline"]
+checksum = "sha256:eb8f0373b712c82e328f85665d1db98ca3442c7e3a7bf6ba64bc9cbaaf94d5d5"
+url = "https://github.com/astral-sh/ruff/releases/download/0.17.8/ruff-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/astral-sh/ruff/releases/assets/896881758"
+provenance = "github-attestations"
+
 [tools.ruff."platforms.linux-x64-musl"]
+checksum = "sha256:fdd7fac9ac7658db5c045c6683438e08e3f524f9bad68ed7e898b96e3915b96e"
+url = "https://github.com/astral-sh/ruff/releases/download/0.17.8/ruff-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/astral-sh/ruff/releases/assets/896881777"
+provenance = "github-attestations"
+
+[tools.ruff."platforms.linux-x64-musl-baseline"]
 checksum = "sha256:fdd7fac9ac7658db5c045c6683438e08e3f524f9bad68ed7e898b96e3915b96e"
 url = "https://github.com/astral-sh/ruff/releases/download/0.17.8/ruff-x86_64-unknown-linux-musl.tar.gz"
 url_api = "https://api.github.com/repos/astral-sh/ruff/releases/assets/896881777"
@@ -3927,7 +4153,19 @@ url = "https://github.com/astral-sh/ruff/releases/download/0.17.8/ruff-x86_64-ap
 url_api = "https://api.github.com/repos/astral-sh/ruff/releases/assets/896881698"
 provenance = "github-attestations"
 
+[tools.ruff."platforms.macos-x64-baseline"]
+checksum = "sha256:5e195932481573e33ff329a081bf115d0f6aa551d81375810e6a23dcdedf6fb4"
+url = "https://github.com/astral-sh/ruff/releases/download/0.17.8/ruff-x86_64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/astral-sh/ruff/releases/assets/896881698"
+provenance = "github-attestations"
+
 [tools.ruff."platforms.windows-x64"]
+checksum = "sha256:ed862f3aa59beac013c20006dc283b2b8db9ffe2eae04d2fbe36e2ada9c2bed0"
+url = "https://github.com/astral-sh/ruff/releases/download/0.17.8/ruff-x86_64-pc-windows-msvc.zip"
+url_api = "https://api.github.com/repos/astral-sh/ruff/releases/assets/896881727"
+provenance = "github-attestations"
+
+[tools.ruff."platforms.windows-x64-baseline"]
 checksum = "sha256:ed862f3aa59beac013c20006dc283b2b8db9ffe2eae04d2fbe36e2ada9c2bed0"
 url = "https://github.com/astral-sh/ruff/releases/download/0.17.8/ruff-x86_64-pc-windows-msvc.zip"
 url_api = "https://api.github.com/repos/astral-sh/ruff/releases/assets/896881727"
@@ -3956,7 +4194,19 @@ checksum_source = "mise-versions"
 url = "https://github.com/koalaman/shellcheck/releases/download/v0.12.0/shellcheck-v0.12.0.linux.x86_64.tar.xz"
 url_api = "https://api.github.com/repos/koalaman/shellcheck/releases/assets/825569156"
 
+[tools.shellcheck."platforms.linux-x64-baseline"]
+checksum = "sha256:28827970d4166f58329182a0593f506ea54b40e34f18414ff43392baff9dc754"
+checksum_source = "mise-versions"
+url = "https://github.com/koalaman/shellcheck/releases/download/v0.12.0/shellcheck-v0.12.0.linux.x86_64.tar.xz"
+url_api = "https://api.github.com/repos/koalaman/shellcheck/releases/assets/825569156"
+
 [tools.shellcheck."platforms.linux-x64-musl"]
+checksum = "sha256:28827970d4166f58329182a0593f506ea54b40e34f18414ff43392baff9dc754"
+checksum_source = "mise-versions"
+url = "https://github.com/koalaman/shellcheck/releases/download/v0.12.0/shellcheck-v0.12.0.linux.x86_64.tar.xz"
+url_api = "https://api.github.com/repos/koalaman/shellcheck/releases/assets/825569156"
+
+[tools.shellcheck."platforms.linux-x64-musl-baseline"]
 checksum = "sha256:28827970d4166f58329182a0593f506ea54b40e34f18414ff43392baff9dc754"
 checksum_source = "mise-versions"
 url = "https://github.com/koalaman/shellcheck/releases/download/v0.12.0/shellcheck-v0.12.0.linux.x86_64.tar.xz"
@@ -3974,7 +4224,19 @@ checksum_source = "mise-versions"
 url = "https://github.com/koalaman/shellcheck/releases/download/v0.12.0/shellcheck-v0.12.0.darwin.x86_64.tar.xz"
 url_api = "https://api.github.com/repos/koalaman/shellcheck/releases/assets/825569011"
 
+[tools.shellcheck."platforms.macos-x64-baseline"]
+checksum = "sha256:31b90f7479ff233e612e5a30b8120bd16194bc7453e9dfdbec40328ad791850a"
+checksum_source = "mise-versions"
+url = "https://github.com/koalaman/shellcheck/releases/download/v0.12.0/shellcheck-v0.12.0.darwin.x86_64.tar.xz"
+url_api = "https://api.github.com/repos/koalaman/shellcheck/releases/assets/825569011"
+
 [tools.shellcheck."platforms.windows-x64"]
+checksum = "sha256:42c9b96f4fe8a066c2895af28eb6ddfc95cc90ec17d0b7ddb8ced40237418507"
+checksum_source = "mise-versions"
+url = "https://github.com/koalaman/shellcheck/releases/download/v0.12.0/shellcheck-v0.12.0.zip"
+url_api = "https://api.github.com/repos/koalaman/shellcheck/releases/assets/825569174"
+
+[tools.shellcheck."platforms.windows-x64-baseline"]
 checksum = "sha256:42c9b96f4fe8a066c2895af28eb6ddfc95cc90ec17d0b7ddb8ced40237418507"
 checksum_source = "mise-versions"
 url = "https://github.com/koalaman/shellcheck/releases/download/v0.12.0/shellcheck-v0.12.0.zip"
@@ -4003,7 +4265,19 @@ checksum_source = "mise-versions"
 url = "https://github.com/mvdan/sh/releases/download/v3.15.0/shfmt_v3.15.0_linux_amd64"
 url_api = "https://api.github.com/repos/mvdan/sh/releases/assets/817762022"
 
+[tools.shfmt."platforms.linux-x64-baseline"]
+checksum = "sha256:f2492d84c0608cccadabf7b1f94f0b669352f17c5d19ecac5f1418b6835f5e41"
+checksum_source = "mise-versions"
+url = "https://github.com/mvdan/sh/releases/download/v3.15.0/shfmt_v3.15.0_linux_amd64"
+url_api = "https://api.github.com/repos/mvdan/sh/releases/assets/817762022"
+
 [tools.shfmt."platforms.linux-x64-musl"]
+checksum = "sha256:f2492d84c0608cccadabf7b1f94f0b669352f17c5d19ecac5f1418b6835f5e41"
+checksum_source = "mise-versions"
+url = "https://github.com/mvdan/sh/releases/download/v3.15.0/shfmt_v3.15.0_linux_amd64"
+url_api = "https://api.github.com/repos/mvdan/sh/releases/assets/817762022"
+
+[tools.shfmt."platforms.linux-x64-musl-baseline"]
 checksum = "sha256:f2492d84c0608cccadabf7b1f94f0b669352f17c5d19ecac5f1418b6835f5e41"
 checksum_source = "mise-versions"
 url = "https://github.com/mvdan/sh/releases/download/v3.15.0/shfmt_v3.15.0_linux_amd64"
@@ -4021,7 +4295,19 @@ checksum_source = "mise-versions"
 url = "https://github.com/mvdan/sh/releases/download/v3.15.0/shfmt_v3.15.0_darwin_amd64"
 url_api = "https://api.github.com/repos/mvdan/sh/releases/assets/817762089"
 
+[tools.shfmt."platforms.macos-x64-baseline"]
+checksum = "sha256:443074cbeda9421d3733e33f2600f918f92a0e3386dfd012379a7c933f06e89d"
+checksum_source = "mise-versions"
+url = "https://github.com/mvdan/sh/releases/download/v3.15.0/shfmt_v3.15.0_darwin_amd64"
+url_api = "https://api.github.com/repos/mvdan/sh/releases/assets/817762089"
+
 [tools.shfmt."platforms.windows-x64"]
+checksum = "sha256:78a8d36b2e43fb791f47e34a8185f0252da0111dba89f86bc66482d0815859a5"
+checksum_source = "mise-versions"
+url = "https://github.com/mvdan/sh/releases/download/v3.15.0/shfmt_v3.15.0_windows_amd64.exe"
+url_api = "https://api.github.com/repos/mvdan/sh/releases/assets/817761857"
+
+[tools.shfmt."platforms.windows-x64-baseline"]
 checksum = "sha256:78a8d36b2e43fb791f47e34a8185f0252da0111dba89f86bc66482d0815859a5"
 checksum_source = "mise-versions"
 url = "https://github.com/mvdan/sh/releases/download/v3.15.0/shfmt_v3.15.0_windows_amd64.exe"
@@ -4050,7 +4336,19 @@ checksum_source = "mise-versions"
 url = "https://github.com/JohnnyMorganz/StyLua/releases/download/v2.7.0/stylua-linux-x86_64-musl.zip"
 url_api = "https://api.github.com/repos/JohnnyMorganz/StyLua/releases/assets/875065107"
 
+[tools.stylua."platforms.linux-x64-baseline"]
+checksum = "sha256:aabe53d02e8f13a8a105a4d440f0352cb6eb4f22989f337c79bc5ef659277856"
+checksum_source = "mise-versions"
+url = "https://github.com/JohnnyMorganz/StyLua/releases/download/v2.7.0/stylua-linux-x86_64-musl.zip"
+url_api = "https://api.github.com/repos/JohnnyMorganz/StyLua/releases/assets/875065107"
+
 [tools.stylua."platforms.linux-x64-musl"]
+checksum = "sha256:aabe53d02e8f13a8a105a4d440f0352cb6eb4f22989f337c79bc5ef659277856"
+checksum_source = "mise-versions"
+url = "https://github.com/JohnnyMorganz/StyLua/releases/download/v2.7.0/stylua-linux-x86_64-musl.zip"
+url_api = "https://api.github.com/repos/JohnnyMorganz/StyLua/releases/assets/875065107"
+
+[tools.stylua."platforms.linux-x64-musl-baseline"]
 checksum = "sha256:aabe53d02e8f13a8a105a4d440f0352cb6eb4f22989f337c79bc5ef659277856"
 checksum_source = "mise-versions"
 url = "https://github.com/JohnnyMorganz/StyLua/releases/download/v2.7.0/stylua-linux-x86_64-musl.zip"
@@ -4068,7 +4366,19 @@ checksum_source = "mise-versions"
 url = "https://github.com/JohnnyMorganz/StyLua/releases/download/v2.7.0/stylua-macos-x86_64.zip"
 url_api = "https://api.github.com/repos/JohnnyMorganz/StyLua/releases/assets/875066716"
 
+[tools.stylua."platforms.macos-x64-baseline"]
+checksum = "sha256:c09647cf6c73b12f943b9423503663e5dc993ba9962fb844e515616aaa595e6d"
+checksum_source = "mise-versions"
+url = "https://github.com/JohnnyMorganz/StyLua/releases/download/v2.7.0/stylua-macos-x86_64.zip"
+url_api = "https://api.github.com/repos/JohnnyMorganz/StyLua/releases/assets/875066716"
+
 [tools.stylua."platforms.windows-x64"]
+checksum = "sha256:137708771affeb81cafae6f16fdc34c8c180a9948f7fb1782379bc46edc43c50"
+checksum_source = "mise-versions"
+url = "https://github.com/JohnnyMorganz/StyLua/releases/download/v2.7.0/stylua-windows-x86_64.zip"
+url_api = "https://api.github.com/repos/JohnnyMorganz/StyLua/releases/assets/875069788"
+
+[tools.stylua."platforms.windows-x64-baseline"]
 checksum = "sha256:137708771affeb81cafae6f16fdc34c8c180a9948f7fb1782379bc46edc43c50"
 checksum_source = "mise-versions"
 url = "https://github.com/JohnnyMorganz/StyLua/releases/download/v2.7.0/stylua-windows-x86_64.zip"
@@ -4097,7 +4407,19 @@ url = "https://github.com/tombi-toml/tombi/releases/download/v1.12.1/tombi-cli-1
 url_api = "https://api.github.com/repos/tombi-toml/tombi/releases/assets/904645938"
 provenance = "github-attestations"
 
+[tools.tombi."platforms.linux-x64-baseline"]
+checksum = "sha256:d7b4d8e8934e28fce9675e6bab8208c0f640867c1fffc32f611da0203c6b3f3c"
+url = "https://github.com/tombi-toml/tombi/releases/download/v1.12.1/tombi-cli-1.12.1-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/tombi-toml/tombi/releases/assets/904645938"
+provenance = "github-attestations"
+
 [tools.tombi."platforms.linux-x64-musl"]
+checksum = "sha256:d7b4d8e8934e28fce9675e6bab8208c0f640867c1fffc32f611da0203c6b3f3c"
+url = "https://github.com/tombi-toml/tombi/releases/download/v1.12.1/tombi-cli-1.12.1-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/tombi-toml/tombi/releases/assets/904645938"
+provenance = "github-attestations"
+
+[tools.tombi."platforms.linux-x64-musl-baseline"]
 checksum = "sha256:d7b4d8e8934e28fce9675e6bab8208c0f640867c1fffc32f611da0203c6b3f3c"
 url = "https://github.com/tombi-toml/tombi/releases/download/v1.12.1/tombi-cli-1.12.1-x86_64-unknown-linux-musl.tar.gz"
 url_api = "https://api.github.com/repos/tombi-toml/tombi/releases/assets/904645938"
@@ -4115,7 +4437,19 @@ url = "https://github.com/tombi-toml/tombi/releases/download/v1.12.1/tombi-cli-1
 url_api = "https://api.github.com/repos/tombi-toml/tombi/releases/assets/904645850"
 provenance = "github-attestations"
 
+[tools.tombi."platforms.macos-x64-baseline"]
+checksum = "sha256:cc4bcc81229226cf8be9ced9125718211232799ff577563fb68b63f29c92fd29"
+url = "https://github.com/tombi-toml/tombi/releases/download/v1.12.1/tombi-cli-1.12.1-x86_64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/tombi-toml/tombi/releases/assets/904645850"
+provenance = "github-attestations"
+
 [tools.tombi."platforms.windows-x64"]
+checksum = "sha256:0eb30c574f434a2037e7785d5a9de54574d5424bc9249826493003aa33a39d40"
+url = "https://github.com/tombi-toml/tombi/releases/download/v1.12.1/tombi-cli-1.12.1-x86_64-pc-windows-msvc.zip"
+url_api = "https://api.github.com/repos/tombi-toml/tombi/releases/assets/904645934"
+provenance = "github-attestations"
+
+[tools.tombi."platforms.windows-x64-baseline"]
 checksum = "sha256:0eb30c574f434a2037e7785d5a9de54574d5424bc9249826493003aa33a39d40"
 url = "https://github.com/tombi-toml/tombi/releases/download/v1.12.1/tombi-cli-1.12.1-x86_64-pc-windows-msvc.zip"
 url_api = "https://api.github.com/repos/tombi-toml/tombi/releases/assets/904645934"
@@ -4215,7 +4549,19 @@ url = "https://github.com/mikefarah/yq/releases/download/v4.55.1/yq_linux_amd64"
 url_api = "https://api.github.com/repos/mikefarah/yq/releases/assets/872912761"
 provenance = "cosign"
 
+[tools.yq."platforms.linux-x64-baseline"]
+checksum = "sha256:6e92be74575f4a03255b0aff9f7fcba37071a26c955387d4f62ca21ed4e190e9"
+url = "https://github.com/mikefarah/yq/releases/download/v4.55.1/yq_linux_amd64"
+url_api = "https://api.github.com/repos/mikefarah/yq/releases/assets/872912761"
+provenance = "cosign"
+
 [tools.yq."platforms.linux-x64-musl"]
+checksum = "sha256:6e92be74575f4a03255b0aff9f7fcba37071a26c955387d4f62ca21ed4e190e9"
+url = "https://github.com/mikefarah/yq/releases/download/v4.55.1/yq_linux_amd64"
+url_api = "https://api.github.com/repos/mikefarah/yq/releases/assets/872912761"
+provenance = "cosign"
+
+[tools.yq."platforms.linux-x64-musl-baseline"]
 checksum = "sha256:6e92be74575f4a03255b0aff9f7fcba37071a26c955387d4f62ca21ed4e190e9"
 url = "https://github.com/mikefarah/yq/releases/download/v4.55.1/yq_linux_amd64"
 url_api = "https://api.github.com/repos/mikefarah/yq/releases/assets/872912761"
@@ -4233,7 +4579,19 @@ url = "https://github.com/mikefarah/yq/releases/download/v4.55.1/yq_darwin_amd64
 url_api = "https://api.github.com/repos/mikefarah/yq/releases/assets/872912780"
 provenance = "cosign"
 
+[tools.yq."platforms.macos-x64-baseline"]
+checksum = "sha256:112156510d0b78a31ed1a6dc7277bf6c7e7b8914a5792e6df3864614e2947a4d"
+url = "https://github.com/mikefarah/yq/releases/download/v4.55.1/yq_darwin_amd64"
+url_api = "https://api.github.com/repos/mikefarah/yq/releases/assets/872912780"
+provenance = "cosign"
+
 [tools.yq."platforms.windows-x64"]
+checksum = "sha256:a9d709afb70d6ac5dc1a4e710560158c856b62041ca2759aa7fdb2b1f8929878"
+url = "https://github.com/mikefarah/yq/releases/download/v4.55.1/yq_windows_amd64.exe"
+url_api = "https://api.github.com/repos/mikefarah/yq/releases/assets/872912728"
+provenance = "cosign"
+
+[tools.yq."platforms.windows-x64-baseline"]
 checksum = "sha256:a9d709afb70d6ac5dc1a4e710560158c856b62041ca2759aa7fdb2b1f8929878"
 url = "https://github.com/mikefarah/yq/releases/download/v4.55.1/yq_windows_amd64.exe"
 url_api = "https://api.github.com/repos/mikefarah/yq/releases/assets/872912728"
