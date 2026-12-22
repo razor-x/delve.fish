@@ -1,0 +1,4 @@
+#!/usr/bin/env -S fish --no-config
+
+set --prepend fish_function_path (path dirname (path resolve (status filename)))/../functions
+delve $argv

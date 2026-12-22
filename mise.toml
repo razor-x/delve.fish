@@ -55,8 +55,8 @@ run = "fish --no-config tests/run.fish tests/integration/*.fish"
 [tasks.lint]
 description = "Check"
 run = [
-  "fish --no-config --command 'fish_indent --check functions/*.fish completions/*.fish tests/**.fish'",
-  "for file in functions/*.fish completions/*.fish tests/*.fish tests/unit/*.fish tests/integration/*.fish; do fish --no-execute \"$file\" || exit 1; done",
+  "fish --no-config --command 'fish_indent --check bin/delve functions/*.fish completions/*.fish tests/**.fish'",
+  "for file in bin/delve functions/*.fish completions/*.fish tests/*.fish tests/unit/*.fish tests/integration/*.fish; do fish --no-execute \"$file\" || exit 1; done",
   "tombi lint *.toml",
   "tombi format --check *.toml",
 ]
@@ -64,6 +64,6 @@ run = [
 [tasks.format]
 description = "Format"
 run = [
-  "fish --no-config --command 'fish_indent --write functions/*.fish completions/*.fish tests/**.fish'",
+  "fish --no-config --command 'fish_indent --write bin/delve functions/*.fish completions/*.fish tests/**.fish'",
   "tombi format *.toml",
 ]

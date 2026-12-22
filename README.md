@@ -9,7 +9,40 @@ It picks a tool from the file extension,
 so `format python/main.py` runs Ruff and `format go/main.go` runs `gofmt`.
 Only the tools you use need to be on your `PATH`.
 
+## Installation
+
+### Fish
+
+Install with [Fisher](https://github.com/jorgebucaran/fisher):
+
+```fish
+fisher install razor-x/delve.fish
+```
+
+This installs `delve`, the standalone commands, and Fish completions.
+No PATH changes are needed.
+Fish completes subcommands, options, extensions, and filenames.
+
+### Other shells and agents
+
+The `delve` executable works from any shell with Fish installed.
+It has no Bash or Zsh completions and is well suited to agent use.
+Clone this repository and add its `bin/` directory to your `PATH`:
+
+```sh
+export PATH="/path/to/delve.fish/bin:$PATH"
+delve --help
+delve format main.py
+delve run main.py
+```
+
+Keep the cloned repository in place after installation.
+Run `delve` or `delve --help` to see the available commands.
+
 ## Commands
+
+All commands below are available as `delve COMMAND`, such as `delve format`.
+Fisher also installs each command as a standalone Fish function.
 
 The examples use files from the [devel-world playground](devel-world/).
 Run them from that directory with Delve loaded in Fish.
