@@ -80,7 +80,6 @@ format_stdin:
 lint:
     -lint clojure/unlinted.clj
     -lint css/unlinted.css
-    -lint fish/unlinted.fish
     -lint go/unlinted.go
     -lint graphql/unlinted.graphql
     -lint javascript/unlinted.js
@@ -91,7 +90,6 @@ lint:
     -lint python/unlinted.py
     -lint ruby/unlinted.rb
     -lint shell/unlinted.sh
-    -lint shell/unlinted.zsh
     -lint toml/unlinted.toml
     -lint typescript/unlinted.ts
     -lint typescript/react/unlinted.tsx
@@ -99,7 +97,6 @@ lint:
 lint_stdin:
     -cat clojure/unlinted.clj | lint --extension clj
     -cat css/unlinted.css | lint --extension css
-    -cat fish/unlinted.fish | lint --extension fish
     -cat go/unlinted.go | lint --extension go
     -cat graphql/unlinted.graphql | lint --extension graphql
     -cat javascript/unlinted.js | lint --extension js
@@ -110,7 +107,6 @@ lint_stdin:
     -cat python/unlinted.py | lint --extension py
     -cat ruby/unlinted.rb | lint --extension rb
     -cat shell/unlinted.sh | lint --extension sh
-    -cat shell/unlinted.zsh | lint --extension zsh
     -cat toml/unlinted.toml | lint --extension toml
     -cat typescript/unlinted.ts | lint --extension ts
     -cat typescript/react/unlinted.tsx | lint --extension tsx
@@ -152,17 +148,21 @@ run_stdin:
 
 check:
     -check c/unchecked.c
+    -check fish/unchecked.fish
     -check go/unchecked.go
     -check php/unchecked.php
     -check python/unchecked.py
+    -check shell/unchecked.zsh
     -check typescript/unchecked.ts
     -check typescript/react/unchecked.tsx
 
 check_stdin:
     -check --extension c < c/unchecked.c
+    -check --extension fish < fish/unchecked.fish
     -check --extension go < go/unchecked.go
     -check --extension php < php/unchecked.php
     -check --extension py < python/unchecked.py
+    -check --extension zsh < shell/unchecked.zsh
     -check --extension ts < typescript/unchecked.ts
     -check --extension tsx < typescript/react/unchecked.tsx
 
@@ -193,7 +193,7 @@ reset:
         graphql/unformatted.graphql \
         graphql/unlinted.graphql \
         fish/unformatted.fish \
-        fish/unlinted.fish \
+        fish/unchecked.fish \
         go/unformatted.go \
         go/unlinted.go \
         html/unformatted.html \
@@ -222,6 +222,9 @@ reset:
 
 recheck:
     check c/main.c
+    check fish/main.fish
+    check fish/lib.fish
+    check shell/main.zsh
     check go/main.go
     check php/main.php
     check php/lib.php
@@ -270,7 +273,7 @@ reformat:
     format css/unlinted.css
     format fish/main.fish
     format fish/lib.fish
-    format fish/unlinted.fish
+    format fish/unchecked.fish
     format go/main.go
     format go/unlinted.go
     format javascript/main.js

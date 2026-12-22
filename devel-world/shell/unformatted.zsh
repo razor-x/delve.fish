@@ -1,3 +1,4 @@
 hello_world(){
-echo "Hello, World!"
+local words=(Hello World)
+print -r -- "${(j:, :)words}!"
 }

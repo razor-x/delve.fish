@@ -86,7 +86,7 @@ function lint \
     end
 
     switch "$extension"
-        case .bash .sh .zsh
+        case .bash .sh
             set --function cmd shellcheck
             if $read_from_file; or $use_tmp_file
                 set --append cmd "$file"
@@ -99,11 +99,6 @@ function lint \
                 set --append cmd "$file"
             else
                 set --append cmd -
-            end
-        case .fish
-            set --function cmd fish --no-execute
-            if $read_from_file
-                set --append cmd "$file"
             end
         case .go
             set --function cmd golangci-lint run "$file"

@@ -1,6 +1,8 @@
 source (status dirname)/../helpers.fish; or exit 1
 
 functions --copy print_args clang-check
+functions --copy print_args fish
+functions --copy print_args zsh
 functions --copy print_args pyright
 functions --copy print_args mago
 functions --copy print_args tsc
@@ -19,6 +21,8 @@ stderr: check: no checker available for .unknown files'
 @test 'check preserves spaces in filenames' "$(invoke check 'my file.py')" = 'my file.py'
 @test 'check accepts a dotted extension override' "$(invoke check --extension .py input)" = input
 @test 'check reads C from stdin' "$(invoke check --extension .c)" = '/dev/stdin|--|--language|c|-iquote|.'
+@test 'check parses Fish without running it' "$(invoke check --extension fish input)" = '--no-config|--no-execute|--|input'
+@test 'check parses Zsh without running it' "$(invoke check --extension zsh input)" = '--no-rcs|--no-exec|--|input'
 @test 'check passes Go stdin to go vet' "$(check --extension go <input)" = 'vet|.go|sample input'
 @test 'check reads PHP from stdin' "$(invoke check --extension php)" = 'analyse|--stdin-input|/dev/stdin'
 

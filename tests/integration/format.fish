@@ -1,10 +1,15 @@
 source (status dirname)/../integration.fish; or exit 1
 
-for ext in .sh .bash .zsh
+for ext in .sh .bash
     test_rewrite format devel-world/shell/unformatted.sh 'hello_world() {
 	echo "Hello, World!"
 }' "$ext"
 end
+
+test_rewrite format devel-world/shell/unformatted.zsh 'hello_world() {
+	local words=(Hello World)
+	print -r -- "${(j:, :)words}!"
+}'
 
 test_rewrite format devel-world/c/unformatted.c "$(string collect <devel-world/c/main.c)"
 

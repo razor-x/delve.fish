@@ -22,11 +22,7 @@ test_repl devel-world/typescript/lib.ts 'helloWorld()'
 test_repl lua 'print("Hello, " .. "World!")'
 test_repl devel-world/lua/lib.lua 'hello_world()'
 test_repl php 'echo "Hello, " . "World!";'
-
-# TODO: Re-enable these cases when bpython accepts piped input.
-@echo 'SKIP Python REPL with and without a file'
-# test_repl py 'print("Hello, " + "World!")'
-# test_repl devel-world/python/lib.py 'hello_world()'
-
+test_repl py 'print("Hello, " + "World!")'
+test_repl devel-world/python/lib.py 'hello_world()'
 test_repl rb 'puts "Hello, " + "World!"'
 test_repl devel-world/ruby/lib.rb hello_world

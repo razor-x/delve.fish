@@ -5,9 +5,7 @@ function __fish_complete_lint_files
     for file in \
         "$token"*.bash \
         "$token"*.sh \
-        "$token"*.zsh \
         "$token"*.clj \
-        "$token"*.fish \
         "$token"*.go \
         "$token"*.js \
         "$token"*.jsx \
@@ -33,9 +31,7 @@ function __fish_complete_lint_extensions
     printf '%s\t%s\n' \
         bash Bash \
         sh Shell \
-        zsh Zsh \
         clj Clojure \
-        fish Fish \
         go Go \
         js JavaScript \
         jsx 'JavaScript JSX' \

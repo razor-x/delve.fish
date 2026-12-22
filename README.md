@@ -48,7 +48,8 @@ fix -e go < go/unlinted.go
 
 ### `check`
 
-Run a static analyzer or type checker on a file or stdin.
+Run a syntax checker, type checker, or static analyzer on a file or stdin.
+For Fish and Zsh, `check` parses the script without running it.
 
 ```fish
 check python/unchecked.py
@@ -106,7 +107,7 @@ serve --listen 127.0.0.1:8080
 | `.c` | `clang-format` | - | - | `clang-check` | `clang` | `clang` | - |
 | `.clj` | `cljfmt` | `clj-kondo` | - | - | - | - | `lein` |
 | `.css` | `biome` | `biome` | `biome` | - | - | - | - |
-| `.fish` | `fish_indent` | `fish` | - | - | - | `fish` | `fish` |
+| `.fish` | `fish_indent` | - | - | `fish` | - | `fish` | `fish` |
 | `.go` | `gofmt` | `golangci-lint` | `golangci-lint` | `go` | `go` | `go` | - |
 | `.graphql`, `.json`, `.jsonc` | `biome` | `biome` | - | - | - | - | - |
 | `.html` | `biome` | - | - | - | - | - | - |
@@ -122,7 +123,7 @@ serve --listen 127.0.0.1:8080
 | `.ts` | `biome` | `biome` | `biome` | `tsc` | `bun` | `bun` | `deno` |
 | `.tsx` | `biome` | `biome` | `biome` | `tsc` | `bun` | `bun` | - |
 | `.yaml`, `.yml` | `yq` | - | - | - | - | - | - |
-| `.zsh` | `shfmt` | `shellcheck` | - | - | - | `zsh` | `zsh` |
+| `.zsh` | `shfmt` | - | - | `zsh` | - | `zsh` | `zsh` |
 
 ## Development and Testing
 
