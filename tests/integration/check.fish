@@ -7,6 +7,8 @@ function test_check --argument-names fixture diagnostic code
     @test "check reports $diagnostic for $ext files" (string match --quiet "*$diagnostic*" $output) $status -eq 0
 end
 
+test_check devel-world/python/unchecked.py reportAssignmentType 1
+
 test_check devel-world/php/unchecked.php null-operand 1
 set --local output (check -e php <devel-world/php/unchecked.php 2>&1)
 @test 'check rejects invalid PHP on stdin' $status -eq 1
