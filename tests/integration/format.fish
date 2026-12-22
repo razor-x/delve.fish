@@ -6,6 +6,8 @@ for ext in .sh .bash .zsh
 }' $ext
 end
 
+test_rewrite format devel-world/c/unformatted.c "$(string collect <devel-world/c/main.c)"
+
 test_rewrite format devel-world/clojure/unformatted.clj '(def
   hello_world
   (println "Hello, World!"))'
