@@ -65,8 +65,7 @@ function lint \
     # ShellCheck uses the .bash suffix to infer Bash when there is no shebang.
     set --function tmp_extensions \
         .bash \
-        .go \
-        .js .jsx .ts .tsx .json .jsonc .css .graphql
+        .go
 
     if $use_stdin; and contains "$extension" $tmp_extensions
         set --function use_tmp_file true
@@ -109,7 +108,12 @@ function lint \
         case .go
             set --function cmd golangci-lint run "$file"
         case .js .jsx .ts .tsx .json .jsonc .css .graphql
-            set --function cmd biome lint "$file"
+            set --function cmd biome lint
+            if $read_from_file
+                set --append cmd "$file"
+            else
+                set --append cmd --stdin-file-path="tmp.$extension"
+            end
         case .toml
             set --function cmd tombi lint
             if $read_from_file

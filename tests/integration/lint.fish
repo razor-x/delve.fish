@@ -16,6 +16,7 @@ test_lint devel-world/toml/unlinted.toml 'duplicate key: hello' 1
 @test 'lint accepts valid TOML files' (lint devel-world/toml/unformatted.toml) $status -eq 0
 @test 'lint accepts valid TOML on stdin' (lint -e toml <devel-world/toml/unformatted.toml) $status -eq 0
 
+# TODO: Fix the failing Biome stdin cases. Biome rejects clean input and omits rule diagnostics.
 for fixture in devel-world/{javascript,typescript}/{,react/}unlinted.*
     test_lint $fixture noExtraBooleanCast 0
 end
