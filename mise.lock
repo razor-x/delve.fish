@@ -797,6 +797,12 @@ url = "https://raw.githubusercontent.com/jorgebucaran/fishtape/4.1.1/functions/f
 checksum = "sha256:c9c92c42ee816bbf5fab8b4c17a0ef3a35ceb774b983a07df0010d0ca3e143c0"
 url = "https://raw.githubusercontent.com/jorgebucaran/fishtape/4.1.1/functions/fishtape.fish"
 
+[[tools."pipx:bpython"]]
+version = "0.26"
+backend = "pipx:bpython"
+specifiers = ["0"]
+uv = { path = ".mise/locks/pipx-bpython/0.26", digest = "sha256:03243c518100bceebe8df541bdd799aa783b21ea10f2382355681aa4ce8123e0" }
+
 [[tools."pipx:mdformat"]]
 version = "1.0.0"
 backend = "pipx:mdformat"
