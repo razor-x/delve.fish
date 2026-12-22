@@ -9,6 +9,7 @@ test_lint devel-world/fish/unlinted.fish 'Missing end' 127
 test_lint devel-world/lua/unlinted.lua unused_variable 1
 test_lint devel-world/php/unlinted.php block-statement 0
 test_lint devel-world/python/unlinted.py F401 1
+test_lint devel-world/ruby/unlinted.rb Lint/UselessAssignment 1
 
 test_lint devel-world/toml/unlinted.toml 'duplicate key: hello' 1
 @test 'lint accepts valid TOML files' (lint devel-world/toml/unformatted.toml) $status -eq 0

@@ -788,6 +788,11 @@ version = "0.16.1"
 backend = "gem:pry"
 specifiers = ["0"]
 
+[[tools."gem:rubocop"]]
+version = "1.93.0"
+backend = "gem:rubocop"
+specifiers = ["1"]
+
 [[tools."github:Kampfkarren/selene"]]
 version = "0.33.0"
 backend = "github:Kampfkarren/selene"

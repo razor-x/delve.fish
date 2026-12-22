@@ -6,6 +6,10 @@ end
 
 test_rewrite fix devel-world/python/unlinted.py "$(tail -n +2 devel-world/python/unlinted.py)"
 
+test_rewrite fix devel-world/ruby/unlinted.rb 'def hello_world
+  puts "Hello, World!"
+end'
+
 set --local php "$TMPDIR/unlinted.php"
 cp devel-world/php/unlinted.php "$php"; or exit 1
 fix "$php" >/dev/null

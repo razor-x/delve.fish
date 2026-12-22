@@ -23,6 +23,8 @@ test_rewrite format devel-world/markdown/unformatted.md '# Hello, World!'
 test_rewrite format devel-world/php/unformatted.php "$(string collect <devel-world/php/lib.php)"
 test_rewrite format devel-world/python/unformatted.py "$(string collect <devel-world/python/lib.py)"
 
+test_rewrite format devel-world/ruby/unformatted.rb "$(string collect <devel-world/ruby/lib.rb)"
+
 test_rewrite format devel-world/toml/unformatted.toml 'hello = "World"'
 
 for lang in javascript typescript
