@@ -58,7 +58,7 @@ function check \
 
     if test -z "$extension"
         echo "check: cannot check files missing a file extension: $file" >&2
-        echo "use 'check --extension EXT FILE' to check this file" >&2
+        echo "use 'check -e EXT FILE' to check this file" >&2
         return 1
     end
 

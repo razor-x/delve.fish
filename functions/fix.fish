@@ -58,7 +58,7 @@ function fix \
 
     if test -z "$extension"
         echo "fix: cannot fix files missing a file extension: $file" >&2
-        echo "use 'fix --extension EXT FILE' to fix this file" >&2
+        echo "use 'fix -e EXT FILE' to fix this file" >&2
         return 1
     end
 

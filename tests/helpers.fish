@@ -32,7 +32,7 @@ function test_extension_errors --argument-names cmd tool
     test_file_errors "$cmd" "$tool"
     @test "$cmd rejects files without an extension" "$(invoke "$cmd" input)" = "exit 1
 stderr: $cmd: cannot $cmd files missing a file extension: input
-use '$cmd --extension EXT FILE' to $cmd this file"
+use '$cmd -e EXT FILE' to $cmd this file"
     @test "$cmd requires an extension for stdin" "$(invoke "$cmd")" = "exit 1
 stderr: usage: COMMAND | $cmd (-e | --extension) EXT"
     @test "$cmd requires a value for -e" "$(invoke "$cmd" -e)" = "exit 2

@@ -9,8 +9,9 @@ Delve picks a tool by file extension so the same Fish commands work across langu
 
 ## Conventions
 
-- Apply conventions consistently across the repository, including tests, recipes, and examples.
-- Use full `--long` CLI flags when available, except when testing or documenting a short alias.
+- Use full `--long` CLI flags in project code, tests, and recipes when available, except when testing a short alias.
+- Use `-e` in CLI hints and README examples and show both `-e` and `--extension` in usage text.
+- Preserve the upstream template's contributing instructions and GitHub Actions workflows when applying project conventions.
 - Keep each autoloadable Fish function in a matching file in `functions/`.
 - Group extensions that share behavior in a named list such as `tmp_extensions` and use `contains` to set the flag once.
   Keep tool-specific arguments, file placement, and exit status handling in the corresponding `case` blocks.

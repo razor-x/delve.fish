@@ -58,7 +58,7 @@ function lint \
 
     if test -z "$extension"
         echo "lint: cannot lint files missing a file extension: $file" >&2
-        echo "use 'lint --extension EXT FILE' to lint this file" >&2
+        echo "use 'lint -e EXT FILE' to lint this file" >&2
         return 1
     end
 

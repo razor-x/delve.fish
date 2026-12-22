@@ -57,7 +57,7 @@ function run \
 
     if test -z "$extension"
         echo "run: cannot run files missing a file extension: $file" >&2
-        echo "use 'run --extension EXT FILE' to run this file" >&2
+        echo "use 'run -e EXT FILE' to run this file" >&2
         return 1
     end
 

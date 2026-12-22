@@ -24,7 +24,7 @@ Preview formatted code by reading from stdin,
 or pass a filename to edit it in place.
 
 ```fish
-format --extension py < python/unformatted.py
+format -e py < python/unformatted.py
 format python/unformatted.py
 ```
 
@@ -43,7 +43,7 @@ With stdin, `fix` prints the corrected source instead.
 
 ```fish
 fix python/unlinted.py
-fix --extension go < go/unlinted.go
+fix -e go < go/unlinted.go
 ```
 
 ### `check`
@@ -52,7 +52,7 @@ Run a static analyzer or type checker on a file or stdin.
 
 ```fish
 check python/unchecked.py
-check --extension c < c/unchecked.c
+check -e c < c/unchecked.c
 ```
 
 ### `compile`
@@ -249,9 +249,9 @@ Please submit and comment on bug reports and feature requests.
 To submit a patch:
 
 1. Fork it (<https://github.com/razor-x/delve.fish/fork>).
-1. Create your feature branch (`git switch --create my-new-feature`).
+1. Create your feature branch (`git checkout -b my-new-feature`).
 1. Make changes.
-1. Commit your changes (`git commit --all --message 'Add some feature'`).
+1. Commit your changes (`git commit -am 'Add some feature'`).
 1. Push to the branch (`git push origin my-new-feature`).
 1. Create a new Pull Request.
 
