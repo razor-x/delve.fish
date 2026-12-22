@@ -63,6 +63,7 @@ function check \
     end
 
     set --function stdin_extensions \
+        .c \
         .php
 
     if $use_stdin; and not contains "$extension" $stdin_extensions
@@ -72,7 +73,12 @@ function check \
 
     switch "$extension"
         case .c
-            set --function cmd clang-check "$file"
+            set --function cmd clang-check
+            if $read_from_file
+                set --append cmd "$file"
+            else
+                set --append cmd /dev/stdin -- -x c -iquote .
+            end
         case .go
             set --function cmd go vet "$file"
         case .php

@@ -7,10 +7,22 @@ function test_check --argument-names fixture diagnostic code
     @test "check reports $diagnostic for $ext files" (string match --quiet "*$diagnostic*" $output) $status -eq 0
 end
 
+function test_check_stdin --argument-names fixture diagnostic code
+    set --local ext (path extension $fixture)
+    set --local output (cat "$fixture" | check -e $ext 2>&1)
+    @test "check rejects $ext stdin with $diagnostic" $status -eq $code
+    @test "check reports $diagnostic for $ext stdin" (string match --quiet "*$diagnostic*" $output) $status -eq 0
+end
+
 begin
     set --local --export C_INCLUDE_PATH (clang -print-resource-dir)/include
     test_check devel-world/c/unchecked.c 'incompatible pointer to integer conversion' 1
     @test 'check accepts valid C' (check devel-world/c/main.c 2>/dev/null) $status -eq 0
+    test_check_stdin devel-world/c/unchecked.c 'incompatible pointer to integer conversion' 1
+    pushd "$TMPDIR"; or exit 1
+    echo 'int value;' >local.h
+    @test 'check finds quoted C headers in the current directory' (echo '#include "local.h"' | check -e c) $status -eq 0
+    popd
 end
 
 test_check devel-world/go/unchecked.go 'cannot use "not an int"' 1

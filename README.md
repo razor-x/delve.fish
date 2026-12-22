@@ -48,9 +48,12 @@ fix python/unlinted.py
 ### `check`
 
 Run a static analyzer or type checker.
-Only PHP supports checks from stdin.
+For C on stdin, `clang-check` looks for quoted headers in the current directory.
+Pass a filename to use the project's compilation database.
+PHP also supports stdin.
 
 ```fish
+check -e c < c/unchecked.c
 check python/unchecked.py
 ```
 

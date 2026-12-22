@@ -159,14 +159,9 @@ check:
     -check typescript/unchecked.ts
     -check typescript/react/unchecked.tsx
 
-# TODO
-# check_stdin:
-#     -cat c/unchecked.c | check -e c
-#     -cat go/unchecked.go | check -e go
-#     -cat php/unchecked.php | check -e php
-#     -cat python/unchecked.py | check -e py
-#     -cat typescript/unchecked.ts | check -e ts
-#     -cat typescript/react/unchecked.tsx | check -e tsx
+check_stdin:
+    -check -e c < c/unchecked.c
+    -check -e php < php/unchecked.php
 
 serve:
     serve
