@@ -71,15 +71,51 @@ to your shell's PATH configuration.
 
 ## Agent instructions
 
-Copy this into your `AGENTS.md` or equivalent instructions file:
+Copy the version for your shell into `AGENTS.md` or an equivalent instructions file.
+
+### Fish as your interactive shell
 
 ```markdown
-Use `delve` to format, lint, fix, check, compile, and run code, start REPLs, and serve files.
-Prefer established project commands or tools when available.
-Run `delve --help` to see the available commands.
-When sharing code or suggesting next steps, include relevant `delve` commands.
-If the user has Delve installed through Fisher, use the standalone Fish
-commands instead (e.g., `run main.py` rather than `delve run main.py`).
+### Shell and development tools
+
+I use Fish shell.
+The agent's shell may not be fish.
+Write user-facing commands for Fish regardless of `$SHELL`.
+
+Use established project commands when available.
+Otherwise, use Delve for formatting, linting, fixing, checking,
+compiling, running code, starting REPLs, and serving files.
+
+- Run `delve --help` to discover available commands.
+- When executing Delve commands, use `delve <command>`.
+- When showing me Delve commands, use the standalone Fish functions
+  provided by Fisher (e.g., `format main.py` and `run main.py`).
+
+Format every file you create or modify and run relevant checks
+before reporting completion.
+This includes Markdown you generate or edit, one-line scripts, and examples.
+
+If a tool fails or is unavailable, report what prevented its use.
+```
+
+### Any other interactive shell
+
+```markdown
+### Shell and development tools
+
+Use established project commands when available.
+Otherwise, use Delve for formatting, linting, fixing, checking,
+compiling, running code, starting REPLs, and serving files.
+
+- Run `delve --help` to discover available commands.
+- Use `delve <command>` both when executing Delve commands and when
+  showing them to me (e.g., `delve format main.py` and `delve run main.py`).
+
+Format every file you create or modify and run relevant checks
+before reporting completion.
+This includes Markdown you generate or edit, one-line scripts, and examples.
+
+If a tool fails or is unavailable, report what prevented its use.
 ```
 
 ## Commands
