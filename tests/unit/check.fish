@@ -21,3 +21,14 @@ stderr: check: no checker available for .unknown files'
 @test 'check reads C from stdin' "$(invoke check -e .c)" = '/dev/stdin|--|-x|c|-iquote|.'
 @test 'check passes Go stdin to go vet' "$(check -e go <input)" = 'vet|.go|sample input'
 @test 'check reads PHP from stdin' "$(invoke check -e php)" = 'analyse|--stdin-input|/dev/stdin'
+
+function cat
+    return 23
+end
+@test 'check stops before Pyright if copying stdin fails' (check -e py <input) $status -eq 23
+@test 'check removes incomplete stdin files' (count delve_*.py) -eq 0
+
+function mktemp
+    return 24
+end
+@test 'check stops if temporary directory creation fails' (check -e go <input) $status -eq 24

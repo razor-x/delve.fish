@@ -62,17 +62,11 @@ function fix \
         return 1
     end
 
-    if $use_stdin; and contains "$extension" .go .php
-        set --function tmp_dir (mktemp -d ./.delve.XXXXXXXXXX)
-        or return
-        set --function file "$tmp_dir/stdin$extension"
-    end
-
     # TODO: if $read_from_file but not $write_to_file don't --write
 
     switch "$extension"
         case .go
-            set --function cmd golangci-lint run --fix "$file"
+            set --function cmd golangci-lint run --fix
         case .js .jsx .ts .tsx .css
             set --function cmd biome lint --write
             if $read_from_file
@@ -81,7 +75,7 @@ function fix \
                 set --append cmd --stdin-file-path "tmp.$extension"
             end
         case .php
-            set --function cmd mago lint --fix "$file"
+            set --function cmd mago lint --fix
         case .py
             set --function cmd ruff check --fix
             if $read_from_file
@@ -101,20 +95,12 @@ function fix \
             return 2
     end
 
-    if set --query --function tmp_dir
-        set --function result
-        if cat >"$file"
-            $cmd >&2
-            set result $status
-            if test $result -eq 0; or test "$extension" = .go -a $result -eq 1
-                cat "$file"; or set result $status
-            end
-        else
-            set result $status
+    if contains "$extension" .go .php
+        if $use_stdin
+            __delve_with_stdin_file fix "$extension" $cmd
+            return
         end
-        rm -f -- "$file"
-        rmdir -- "$tmp_dir"
-        return $result
+        set --append cmd "$file"
     end
 
     $cmd

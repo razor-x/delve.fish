@@ -17,6 +17,7 @@ Run them from that directory with Delve loaded in Fish.
 For `format`, `lint`, `fix`, `check`, and `run`,
 use `-e EXT` or `--extension EXT` to override the file extension.
 When reading from stdin, provide the extension instead of a filename.
+`check` and `fix` need write access to the current directory when they create temporary files.
 
 ### `format`
 
@@ -68,6 +69,7 @@ When piping code, run `check` from the directory where the source belongs.
 - Go: `go vet` checks one file in a temporary subdirectory of the current directory.
   Run it inside the module so Go can resolve `internal` imports.
 - Python, TypeScript, and TSX: `check` creates a temporary file in the current directory so relative imports resolve there.
+  This requires a `mktemp` that accepts a suffix after the `X` placeholders, such as GNU `mktemp`.
   As with a named file, `tsc` checks the file directly and ignores `tsconfig.json`.
 
 ### `compile`

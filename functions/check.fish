@@ -62,57 +62,32 @@ function check \
         return 1
     end
 
-    if $use_stdin
-        switch "$extension"
-            case .go
-                set --function tmp_dir (mktemp -d ./.delve.XXXXXXXXXX)
-                or return
-                set --function file "$tmp_dir/stdin.go"
-            case .py .ts .tsx
-                set --function file (mktemp "./delve_XXXXXXXXXX$extension")
-                or return
-        end
-    end
-
     switch "$extension"
         case .c
             set --function cmd clang-check
-            if $read_from_file
-                set --append cmd "$file"
-            else
-                set --append cmd /dev/stdin -- -x c -iquote .
-            end
         case .go
-            set --function cmd go vet "$file"
+            set --function cmd go vet
         case .php
             set --function cmd mago analyse
-            if $read_from_file
-                set --append cmd "$file"
-            else
-                set --append cmd --stdin-input /dev/stdin
-            end
         case .py
-            set --function cmd pyright "$file"
+            set --function cmd pyright
         case .ts .tsx
             set --function cmd tsc --noEmit
             if test "$extension" = .tsx
                 set --append cmd --jsx react-jsx --skipLibCheck
             end
-            set --append cmd "$file"
         case '*'
             echo "check: no checker available for $extension files" >&2
             return 2
     end
 
-    if $use_stdin; and set --query --function file
-        cat >"$file"; and $cmd
-        set --function result $status
-        rm -f -- "$file"
-        if set --query --function tmp_dir
-            rmdir -- "$tmp_dir"
-        end
-        return $result
+    if $read_from_file
+        $cmd "$file"
+    else if test "$extension" = .c
+        $cmd /dev/stdin -- -x c -iquote .
+    else if test "$extension" = .php
+        $cmd --stdin-input /dev/stdin
+    else
+        __delve_with_stdin_file check "$extension" $cmd
     end
-
-    $cmd
 end
