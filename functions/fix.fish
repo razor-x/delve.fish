@@ -105,7 +105,7 @@ function fix \
     end
 
     if $use_tmp_file
-        set --function file "$(__delve_stdin_file $tmp_options "$extension")"
+        set --function file "$(__delve_stdin_file "$extension" $tmp_options)"
         or return
         cat >"$file"
         set --function result "$status"

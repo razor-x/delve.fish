@@ -1,8 +1,10 @@
-function __delve_stdin_file
-    argparse directory -- $argv
+function __delve_stdin_file \
+    --description 'Create a temporary file for stdin and register cleanup' \
+    --argument-names suffix
+
+    argparse directory -- $argv[2..]
     or return
 
-    set --function suffix "$argv[1]"
     set --function dir
     set --function file
     if set --query --function _flag_directory
