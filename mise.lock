@@ -783,6 +783,11 @@ checksum_source = "mise-versions"
 url = "https://github.com/fish-shell/fish-shell/releases/download/4.9.3/fish-4.9.3.pkg"
 url_api = "https://api.github.com/repos/fish-shell/fish-shell/releases/assets/551147059"
 
+[[tools."gem:pry"]]
+version = "0.16.1"
+backend = "gem:pry"
+specifiers = ["0"]
+
 [[tools."github:Kampfkarren/selene"]]
 version = "0.33.0"
 backend = "github:Kampfkarren/selene"
