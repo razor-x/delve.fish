@@ -23,6 +23,11 @@ for lang in javascript typescript
     test_rewrite format $jsx "$(string replace '<App/>' '<App />' <$jsx)"
 end
 
+for ext in .yaml .yml
+    test_rewrite format devel-world/yaml/unformatted.yaml '---
+hello: World' $ext
+end
+
 for ext in .json .jsonc
     test_rewrite format devel-world/json/unformatted.json '{ "hello": "world" }' $ext
 end

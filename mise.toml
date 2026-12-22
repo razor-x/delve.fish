@@ -11,6 +11,7 @@ tombi = "1"
 shellcheck = "0"
 shfmt = "3"
 stylua = "2"
+yq = "4"
 
 [tasks.test]
 extends = "integration"
