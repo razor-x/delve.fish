@@ -13,18 +13,18 @@ test_lint devel-world/python/unlinted.py F401 1
 test_lint devel-world/ruby/unlinted.rb Lint/UselessAssignment 1
 
 test_lint devel-world/toml/unlinted.toml 'duplicate key: hello' 1
-@test 'lint accepts valid TOML files' (lint devel-world/toml/unformatted.toml) $status -eq 0
-@test 'lint accepts valid TOML on stdin' (lint -e toml <devel-world/toml/unformatted.toml) $status -eq 0
+@test 'lint accepts valid TOML files' (lint devel-world/toml/unformatted.toml) "$status" -eq 0
+@test 'lint accepts valid TOML on stdin' (lint --extension toml <devel-world/toml/unformatted.toml) "$status" -eq 0
 
 for fixture in devel-world/{javascript,typescript}/{,react/}unlinted.*
-    test_lint $fixture noExtraBooleanCast 0
+    test_lint "$fixture" noExtraBooleanCast 0
 end
 for ext in .json .jsonc
-    test_lint devel-world/json/unlinted.json noDuplicateObjectKeys 1 $ext
+    test_lint devel-world/json/unlinted.json noDuplicateObjectKeys 1 "$ext"
 end
 test_lint devel-world/css/unlinted.css noUnknownProperty 1
 test_lint devel-world/graphql/unlinted.graphql useGraphqlNamedOperations 1
 
 # TODO: Re-enable this assertion when Biome accepts clean stdin.
 @echo 'SKIP lint accepts clean JavaScript on stdin'
-# @test 'lint accepts clean JavaScript on stdin' (lint -e js <devel-world/javascript/main.js >/dev/null) $status -eq 0
+# @test 'lint accepts clean JavaScript on stdin' (lint --extension js <devel-world/javascript/main.js >/dev/null) "$status" -eq 0

@@ -1,4 +1,4 @@
-set shell := ["fish", "--no-config", "-C", "set -p fish_function_path (path resolve ../functions)", "-c"]
+set shell := ["fish", "--no-config", "--init-command", "set --prepend fish_function_path (path resolve ../functions)", "--command"]
 
 compile:
     compile c/main.c
@@ -19,17 +19,16 @@ fix:
     -fix typescript/unlinted.ts
     -fix typescript/react/unlinted.tsx
 
-# TODO
-# fix_stdin:
-#     -cat css/unlinted.css | fix -e css
-#     -cat graphql/unlinted.graphql | fix -e graphql
-#     -cat javascript/unlinted.js | fix -e js
-#     -cat javascript/react/unlinted.jsx | fix -e jsx
-#     -cat php/unlinted.php | fix -e php
-#     -cat python/unlinted.py | fix -e py
-#     -cat ruby/unlinted.rb | fix -e rb
-#     -cat typescript/unlinted.ts | fix -e ts
-#     -cat typescript/react/unlinted.tsx | fix -e tsx
+fix_stdin:
+    -fix --extension css < css/unlinted.css
+    -fix --extension go < go/unlinted.go
+    -fix --extension js < javascript/unlinted.js
+    -fix --extension jsx < javascript/react/unlinted.jsx
+    -fix --extension php < php/unlinted.php
+    -fix --extension py < python/unlinted.py
+    -fix --extension rb < ruby/unlinted.rb
+    -fix --extension ts < typescript/unlinted.ts
+    -fix --extension tsx < typescript/react/unlinted.tsx
 
 format:
     format c/unformatted.c
@@ -55,28 +54,28 @@ format:
     format yaml/unformatted.yaml
 
 format_stdin:
-    cat c/unformatted.c | format -e c
-    cat clojure/unformatted.clj | format -e clj
-    cat css/unformatted.css | format -e css
-    cat fish/unformatted.fish | format -e fish
-    cat go/unformatted.go | format -e go
-    cat graphql/unformatted.graphql | format -e graphql
-    cat html/unformatted.html | format -e html
-    cat javascript/unformatted.js | format -e js
-    cat javascript/react/unformatted.jsx | format -e jsx
-    cat json/unformatted.json | format -e json
-    cat markdown/unformatted.md | format -e md
-    cat lua/unformatted.lua | format -e lua
+    cat c/unformatted.c | format --extension c
+    cat clojure/unformatted.clj | format --extension clj
+    cat css/unformatted.css | format --extension css
+    cat fish/unformatted.fish | format --extension fish
+    cat go/unformatted.go | format --extension go
+    cat graphql/unformatted.graphql | format --extension graphql
+    cat html/unformatted.html | format --extension html
+    cat javascript/unformatted.js | format --extension js
+    cat javascript/react/unformatted.jsx | format --extension jsx
+    cat json/unformatted.json | format --extension json
+    cat markdown/unformatted.md | format --extension md
+    cat lua/unformatted.lua | format --extension lua
     # TODO: Enable once supported
-    # cat php/unformatted.php | format -e php
-    cat python/unformatted.py | format -e py
-    cat ruby/unformatted.rb | format -e rb
-    cat shell/unformatted.sh | format -e sh
-    cat shell/unformatted.zsh | format -e zsh
-    cat toml/unformatted.toml | format -e toml
-    cat typescript/unformatted.ts | format -e ts
-    cat typescript/react/unformatted.tsx | format -e tsx
-    cat yaml/unformatted.yaml | format -e yaml
+    # cat php/unformatted.php | format --extension php
+    cat python/unformatted.py | format --extension py
+    cat ruby/unformatted.rb | format --extension rb
+    cat shell/unformatted.sh | format --extension sh
+    cat shell/unformatted.zsh | format --extension zsh
+    cat toml/unformatted.toml | format --extension toml
+    cat typescript/unformatted.ts | format --extension ts
+    cat typescript/react/unformatted.tsx | format --extension tsx
+    cat yaml/unformatted.yaml | format --extension yaml
 
 lint:
     -lint clojure/unlinted.clj
@@ -139,17 +138,17 @@ run:
     run typescript/main.ts
 
 run_stdin:
-    cat c/main.c | run -e c
-    cat fish/main.fish | run -e fish
-    cat go/main.go | run -e go
-    cat javascript/main.js | run -e js
-    cat lua/lua.py | run -e lua
-    cat php/main.php | run -e php
-    cat python/main.py | run -e py
-    cat ruby/main.rb | run -e rb
-    cat shell/main.sh | run -e sh
-    cat shell/main.zsh | run -e zsh
-    cat typescript/main.ts | run -e ts
+    cat c/main.c | run --extension c
+    cat fish/main.fish | run --extension fish
+    cat go/main.go | run --extension go
+    cat javascript/main.js | run --extension js
+    cat lua/lua.py | run --extension lua
+    cat php/main.php | run --extension php
+    cat python/main.py | run --extension py
+    cat ruby/main.rb | run --extension rb
+    cat shell/main.sh | run --extension sh
+    cat shell/main.zsh | run --extension zsh
+    cat typescript/main.ts | run --extension ts
 
 check:
     -check c/unchecked.c
@@ -159,20 +158,19 @@ check:
     -check typescript/unchecked.ts
     -check typescript/react/unchecked.tsx
 
-# TODO
-# check_stdin:
-#     -cat c/unchecked.c | check -e c
-#     -cat go/unchecked.go | check -e go
-#     -cat php/unchecked.php | check -e php
-#     -cat python/unchecked.py | check -e py
-#     -cat typescript/unchecked.ts | check -e ts
-#     -cat typescript/react/unchecked.tsx | check -e tsx
+check_stdin:
+    -check --extension c < c/unchecked.c
+    -check --extension go < go/unchecked.go
+    -check --extension php < php/unchecked.php
+    -check --extension py < python/unchecked.py
+    -check --extension ts < typescript/unchecked.ts
+    -check --extension tsx < typescript/react/unchecked.tsx
 
 serve:
     serve
 
 reset:
-    rm -f \
+    rm --force \
         c/main \
         go/main \
         javascript/main.dist.js \

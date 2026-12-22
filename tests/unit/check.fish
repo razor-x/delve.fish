@@ -1,11 +1,34 @@
 source (status dirname)/../helpers.fish; or exit 1
 
+functions --copy print_args clang-check
 functions --copy print_args pyright
 functions --copy print_args mago
+functions --copy print_args tsc
+
+function go
+    print_args "$argv[1]" (path extension "$argv[2]") (string collect <"$argv[2]")
+end
 
 test_filter_errors check checker
-@test 'check requires a filename for Python' "$(invoke check -e py)" = 'exit 2
-stderr: check: checking .py files requires a filename'
+@test 'check gives Pyright a Python source file for stdin' (string match --quiet '*.py' (check --extension py <input)) "$status" -eq 0
+@test 'check removes the Python source file' (count delve_*.py) -eq 0
+@test 'check uses tsc without emitting JavaScript for stdin' (string match --quiet -- '--noEmit|*.ts' (check --extension ts <input)) "$status" -eq 0
+@test 'check keeps JSX enabled for TSX stdin' (string match --quiet -- '--noEmit|--jsx|react-jsx|--skipLibCheck|*.tsx' (check --extension .tsx <input)) "$status" -eq 0
+@test 'check rejects unsupported stdin extensions' "$(invoke check --extension unknown)" = 'exit 2
+stderr: check: no checker available for .unknown files'
 @test 'check preserves spaces in filenames' "$(invoke check 'my file.py')" = 'my file.py'
 @test 'check accepts a dotted extension override' "$(invoke check --extension .py input)" = input
-@test 'check reads PHP from stdin' "$(invoke check -e php)" = 'analyse|--stdin-input|/dev/stdin'
+@test 'check reads C from stdin' "$(invoke check --extension .c)" = '/dev/stdin|--|--language|c|-iquote|.'
+@test 'check passes Go stdin to go vet' "$(check --extension go <input)" = 'vet|.go|sample input'
+@test 'check reads PHP from stdin' "$(invoke check --extension php)" = 'analyse|--stdin-input|/dev/stdin'
+
+function cat
+    return 23
+end
+@test 'check stops before Pyright if copying stdin fails' (check --extension py <input) "$status" -eq 23
+@test 'check removes incomplete stdin files' (count delve_*.py) -eq 0
+
+function mktemp
+    return 24
+end
+@test 'check stops if temporary directory creation fails' (check --extension go <input) "$status" -eq 24

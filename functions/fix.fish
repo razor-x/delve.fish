@@ -1,5 +1,5 @@
 function fix \
-    --description 'Fix linter issues in a file or supported stdin with an appropriate code linter'
+    --description 'Fix linter issues in a file or stdin with an appropriate code linter'
 
     argparse 'e/extension=' -- $argv
     or return
@@ -62,42 +62,41 @@ function fix \
         return 1
     end
 
-    set --function stdin_extensions \
-        .css .js .jsx .ts .tsx \
-        .py \
-        .rb
+    set --function tmp_extensions \
+        .go \
+        .php
 
-    if $use_stdin; and not contains "$extension" $stdin_extensions
-        echo "fix: fixing $extension files requires a filename" >&2
-        return 2
+    if $use_stdin; and contains "$extension" $tmp_extensions
+        set --function use_tmp_file true
+    else
+        set --function use_tmp_file false
     end
 
     # TODO: if $read_from_file but not $write_to_file don't --write
 
+    set --function tmp_options
     switch "$extension"
         case .go
-            set --function cmd golangci-lint run --fix "$file"
+            set --function cmd golangci-lint run --fix
+            set --append tmp_options --directory
+            set --function print_statuses 0 1
         case .js .jsx .ts .tsx .css
             set --function cmd biome lint --write
-            if $read_from_file
-                set --append cmd "$file"
-            else
+            if $use_stdin
                 set --append cmd --stdin-file-path "tmp.$extension"
             end
         case .php
-            set --function cmd mago lint --fix "$file"
+            set --function cmd mago lint --fix
+            set --append tmp_options --directory
+            set --function print_statuses 0
         case .py
             set --function cmd ruff check --fix
-            if $read_from_file
-                set --append cmd "$file"
-            else
+            if $use_stdin
                 set --append cmd --stdin-filename tmp.py -
             end
         case .rb
             set --function cmd rubocop --enable-pending-cops --lint --autocorrect
-            if $read_from_file
-                set --append cmd "$file"
-            else
+            if $use_stdin
                 set --append cmd --stderr --stdin tmp.rb
             end
         case '*'
@@ -105,5 +104,24 @@ function fix \
             return 2
     end
 
+    if $use_tmp_file
+        set --function file "$(__delve_stdin_file "$extension" $tmp_options)"
+        or return
+        cat >"$file"
+        set --function result "$status"
+        if test "$result" -eq 0
+            $cmd "$file" >&2
+            set result "$status"
+            if contains "$result" $print_statuses
+                cat "$file"; or set result "$status"
+            end
+        end
+        emit "delve_cleanup:$file"
+        return "$result"
+    end
+
+    if $read_from_file
+        set --append cmd "$file"
+    end
     $cmd
 end

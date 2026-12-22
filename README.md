@@ -39,19 +39,20 @@ lint python/unlinted.py
 ### `fix`
 
 Apply the linter's automatic fixes in place.
-Only CSS, JavaScript, JSX, TypeScript, TSX, Python, and Ruby support fixes from stdin.
+With stdin, `fix` prints the corrected source instead.
 
 ```fish
 fix python/unlinted.py
+fix -e go < go/unlinted.go
 ```
 
 ### `check`
 
-Run a static analyzer or type checker.
-Only PHP supports checks from stdin.
+Run a static analyzer or type checker on a file or stdin.
 
 ```fish
 check python/unchecked.py
+check -e c < c/unchecked.c
 ```
 
 ### `compile`

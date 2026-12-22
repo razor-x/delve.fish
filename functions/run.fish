@@ -94,7 +94,7 @@ function run \
             if not string match --quiet '*/*' "$output"
                 set output "./$output"
             end
-            set compile_cmd clang -o "$output" "$file"
+            set compile_cmd clang --output "$output" "$file"
             set --function cmd "$output"
         case .fish
             set --function cmd fish

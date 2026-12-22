@@ -3,7 +3,7 @@ source (status dirname)/../integration.fish; or exit 1
 for ext in .sh .bash .zsh
     test_rewrite format devel-world/shell/unformatted.sh 'hello_world() {
 	echo "Hello, World!"
-}' $ext
+}' "$ext"
 end
 
 test_rewrite format devel-world/c/unformatted.c "$(string collect <devel-world/c/main.c)"
@@ -32,19 +32,19 @@ test_rewrite format devel-world/ruby/unformatted.rb "$(string collect <devel-wor
 test_rewrite format devel-world/toml/unformatted.toml 'hello = "World"'
 
 for lang in javascript typescript
-    set --local ext (string sub --length 1 $lang)s
-    test_rewrite format devel-world/$lang/unformatted.$ext "$(string collect <devel-world/$lang/lib.$ext)"
-    set --local jsx devel-world/$lang/react/unformatted.{$ext}x
-    test_rewrite format $jsx "$(string replace '<App/>' '<App />' <$jsx)"
+    set --local ext (string sub --length 1 "$lang")s
+    test_rewrite format "devel-world/$lang/unformatted.$ext" "$(string collect <"devel-world/$lang/lib.$ext")"
+    set --local jsx "devel-world/$lang/react/unformatted.$ext"x
+    test_rewrite format "$jsx" "$(string replace '<App/>' '<App />' <"$jsx")"
 end
 
 for ext in .yaml .yml
     test_rewrite format devel-world/yaml/unformatted.yaml '---
-hello: World' $ext
+hello: World' "$ext"
 end
 
 for ext in .json .jsonc
-    test_rewrite format devel-world/json/unformatted.json '{ "hello": "world" }' $ext
+    test_rewrite format devel-world/json/unformatted.json '{ "hello": "world" }' "$ext"
 end
 
 test_rewrite format devel-world/css/unformatted.css 'body {

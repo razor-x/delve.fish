@@ -3,8 +3,24 @@
 Delve picks a tool by file extension so the same Fish commands work across languages.
 
 - When changing a command in `functions/`, keep its usage text, Fish completions in `completions/`, and `README.md` in sync.
+- In `README.md`, document how to use commands and what users can expect, not implementation details.
 - When adding file types or changing tools, update the support table in `README.md`.
 - In `devel-world/`, preserve the intentional formatting, lint, and type errors in `unformatted.*`, `unlinted.*`, and `unchecked.*`.
+
+## Conventions
+
+- Use full `--long` CLI flags in project code, tests, and recipes when available, except when testing a short alias.
+- Use `-e` in CLI hints and README examples and show both `-e` and `--extension` in usage text.
+- Preserve the upstream template's contributing instructions and GitHub Actions workflows when applying project conventions.
+- Keep each autoloadable Fish function in a matching file in `functions/`.
+- Group extensions that share behavior in a named list such as `tmp_extensions` and use `contains` to set the flag once.
+  Keep tool-specific arguments, file placement, and exit status handling in the corresponding `case` blocks.
+- Use `--function` for function-scoped variables, including `read` destinations.
+  Use `--local` for block-scoped variables.
+- Quote scalars as `"$var"` so they pass one argument even when unset.
+  Leave lists such as `$argv` unquoted when each element is a separate argument.
+- Use `if $flag` only when every path sets the flag to `true` or `false` before use.
+  Quote it when passing it as an argument.
 
 ## Development
 

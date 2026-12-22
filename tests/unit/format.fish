@@ -6,7 +6,7 @@ touch config.toml
 
 test_filter_errors format formatter
 @test 'format preserves spaces in filenames' "$(invoke format 'my file.py')" = 'format|my file.py'
-@test 'format accepts an extension override' "$(invoke format -e py input)" = 'format|input'
+@test 'format accepts an extension override' "$(invoke format --extension py input)" = 'format|input'
 @test 'format reads Python from stdin' "$(invoke format --extension .py)" = 'format|--stdin-filename|tmp.py|-'
 @test 'format passes TOML files to Tombi' "$(invoke format config.toml)" = 'format|config.toml'
-@test 'format reads TOML from stdin' "$(invoke format -e toml)" = 'format|-'
+@test 'format reads TOML from stdin' "$(invoke format --extension toml)" = 'format|-'

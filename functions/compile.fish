@@ -61,7 +61,7 @@ function compile \
 
     switch "$extension"
         case .c
-            set --function cmd clang -o "$output" "$file"
+            set --function cmd clang --output "$output" "$file"
         case .go
             set --function cmd go build -o "$output" "$file"
         case .js .ts

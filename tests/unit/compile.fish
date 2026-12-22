@@ -10,4 +10,4 @@ stderr: compile: cannot compile files missing a file extension: input'
 stderr: usage: compile FILE'
 @test 'compile rejects multiple files' "$(invoke compile first second)" = 'exit 1
 stderr: usage: compile FILE'
-@test 'compile strips the extension from the output path' "$(invoke compile 'my file.c')" = '-o|my file|my file.c'
+@test 'compile strips the extension from the output path' "$(invoke compile 'my file.c')" = '--output|my file|my file.c'
