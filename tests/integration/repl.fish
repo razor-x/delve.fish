@@ -1,9 +1,9 @@
 source (status dirname)/../integration.fish; or exit 1
 
 function test_repl --argument-names input expression
-    set --local output (echo "$expression" | repl "$input")
-    @test "repl exits on EOF for $input" $status -eq 0
-    @test "repl evaluates input for $input" (string match --quiet '*Hello, World!*' $output) $status -eq 0
+    set --function output (echo "$expression" | repl "$input")
+    @test "repl exits on EOF for $input" "$status" -eq 0
+    @test "repl evaluates input for $input" (string match --quiet '*Hello, World!*' $output) "$status" -eq 0
 end
 
 test_repl bash 'printf "%s, %s!" Hello World'
@@ -15,7 +15,7 @@ test_repl clj '(println (str "Hello, " "World!"))'
 test_repl fish 'echo Hello, World!'
 test_repl devel-world/fish/lib.fish hello_world
 for ext in js ts
-    test_repl $ext 'console.log("Hello, " + "World!")'
+    test_repl "$ext" 'console.log("Hello, " + "World!")'
 end
 test_repl devel-world/javascript/lib.js 'helloWorld()'
 test_repl devel-world/typescript/lib.ts 'helloWorld()'

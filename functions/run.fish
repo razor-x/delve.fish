@@ -57,7 +57,7 @@ function run \
 
     if test -z "$extension"
         echo "run: cannot run files missing a file extension: $file" >&2
-        echo "use 'run -e EXT FILE' to run this file" >&2
+        echo "use 'run --extension EXT FILE' to run this file" >&2
         return 1
     end
 
@@ -94,7 +94,7 @@ function run \
             if not string match --quiet '*/*' "$output"
                 set output "./$output"
             end
-            set compile_cmd clang -o "$output" "$file"
+            set compile_cmd clang --output "$output" "$file"
             set --function cmd "$output"
         case .fish
             set --function cmd fish

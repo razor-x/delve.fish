@@ -58,7 +58,7 @@ function check \
 
     if test -z "$extension"
         echo "check: cannot check files missing a file extension: $file" >&2
-        echo "use 'check -e EXT FILE' to check this file" >&2
+        echo "use 'check --extension EXT FILE' to check this file" >&2
         return 1
     end
 
@@ -84,7 +84,7 @@ function check \
     if $read_from_file
         $cmd "$file"
     else if test "$extension" = .c
-        $cmd /dev/stdin -- -x c -iquote .
+        $cmd /dev/stdin -- --language c -iquote .
     else if test "$extension" = .php
         $cmd --stdin-input /dev/stdin
     else

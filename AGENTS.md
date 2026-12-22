@@ -7,6 +7,18 @@ Delve picks a tool by file extension so the same Fish commands work across langu
 - When adding file types or changing tools, update the support table in `README.md`.
 - In `devel-world/`, preserve the intentional formatting, lint, and type errors in `unformatted.*`, `unlinted.*`, and `unchecked.*`.
 
+## Conventions
+
+- Apply conventions consistently across the repository, including tests, recipes, and examples.
+- Use full `--long` CLI flags when available, except when testing or documenting a short alias.
+- Keep each autoloadable Fish function in a matching file in `functions/`.
+- Use `--function` for function-scoped variables, including `read` destinations.
+  Use `--local` for block-scoped variables.
+- Quote scalars as `"$var"` so they pass one argument even when unset.
+  Leave lists such as `$argv` unquoted when each element is a separate argument.
+- Use `if $flag` only when every path sets the flag to `true` or `false` before use.
+  Quote it when passing it as an argument.
+
 ## Development
 
 - Put shared development commands and tool versions in `mise.toml` and update `mise.lock` with `mise lock` when tools change.

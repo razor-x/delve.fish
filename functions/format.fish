@@ -60,7 +60,7 @@ function format \
 
     if test -z "$extension"
         echo "format: cannot format files missing a file extension: $file" >&2
-        echo "use 'format -e EXT FILE' to format this file" >&2
+        echo "use 'format --extension EXT FILE' to format this file" >&2
         return 1
     end
 
