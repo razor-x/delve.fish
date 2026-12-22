@@ -6,6 +6,7 @@ test_lint devel-world/shell/unlinted.zsh SC1071 1
 
 test_lint devel-world/clojure/unlinted.clj 'inline def' 2
 test_lint devel-world/fish/unlinted.fish 'Missing end' 127
+test_lint devel-world/go/unlinted.go S1038 1
 test_lint devel-world/lua/unlinted.lua unused_variable 1
 test_lint devel-world/php/unlinted.php block-statement 0
 test_lint devel-world/python/unlinted.py F401 1

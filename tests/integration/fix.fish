@@ -10,6 +10,13 @@ test_rewrite fix devel-world/ruby/unlinted.rb 'def hello_world
   puts "Hello, World!"
 end'
 
+set --local go "$TMPDIR/unlinted.go"
+cp devel-world/go/unlinted.go "$go"; or exit 1
+set --local issues (fix "$go" 2>&1)
+@test 'fix returns the Go lint status' $status -eq 1
+@test 'fix reports the redundant Go formatting call' (string match -q '*S1038*' $issues) $status -eq 0
+@test 'fix removes the redundant Go formatting call' (cmp -s devel-world/go/main.go "$go") $status -eq 0
+
 set --local php "$TMPDIR/unlinted.php"
 cp devel-world/php/unlinted.php "$php"; or exit 1
 fix "$php" >/dev/null
