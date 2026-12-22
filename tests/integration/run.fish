@@ -19,6 +19,7 @@ test_run devel-world/javascript/main.js .jsx
 test_run devel-world/typescript/main.ts
 test_run devel-world/typescript/main.ts .tsx
 test_run devel-world/lua/main.lua
+test_run devel-world/php/main.php
 test_run devel-world/python/main.py
 test_run devel-world/shell/main.sh
 test_run devel-world/shell/main.sh .bash
