@@ -67,8 +67,16 @@ function format \
     # TODO: if $read_from_file but not $write_to_file don't --write
 
     switch "$extension"
-        case .bash .sh .zsh
+        case .bash .sh
             set --function cmd shfmt
+            if $write_to_file
+                set --append cmd --write
+            end
+            if $read_from_file
+                set --append cmd "$file"
+            end
+        case .zsh
+            set --function cmd shfmt --language-dialect zsh
             if $write_to_file
                 set --append cmd --write
             end
