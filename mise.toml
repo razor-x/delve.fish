@@ -1,5 +1,6 @@
 [tools]
 biome = "2"
+fish = "4"
 "github:Fission-AI/OpenSpec" = "2"
 tombi = "1"
 
@@ -14,7 +15,8 @@ run = "true"
 [tasks.lint]
 description = "Check"
 run = [
-  "biome ci --error-on-warnings",
+  "fish --no-config -c 'fish_indent --check functions/*.fish completions/*.fish'",
+  "for file in functions/*.fish completions/*.fish; do fish --no-execute \"$file\" || exit 1; done",
   "tombi lint",
   "tombi format --check",
   "openspec validate --all --strict",
@@ -22,4 +24,7 @@ run = [
 
 [tasks.format]
 description = "Format"
-run = ["biome check --write", "tombi format"]
+run = [
+  "fish --no-config -c 'fish_indent --write functions/*.fish completions/*.fish'",
+  "tombi format",
+]

@@ -24,8 +24,6 @@ jobs:
           token: ${{ secrets.GH_TOKEN }}
       - name: Setup
         uses: $/.github/actions/setup
-      - name: Migrate Biome configuration
-        run: biome migrate --write
       - name: Format
         run: mise run format
       - name: Import GPG key
