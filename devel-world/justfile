@@ -164,6 +164,8 @@ check_stdin:
     -check -e go < go/unchecked.go
     -check -e php < php/unchecked.php
     -check -e py < python/unchecked.py
+    -check -e ts < typescript/unchecked.ts
+    -check -e tsx < typescript/react/unchecked.tsx
 
 serve:
     serve

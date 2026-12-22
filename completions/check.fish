@@ -32,7 +32,7 @@ complete \
     --long-option extension \
     --exclusive \
     --arguments '(__fish_complete_check_extensions)' \
-    --description 'Explicitly set file extension'
+    --description 'Set the extension for stdin or override the file extension'
 
 complete \
     --command check \

@@ -47,18 +47,21 @@ fix python/unlinted.py
 
 ### `check`
 
-Run a static analyzer or type checker.
-For C on stdin, `clang-check` looks for quoted headers in the current directory.
-Pass a filename to use the project's compilation database.
-For Go, `check` runs `go vet` on a single file in a temporary subdirectory of the current directory.
-Run it inside the module so Go can resolve `internal` imports.
-For Python, `check` creates a temporary `.py` file in the current directory so Pyright can resolve relative imports.
-PHP also supports stdin.
+Run a static analyzer or type checker on a file or stdin.
 
 ```fish
-check -e c < c/unchecked.c
 check python/unchecked.py
+check -e c < c/unchecked.c
 ```
+
+When piping code, run `check` from the directory where the source belongs.
+
+- C: `clang-check` looks for quoted headers in the current directory.
+  Pass a filename to use the project's compilation database.
+- Go: `go vet` checks one file in a temporary subdirectory of the current directory.
+  Run it inside the module so Go can resolve `internal` imports.
+- Python, TypeScript, and TSX: `check` creates a temporary file in the current directory so relative imports resolve there.
+  As with a named file, `tsc` checks the file directly and ignores `tsconfig.json`.
 
 ### `compile`
 
