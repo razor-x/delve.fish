@@ -10,6 +10,10 @@ test_rewrite format devel-world/fish/unformatted.fish 'function hello_world
     echo "Hello, World!"
 end'
 
+test_rewrite format devel-world/lua/unformatted.lua 'function hello_world()
+	print("Hello, World!")
+end'
+
 test_rewrite format devel-world/toml/unformatted.toml 'hello = "World"'
 
 for lang in javascript typescript

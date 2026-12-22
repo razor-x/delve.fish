@@ -9,6 +9,7 @@ tombi = "1"
 "conda:zsh" = { version = "5", os = ["linux", "macos"] }
 shellcheck = "0"
 shfmt = "3"
+stylua = "2"
 
 [tasks.test]
 extends = "integration"
