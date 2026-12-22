@@ -2,7 +2,7 @@ function __delve_stdin_file \
     --description 'Create a temporary file for stdin and register cleanup' \
     --argument-names suffix
 
-    argparse directory -- $argv[2..]
+    argparse directory tmpdir -- $argv[2..]
     or return
 
     set --function dir
@@ -11,6 +11,9 @@ function __delve_stdin_file \
         set dir "$(mktemp --directory "$PWD/.delve.XXXXXXXXXX")"
         or return
         set file "$dir/stdin$suffix"
+    else if set --query --function _flag_tmpdir
+        set file "$(mktemp --suffix "$suffix")"
+        or return
     else
         set file "$(mktemp "$PWD/delve_XXXXXXXXXX$suffix")"
         or return

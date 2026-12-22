@@ -62,10 +62,15 @@ function lint \
         return 1
     end
 
+    # UPSTREAM: Lint a file because Biome returns source instead of diagnostics on stdin.
+    # https://github.com/biomejs/biome/issues/10077
+    set --function biome_extensions .js .jsx .ts .tsx .json .jsonc .css .graphql
+
     # ShellCheck uses the .bash suffix to infer Bash when there is no shebang.
     set --function tmp_extensions \
         .bash \
-        .go
+        .go \
+        $biome_extensions
 
     if $use_stdin; and contains "$extension" $tmp_extensions
         set --function use_tmp_file true
@@ -73,75 +78,47 @@ function lint \
         set --function use_tmp_file false
     end
 
-    if $use_tmp_file
-        set --function tmp_file (mktemp --suffix "$extension")
-        or return
-        set --function file "$tmp_file"
-        cat >"$file"
-        or begin
-            set --function result "$status"
-            rm -- "$tmp_file"
-            return "$result"
-        end
-    end
-
+    set --function tmp_options
     switch "$extension"
         case .bash .sh
             set --function cmd shellcheck
-            if $read_from_file; or $use_tmp_file
-                set --append cmd "$file"
-            else
+            set --append tmp_options --tmpdir
+            if $use_stdin; and not $use_tmp_file
                 set --append cmd -
             end
         case .clj
             set --function cmd clj-kondo --lint
-            if $read_from_file
-                set --append cmd "$file"
-            else
+            if $use_stdin
                 set --append cmd -
             end
         case .go
-            set --function cmd golangci-lint run "$file"
-        case .js .jsx .ts .tsx .json .jsonc .css .graphql
+            set --function cmd golangci-lint run
+            set --append tmp_options --tmpdir
+        case $biome_extensions
             set --function cmd biome lint
-            if $read_from_file
-                set --append cmd "$file"
-            else
-                set --append cmd --stdin-file-path="tmp.$extension"
-            end
         case .toml
             set --function cmd tombi lint
-            if $read_from_file
-                set --append cmd "$file"
-            else
+            if $use_stdin
                 set --append cmd -
             end
         case .lua
             set --function cmd selene
-            if $read_from_file
-                set --append cmd "$file"
-            else
+            if $use_stdin
                 set --append cmd -
             end
         case .php
             set --function cmd mago lint
-            if $read_from_file
-                set --append cmd "$file"
-            else
+            if $use_stdin
                 set --append cmd --stdin-input /dev/stdin
             end
         case .py
             set --function cmd ruff check
-            if $read_from_file
-                set --append cmd "$file"
-            else
+            if $use_stdin
                 set --append cmd --stdin-filename tmp.py -
             end
         case .rb
             set --function cmd rubocop --enable-pending-cops --lint
-            if $read_from_file
-                set --append cmd "$file"
-            else
+            if $use_stdin
                 set --append cmd --stdin tmp.rb
             end
         case '*'
@@ -150,11 +127,16 @@ function lint \
     end
 
     if $use_tmp_file
-        $cmd
+        set --function file "$(__delve_stdin_file "$extension" $tmp_options)"
+        or return
+        cat >"$file"; and $cmd "$file"
         set --function result "$status"
-        rm -- "$tmp_file"
+        emit "delve_cleanup:$file"
         return "$result"
     end
 
+    if $read_from_file
+        set --append cmd "$file"
+    end
     $cmd
 end

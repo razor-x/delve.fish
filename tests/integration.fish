@@ -27,17 +27,7 @@ function test_lint --argument-names fixture diagnostic code ext
     @test "lint reports $diagnostic for $ext files" (string match --quiet "*$diagnostic*" $output) "$status" -eq 0
     @test "lint leaves the $ext file unchanged" (cmp --silent "$fixture" "$file") "$status" -eq 0
 
-    # TODO: Re-enable the skipped assertions when Biome reports lint diagnostics on stdin.
-    if contains "$ext" .js .jsx .ts .tsx
-        @echo "SKIP Biome exit status and diagnostics for $ext stdin"
-        return
-    end
-
     set output (lint --extension "$ext" <"$file" 2>&1)
     @test "lint returns $code for $ext stdin with $diagnostic" "$status" -eq "$code"
-    if contains "$ext" .json .jsonc .css .graphql
-        @echo "SKIP Biome diagnostics for $ext stdin"
-        return
-    end
     @test "lint reports $diagnostic for $ext stdin" (string match --quiet "*$diagnostic*" $output) "$status" -eq 0
 end
