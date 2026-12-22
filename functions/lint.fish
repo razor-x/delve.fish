@@ -86,9 +86,16 @@ function lint \
     end
 
     switch "$extension"
-        case .bash .sh .zsh
+        case .bash .sh
             set --function cmd shellcheck
             if $read_from_file; or $use_tmp_file
+                set --append cmd "$file"
+            else
+                set --append cmd -
+            end
+        case .zsh
+            set --function cmd shuck check --extend-per-file-shell '*:zsh'
+            if $read_from_file
                 set --append cmd "$file"
             else
                 set --append cmd -

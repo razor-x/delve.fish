@@ -2,7 +2,9 @@ source (status dirname)/../integration.fish; or exit 1
 
 test_lint devel-world/shell/unlinted.sh SC2154 1
 test_lint devel-world/shell/unlinted.sh SC2154 1 .bash
-test_lint devel-world/shell/unlinted.zsh SC1071 1
+test_lint devel-world/shell/unlinted.zsh C006 1
+@test 'lint accepts Zsh parameter expansion in files' (lint devel-world/shell/unformatted.zsh) "$status" -eq 0
+@test 'lint accepts Zsh parameter expansion on stdin' (lint --extension zsh <devel-world/shell/unformatted.zsh) "$status" -eq 0
 
 test_lint devel-world/clojure/unlinted.clj 'inline def' 2
 test_lint devel-world/fish/unlinted.fish 'Missing end' 127

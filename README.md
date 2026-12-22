@@ -122,7 +122,7 @@ serve --listen 127.0.0.1:8080
 | `.ts` | `biome` | `biome` | `biome` | `tsc` | `bun` | `bun` | `deno` |
 | `.tsx` | `biome` | `biome` | `biome` | `tsc` | `bun` | `bun` | - |
 | `.yaml`, `.yml` | `yq` | - | - | - | - | - | - |
-| `.zsh` | `shfmt` | `shellcheck` | - | - | - | `zsh` | `zsh` |
+| `.zsh` | `shfmt` | `shuck` | - | - | - | `zsh` | `zsh` |
 
 ## Development and Testing
 
