@@ -74,8 +74,7 @@ to your shell's PATH configuration.
 Copy this into your `AGENTS.md` or equivalent instructions file:
 
 ```markdown
-Use `delve` to format, lint, fix, check, compile, and run code,
-start REPLs, and serve files.
+Use `delve` to format, lint, fix, check, compile, and run code, start REPLs, and serve files.
 Prefer established project commands or tools when available.
 Run `delve --help` to see the available commands.
 When sharing code or suggesting next steps, include relevant `delve` commands.
