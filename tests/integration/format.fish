@@ -1,5 +1,11 @@
 source (status dirname)/../integration.fish; or exit 1
 
+for ext in .sh .bash .zsh
+    test_rewrite format devel-world/shell/unformatted.sh 'hello_world() {
+	echo "Hello, World!"
+}' $ext
+end
+
 test_rewrite format devel-world/fish/unformatted.fish 'function hello_world
     echo "Hello, World!"
 end'

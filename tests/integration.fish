@@ -5,9 +5,11 @@ function test_rewrite --argument-names cmd fixture expected ext
     set --local file "$TMPDIR/input$ext"
     cp "$fixture" "$file"; or exit 1
 
+    pushd "$TMPDIR"; or exit 1
     set --local output "$($cmd -e $ext <"$file")"
     @test "$cmd accepts $ext on stdin" $status -eq 0
     @test "$cmd writes rewritten $ext to stdout" "$output" = "$expected"
+    popd
     @test "$cmd leaves the $ext input unchanged in stdin mode" (cmp -s "$fixture" "$file") $status -eq 0
 
     $cmd "$file" >/dev/null

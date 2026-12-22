@@ -4,7 +4,11 @@ fish = "4"
 "http:fishtape" = { version = "4.1.1", url = "https://raw.githubusercontent.com/jorgebucaran/fishtape/{{ version }}/functions/fishtape.fish" }
 tombi = "1"
 
+[task_templates.integration.tools]
+shfmt = "3"
+
 [tasks.test]
+extends = "integration"
 description = "Run unit and integration tests"
 run = "fish --no-config tests/run.fish"
 
@@ -13,6 +17,7 @@ description = "Run unit tests"
 run = "fish --no-config tests/run.fish tests/unit/*.fish"
 
 [tasks."test:integration"]
+extends = "integration"
 description = "Run integration tests"
 run = "fish --no-config tests/run.fish tests/integration/*.fish"
 
