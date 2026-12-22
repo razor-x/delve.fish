@@ -1,4 +1,4 @@
-set shell := ["fish", "-c"]
+set shell := ["fish", "--no-config", "-C", "set -p fish_function_path (path resolve ../functions)", "-c"]
 
 compile:
     compile c/main.c
