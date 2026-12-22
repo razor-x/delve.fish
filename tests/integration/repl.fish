@@ -6,5 +6,7 @@ function test_repl --argument-names input expression
     @test "repl evaluates input for $input" (string match --quiet '*Hello, World!*' $output) $status -eq 0
 end
 
+test_repl bash 'printf "%s, %s!" Hello World'
+test_repl sh 'printf "%s, %s!" Hello World'
 test_repl fish 'echo Hello, World!'
 test_repl devel-world/fish/lib.fish hello_world

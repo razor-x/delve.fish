@@ -14,3 +14,5 @@ function test_run --argument-names fixture ext
 end
 
 test_run devel-world/fish/main.fish
+test_run devel-world/shell/main.sh
+test_run devel-world/shell/main.sh .bash
