@@ -69,6 +69,20 @@ delve
 To keep it available in new shells, add the absolute path to `delve.fish/bin`
 to your shell's PATH configuration.
 
+## Agent instructions
+
+Copy this into your `AGENTS.md` or equivalent instructions file:
+
+```markdown
+Use `delve` to format, lint, fix, check, compile, and run code,
+start REPLs, and serve files.
+Prefer established project commands or tools when available.
+Run `delve --help` to see the available commands.
+When sharing code or suggesting next steps, include relevant `delve` commands.
+If the user has Delve installed through Fisher, use the standalone Fish
+commands instead (e.g., `run main.py` rather than `delve run main.py`).
+```
+
 ## Commands
 
 All commands below are available as `delve COMMAND`, such as `delve format`.
