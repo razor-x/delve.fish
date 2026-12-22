@@ -3520,6 +3520,104 @@ url = "https://raw.githubusercontent.com/jorgebucaran/fishtape/4.1.1/functions/f
 checksum = "sha256:c9c92c42ee816bbf5fab8b4c17a0ef3a35ceb774b983a07df0010d0ca3e143c0"
 url = "https://raw.githubusercontent.com/jorgebucaran/fishtape/4.1.1/functions/fishtape.fish"
 
+[[tools.java]]
+version = "temurin-jre-21.0.13.1+2.0.LTS"
+backend = "core:java"
+specifiers = ["temurin-jre-21"]
+
+[tools.java."platforms.linux-arm64"]
+checksum = "sha256:52bc58323d9266538a6361a3cf8365fc1186dd9510d7f33f623681c4aabb7e72"
+url = "https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jre_aarch64_linux_hotspot_21.0.13.1_2.tar.gz"
+
+[tools.java."platforms.linux-arm64-musl"]
+checksum = "sha256:0236751150c82f1ef91be8cc32a36091a95e97650285fea848f2bb82311e5da7"
+url = "https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jre_aarch64_alpine-linux_hotspot_21.0.13.1_2.tar.gz"
+
+[tools.java."platforms.linux-x64"]
+checksum = "sha256:18f44fab9065217f3ba61d0eef8a7b5f3c3713aa7293001b0d4ac10ede3850f0"
+url = "https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jre_x64_linux_hotspot_21.0.13.1_2.tar.gz"
+
+[tools.java."platforms.linux-x64-baseline"]
+checksum = "sha256:18f44fab9065217f3ba61d0eef8a7b5f3c3713aa7293001b0d4ac10ede3850f0"
+url = "https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jre_x64_linux_hotspot_21.0.13.1_2.tar.gz"
+
+[tools.java."platforms.linux-x64-musl"]
+checksum = "sha256:72835f41a468ae949fc058f8ec6a73d303ca3e5ea165621e08aacb36bb537bba"
+url = "https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jre_x64_alpine-linux_hotspot_21.0.13.1_2.tar.gz"
+
+[tools.java."platforms.linux-x64-musl-baseline"]
+checksum = "sha256:72835f41a468ae949fc058f8ec6a73d303ca3e5ea165621e08aacb36bb537bba"
+url = "https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jre_x64_alpine-linux_hotspot_21.0.13.1_2.tar.gz"
+
+[tools.java."platforms.macos-arm64"]
+checksum = "sha256:848feb1906c7de79de4f8391636042193fbd46eff86e26299506c4656f62c260"
+url = "https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jre_aarch64_mac_hotspot_21.0.13.1_2.tar.gz"
+
+[tools.java."platforms.macos-x64"]
+checksum = "sha256:10cee6ba4cd83fd4613a3f0bb3ef9dddd68c68d5f3ccfcc7e456707c9e1eafe0"
+url = "https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jre_x64_mac_hotspot_21.0.13.1_2.tar.gz"
+
+[tools.java."platforms.macos-x64-baseline"]
+checksum = "sha256:10cee6ba4cd83fd4613a3f0bb3ef9dddd68c68d5f3ccfcc7e456707c9e1eafe0"
+url = "https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jre_x64_mac_hotspot_21.0.13.1_2.tar.gz"
+
+[tools.java."platforms.windows-x64"]
+checksum = "sha256:e15ee1e54a5a3b38027a09cedfa87bc3348d7dd3ce50866dd3d9671d7fffc6c1"
+url = "https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jre_x64_windows_hotspot_21.0.13.1_2.zip"
+
+[tools.java."platforms.windows-x64-baseline"]
+checksum = "sha256:e15ee1e54a5a3b38027a09cedfa87bc3348d7dd3ce50866dd3d9671d7fffc6c1"
+url = "https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jre_x64_windows_hotspot_21.0.13.1_2.zip"
+
+[[tools.leiningen]]
+version = "2.13.1"
+backend = "vfox:jdx/vfox-leiningen"
+specifiers = ["2"]
+
+[tools.leiningen."platforms.linux-arm64"]
+checksum = "sha256:2e4c36cbaef717d0fa589a1f95e4c526a1cb6c35b48dc92e6dbb30d6f8595b5c"
+url = "https://github.com/technomancy/leiningen/releases/download/2.13.1/leiningen-2.13.1-standalone.jar"
+
+[tools.leiningen."platforms.linux-arm64-musl"]
+checksum = "sha256:2e4c36cbaef717d0fa589a1f95e4c526a1cb6c35b48dc92e6dbb30d6f8595b5c"
+url = "https://github.com/technomancy/leiningen/releases/download/2.13.1/leiningen-2.13.1-standalone.jar"
+
+[tools.leiningen."platforms.linux-x64"]
+checksum = "sha256:2e4c36cbaef717d0fa589a1f95e4c526a1cb6c35b48dc92e6dbb30d6f8595b5c"
+url = "https://github.com/technomancy/leiningen/releases/download/2.13.1/leiningen-2.13.1-standalone.jar"
+
+[tools.leiningen."platforms.linux-x64-baseline"]
+checksum = "sha256:2e4c36cbaef717d0fa589a1f95e4c526a1cb6c35b48dc92e6dbb30d6f8595b5c"
+url = "https://github.com/technomancy/leiningen/releases/download/2.13.1/leiningen-2.13.1-standalone.jar"
+
+[tools.leiningen."platforms.linux-x64-musl"]
+checksum = "sha256:2e4c36cbaef717d0fa589a1f95e4c526a1cb6c35b48dc92e6dbb30d6f8595b5c"
+url = "https://github.com/technomancy/leiningen/releases/download/2.13.1/leiningen-2.13.1-standalone.jar"
+
+[tools.leiningen."platforms.linux-x64-musl-baseline"]
+checksum = "sha256:2e4c36cbaef717d0fa589a1f95e4c526a1cb6c35b48dc92e6dbb30d6f8595b5c"
+url = "https://github.com/technomancy/leiningen/releases/download/2.13.1/leiningen-2.13.1-standalone.jar"
+
+[tools.leiningen."platforms.macos-arm64"]
+checksum = "sha256:2e4c36cbaef717d0fa589a1f95e4c526a1cb6c35b48dc92e6dbb30d6f8595b5c"
+url = "https://github.com/technomancy/leiningen/releases/download/2.13.1/leiningen-2.13.1-standalone.jar"
+
+[tools.leiningen."platforms.macos-x64"]
+checksum = "sha256:2e4c36cbaef717d0fa589a1f95e4c526a1cb6c35b48dc92e6dbb30d6f8595b5c"
+url = "https://github.com/technomancy/leiningen/releases/download/2.13.1/leiningen-2.13.1-standalone.jar"
+
+[tools.leiningen."platforms.macos-x64-baseline"]
+checksum = "sha256:2e4c36cbaef717d0fa589a1f95e4c526a1cb6c35b48dc92e6dbb30d6f8595b5c"
+url = "https://github.com/technomancy/leiningen/releases/download/2.13.1/leiningen-2.13.1-standalone.jar"
+
+[tools.leiningen."platforms.windows-x64"]
+checksum = "sha256:2e4c36cbaef717d0fa589a1f95e4c526a1cb6c35b48dc92e6dbb30d6f8595b5c"
+url = "https://github.com/technomancy/leiningen/releases/download/2.13.1/leiningen-2.13.1-standalone.jar"
+
+[tools.leiningen."platforms.windows-x64-baseline"]
+checksum = "sha256:2e4c36cbaef717d0fa589a1f95e4c526a1cb6c35b48dc92e6dbb30d6f8595b5c"
+url = "https://github.com/technomancy/leiningen/releases/download/2.13.1/leiningen-2.13.1-standalone.jar"
+
 [[tools.mago]]
 version = "1.68.0"
 backend = "aqua:carthage-software/mago"

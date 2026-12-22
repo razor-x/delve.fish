@@ -9,6 +9,8 @@ end
 test_repl bash 'printf "%s, %s!" Hello World'
 test_repl sh 'printf "%s, %s!" Hello World'
 test_repl zsh 'echo Hello, World\!'
+set --local --export LEIN_HOME "$TMPDIR"
+test_repl clj '(println (str "Hello, " "World!"))'
 test_repl fish 'echo Hello, World!'
 test_repl devel-world/fish/lib.fish hello_world
 for ext in js ts
