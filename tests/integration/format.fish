@@ -6,6 +6,10 @@ for ext in .sh .bash .zsh
 }' $ext
 end
 
+test_rewrite format devel-world/clojure/unformatted.clj '(def
+  hello_world
+  (println "Hello, World!"))'
+
 test_rewrite format devel-world/fish/unformatted.fish 'function hello_world
     echo "Hello, World!"
 end'

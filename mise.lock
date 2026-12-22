@@ -693,6 +693,77 @@ checksum_source = "mise-versions"
 url = "https://github.com/Kampfkarren/selene/releases/download/0.33.0/selene-0.33.0-windows.zip"
 url_api = "https://api.github.com/repos/Kampfkarren/selene/releases/assets/814219348"
 
+[[tools."github:weavejester/cljfmt"]]
+version = "0.16.6"
+backend = "github:weavejester/cljfmt"
+specifiers = ["0"]
+
+[tools."github:weavejester/cljfmt"."platforms.linux-arm64"]
+checksum = "sha256:ecda99b7270daa649ef0bfc01f15e73201e87917940642fde132ce8fc589bace"
+checksum_source = "mise-versions"
+url = "https://github.com/weavejester/cljfmt/releases/download/0.16.6/cljfmt-0.16.6-linux-aarch64.tar.gz"
+url_api = "https://api.github.com/repos/weavejester/cljfmt/releases/assets/586873434"
+
+[tools."github:weavejester/cljfmt"."platforms.linux-arm64-musl"]
+checksum = "sha256:ecda99b7270daa649ef0bfc01f15e73201e87917940642fde132ce8fc589bace"
+checksum_source = "mise-versions"
+url = "https://github.com/weavejester/cljfmt/releases/download/0.16.6/cljfmt-0.16.6-linux-aarch64.tar.gz"
+url_api = "https://api.github.com/repos/weavejester/cljfmt/releases/assets/586873434"
+
+[tools."github:weavejester/cljfmt"."platforms.linux-x64"]
+checksum = "sha256:39db2aaa1eacdbae6a555d29df9b499727717c9e000c12403d70c5d8b3f34237"
+checksum_source = "mise-versions"
+url = "https://github.com/weavejester/cljfmt/releases/download/0.16.6/cljfmt-0.16.6-linux-amd64.tar.gz"
+url_api = "https://api.github.com/repos/weavejester/cljfmt/releases/assets/586873431"
+
+[tools."github:weavejester/cljfmt"."platforms.linux-x64-baseline"]
+checksum = "sha256:39db2aaa1eacdbae6a555d29df9b499727717c9e000c12403d70c5d8b3f34237"
+checksum_source = "mise-versions"
+url = "https://github.com/weavejester/cljfmt/releases/download/0.16.6/cljfmt-0.16.6-linux-amd64.tar.gz"
+url_api = "https://api.github.com/repos/weavejester/cljfmt/releases/assets/586873431"
+
+[tools."github:weavejester/cljfmt"."platforms.linux-x64-musl"]
+checksum = "sha256:39db2aaa1eacdbae6a555d29df9b499727717c9e000c12403d70c5d8b3f34237"
+checksum_source = "mise-versions"
+url = "https://github.com/weavejester/cljfmt/releases/download/0.16.6/cljfmt-0.16.6-linux-amd64.tar.gz"
+url_api = "https://api.github.com/repos/weavejester/cljfmt/releases/assets/586873431"
+
+[tools."github:weavejester/cljfmt"."platforms.linux-x64-musl-baseline"]
+checksum = "sha256:39db2aaa1eacdbae6a555d29df9b499727717c9e000c12403d70c5d8b3f34237"
+checksum_source = "mise-versions"
+url = "https://github.com/weavejester/cljfmt/releases/download/0.16.6/cljfmt-0.16.6-linux-amd64.tar.gz"
+url_api = "https://api.github.com/repos/weavejester/cljfmt/releases/assets/586873431"
+
+[tools."github:weavejester/cljfmt"."platforms.macos-arm64"]
+checksum = "sha256:6c357434d2c1f4d46e1f54d1c2954cb3d2f65cc158fcd3df91bc4f0231fa19bf"
+checksum_source = "mise-versions"
+url = "https://github.com/weavejester/cljfmt/releases/download/0.16.6/cljfmt-0.16.6-darwin-aarch64.tar.gz"
+url_api = "https://api.github.com/repos/weavejester/cljfmt/releases/assets/586873425"
+
+[tools."github:weavejester/cljfmt"."platforms.macos-x64"]
+checksum = "sha256:8b25e8b1b510b39a596ab5c71dd576c592d3b0553e5cfd42a91ae775410bb6f9"
+checksum_source = "mise-versions"
+url = "https://github.com/weavejester/cljfmt/releases/download/0.16.6/cljfmt-0.16.6-standalone.jar"
+url_api = "https://api.github.com/repos/weavejester/cljfmt/releases/assets/586873439"
+
+[tools."github:weavejester/cljfmt"."platforms.macos-x64-baseline"]
+checksum = "sha256:8b25e8b1b510b39a596ab5c71dd576c592d3b0553e5cfd42a91ae775410bb6f9"
+checksum_source = "mise-versions"
+url = "https://github.com/weavejester/cljfmt/releases/download/0.16.6/cljfmt-0.16.6-standalone.jar"
+url_api = "https://api.github.com/repos/weavejester/cljfmt/releases/assets/586873439"
+
+[tools."github:weavejester/cljfmt"."platforms.windows-x64"]
+checksum = "sha256:af1683de8de986d118677be775f8317f36ce435910fb555e69c33381dcbdcd80"
+checksum_source = "mise-versions"
+url = "https://github.com/weavejester/cljfmt/releases/download/0.16.6/cljfmt-0.16.6-win-amd64.zip"
+url_api = "https://api.github.com/repos/weavejester/cljfmt/releases/assets/586873432"
+
+[tools."github:weavejester/cljfmt"."platforms.windows-x64-baseline"]
+checksum = "sha256:af1683de8de986d118677be775f8317f36ce435910fb555e69c33381dcbdcd80"
+checksum_source = "mise-versions"
+url = "https://github.com/weavejester/cljfmt/releases/download/0.16.6/cljfmt-0.16.6-win-amd64.zip"
+url_api = "https://api.github.com/repos/weavejester/cljfmt/releases/assets/586873432"
+
 [[tools."http:fishtape"]]
 version = "4.1.1"
 backend = "http:fishtape"

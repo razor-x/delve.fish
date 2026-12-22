@@ -11,6 +11,7 @@ clj-kondo = "2026"
 "conda:zsh" = { version = "5", os = ["linux", "macos"] }
 deno = "2"
 "github:Kampfkarren/selene" = "0"
+"github:weavejester/cljfmt" = "0"
 ruff = "0"
 shellcheck = "0"
 shfmt = "3"
