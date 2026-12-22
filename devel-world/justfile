@@ -49,6 +49,7 @@ format:
     format ruby/unformatted.rb
     format shell/unformatted.sh
     format shell/unformatted.zsh
+    format toml/unformatted.toml
     format typescript/unformatted.ts
     format typescript/react/unformatted.tsx
     format yaml/unformatted.yaml
@@ -72,6 +73,7 @@ format_stdin:
     cat ruby/unformatted.rb | format -e rb
     cat shell/unformatted.sh | format -e sh
     cat shell/unformatted.zsh | format -e zsh
+    cat toml/unformatted.toml | format -e toml
     cat typescript/unformatted.ts | format -e ts
     cat typescript/react/unformatted.tsx | format -e tsx
     cat yaml/unformatted.yaml | format -e yaml
@@ -91,6 +93,7 @@ lint:
     -lint ruby/unlinted.rb
     -lint shell/unlinted.sh
     -lint shell/unlinted.zsh
+    -lint toml/unlinted.toml
     -lint typescript/unlinted.ts
     -lint typescript/react/unlinted.tsx
 
@@ -109,6 +112,7 @@ lint_stdin:
     -cat ruby/unlinted.rb | lint --extension rb
     -cat shell/unlinted.sh | lint --extension sh
     -cat shell/unlinted.zsh | lint --extension zsh
+    -cat toml/unlinted.toml | lint --extension toml
     -cat typescript/unlinted.ts | lint --extension ts
     -cat typescript/react/unlinted.tsx | lint --extension tsx
 
@@ -211,6 +215,7 @@ reset:
         shell/unformatted.zsh \
         shell/unlinted.sh \
         shell/unlinted.zsh \
+        toml/unformatted.toml \
         typescript/unformatted.ts \
         typescript/unlinted.ts \
         typescript/react/unformatted.tsx \
@@ -295,6 +300,7 @@ reformat:
     format shell/main.zsh
     format shell/unlinted.sh
     format shell/unlinted.zsh
+    format toml/unlinted.toml
     format typescript/main.ts
     format typescript/index.ts
     format typescript/lib.ts

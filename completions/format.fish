@@ -20,6 +20,7 @@ function __fish_complete_format_files
         "$token"*.css \
         "$token"*.graphql \
         "$token"*.md \
+        "$token"*.toml \
         "$token"*.yml \
         "$token"*.yaml \
         "$token"*.lua \
@@ -52,6 +53,7 @@ function __fish_complete_format_extensions
         css CSS \
         graphql GraphQL \
         md Markdown \
+        toml TOML \
         yml YAML \
         yaml YAML \
         lua Lua \

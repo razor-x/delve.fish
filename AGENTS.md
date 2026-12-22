@@ -10,6 +10,7 @@ Delve picks a tool by file extension so the same Fish commands work across langu
 
 - Put shared development commands and tool versions in `mise.toml` and update `mise.lock` with `mise lock` when tools change.
 - Run `mise run format` before `mise run lint`.
-- Run `mise run test` for unit tests. Each command has a matching file in `tests/unit/` and uses stand-ins for external tools.
+- Run `mise run test` for both suites. Use stand-ins in `tests/unit/` and real tools in `tests/integration/`. Keep one test file per command in each suite.
+- Copy playground fixtures to Fishtape's `$TMPDIR` before running commands that modify files.
 - Verify real tools with the relevant recipes in `devel-world/` (`just --list` there). They use this checkout, while your Fish session may load an installed copy.
 - For commands that accept both files and stdin, exercise both paths when changing how they handle input.
