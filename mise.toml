@@ -3,10 +3,6 @@ biome = "2"
 fish = "4"
 tombi = "1"
 
-[tasks.build]
-description = "Build"
-run = "true"
-
 [tasks.test]
 description = "Test"
 run = "true"

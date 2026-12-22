@@ -183,12 +183,6 @@ Run tests with
 $ mise run test
 ```
 
-Build the project with
-
-```
-$ mise run build
-```
-
 ### Publishing
 
 Push a new tag to create a GitHub release with generated release notes.
