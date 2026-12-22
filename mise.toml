@@ -5,6 +5,7 @@ fish = "4"
 tombi = "1"
 
 [task_templates.integration.tools]
+bun = "1"
 "conda:lua" = { version = "5", os = ["linux", "macos"] }
 "conda:zsh" = { version = "5", os = ["linux", "macos"] }
 deno = "2"
