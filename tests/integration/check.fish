@@ -13,6 +13,7 @@ begin
     @test 'check accepts valid C' (check devel-world/c/main.c 2>/dev/null) $status -eq 0
 end
 
+test_check devel-world/go/unchecked.go 'cannot use "not an int"' 1
 test_check devel-world/python/unchecked.py reportAssignmentType 1
 test_check devel-world/typescript/unchecked.ts TS2322 2
 test_check devel-world/typescript/react/unchecked.tsx TS2741 2

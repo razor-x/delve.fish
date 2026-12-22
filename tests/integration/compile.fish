@@ -12,6 +12,7 @@ function test_binary --argument-names fixture
 end
 
 test_binary devel-world/c/main.c
+test_binary devel-world/go/main.go
 
 for fixture in devel-world/{javascript,typescript}/{,react/}index.*
     set --local ext (path extension $fixture)

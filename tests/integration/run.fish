@@ -15,6 +15,7 @@ end
 
 test_run devel-world/c/main.c
 test_run devel-world/fish/main.fish
+test_run devel-world/go/main.go
 test_run devel-world/javascript/main.js
 test_run devel-world/javascript/main.js .jsx
 test_run devel-world/typescript/main.ts

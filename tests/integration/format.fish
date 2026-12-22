@@ -16,6 +16,8 @@ test_rewrite format devel-world/fish/unformatted.fish 'function hello_world
     echo "Hello, World!"
 end'
 
+test_rewrite format devel-world/go/unformatted.go "$(string collect <devel-world/go/main.go)"
+
 test_rewrite format devel-world/lua/unformatted.lua 'function hello_world()
 	print("Hello, World!")
 end'
