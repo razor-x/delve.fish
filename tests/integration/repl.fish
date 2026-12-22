@@ -11,5 +11,10 @@ test_repl sh 'printf "%s, %s!" Hello World'
 test_repl zsh 'echo Hello, World\!'
 test_repl fish 'echo Hello, World!'
 test_repl devel-world/fish/lib.fish hello_world
+for ext in js ts
+    test_repl $ext 'console.log("Hello, " + "World!")'
+end
+test_repl devel-world/javascript/lib.js 'helloWorld()'
+test_repl devel-world/typescript/lib.ts 'helloWorld()'
 test_repl lua 'print("Hello, " .. "World!")'
 test_repl devel-world/lua/lib.lua 'hello_world()'
