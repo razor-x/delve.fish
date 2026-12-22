@@ -40,17 +40,17 @@ lint python/unlinted.py
 
 Apply the linter's automatic fixes in place.
 With stdin, `fix` prints the corrected source instead.
-PHP requires a filename.
 
 ```fish
 fix python/unlinted.py
 fix -e go < go/unlinted.go
 ```
 
-For Go stdin, `fix` runs `golangci-lint` on a single file in a temporary subdirectory of the current directory.
-Run it inside the module to resolve `internal` imports.
-`golangci-lint` can return status 1 even after applying fixes.
-Delve preserves that status and sends diagnostics to stderr.
+For Go and PHP stdin, `fix` runs the linter on a single file in a temporary subdirectory of the current directory.
+Run it from the project so the linter can find its configuration.
+Delve prints the resulting source on stdout and diagnostics on stderr.
+For Go, `fix` preserves the exit status from `golangci-lint`,
+which can be 1 even after applying fixes.
 
 ### `check`
 

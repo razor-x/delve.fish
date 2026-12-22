@@ -8,7 +8,18 @@ function golangci-lint
     return 1
 end
 
+function mago
+    print_args $argv[1..2] (path extension $argv[3])
+    return 1
+end
+
 test_filter_errors fix fixer
+@test 'fix rejects unsupported stdin extensions' "$(invoke fix -e unknown)" = 'exit 2
+stderr: fix: no fixer available for .unknown files'
+set --local php (fix -e .php <input 2>stderr)
+@test 'fix returns the Mago failure status' $status -eq 1
+@test 'fix prints no PHP on failure' (count $php) -eq 0
+@test 'fix routes Mago diagnostics to stderr' "$(string collect <stderr)" = 'lint|--fix|.php'
 set --local output (fix -e go <input 2>stderr)
 @test 'fix preserves the Go issue status' $status -eq 1
 @test 'fix writes only the corrected Go source to stdout' "$output" = fixed

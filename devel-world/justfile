@@ -24,6 +24,7 @@ fix_stdin:
     -fix -e go < go/unlinted.go
     -fix -e js < javascript/unlinted.js
     -fix -e jsx < javascript/react/unlinted.jsx
+    -fix -e php < php/unlinted.php
     -fix -e py < python/unlinted.py
     -fix -e rb < ruby/unlinted.rb
     -fix -e ts < typescript/unlinted.ts

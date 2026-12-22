@@ -41,6 +41,22 @@ fix "$php" >/dev/null
 @test 'fix removes the constant PHP condition' (string match -q '*if (true)*' <"$php") $status -eq 1
 @test 'fix keeps the PHP statement' (string match -q '*Hello, World!*' <"$php") $status -eq 0
 
+set fixtures (path resolve devel-world/php)
+pushd "$TMPDIR"; or exit 1
+fix -e php <"$fixtures/unlinted.php" >output
+@test 'fix accepts PHP on stdin' $status -eq 0
+@test 'fix prints the same PHP it writes in place' (cmp -s "$php" output) $status -eq 0
+fix -e php <"$fixtures/main.php" >output
+@test 'fix accepts clean PHP stdin' $status -eq 0
+@test 'fix prints PHP even when Mago makes no edits' (cmp -s "$fixtures/main.php" output) $status -eq 0
+echo 'invalid = ]' >mago.toml
+fix -e php <"$fixtures/main.php" >output 2>diagnostics
+@test 'fix returns the Mago configuration error status' $status -eq 2
+@test 'fix reports the invalid Mago configuration' (string match -q '*mago.toml*' <diagnostics) $status -eq 0
+@test 'fix prints no source on Mago configuration errors' ! -s output
+@test 'fix removes temporary PHP files' (count .delve.*) -eq 0
+popd
+
 set --local css "$TMPDIR/unlinted.css"
 cp devel-world/css/unlinted.css "$css"; or exit 1
 set --local diagnostics (fix "$css" 2>&1)

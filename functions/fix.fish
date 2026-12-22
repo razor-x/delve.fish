@@ -1,5 +1,5 @@
 function fix \
-    --description 'Fix linter issues in a file or supported stdin with an appropriate code linter'
+    --description 'Fix linter issues in a file or stdin with an appropriate code linter'
 
     argparse 'e/extension=' -- $argv
     or return
@@ -62,18 +62,7 @@ function fix \
         return 1
     end
 
-    set --function stdin_extensions \
-        .css .js .jsx .ts .tsx \
-        .go \
-        .py \
-        .rb
-
-    if $use_stdin; and not contains "$extension" $stdin_extensions
-        echo "fix: fixing $extension files requires a filename" >&2
-        return 2
-    end
-
-    if $use_stdin; and test "$extension" = .go
+    if $use_stdin; and contains "$extension" .go .php
         set --function tmp_dir (mktemp -d ./.delve.XXXXXXXXXX)
         or return
         set --function file "$tmp_dir/stdin$extension"
@@ -117,7 +106,7 @@ function fix \
         if cat >"$file"
             $cmd >&2
             set result $status
-            if test $result -eq 0; or test $result -eq 1
+            if test $result -eq 0; or test "$extension" = .go -a $result -eq 1
                 cat "$file"; or set result $status
             end
         else
