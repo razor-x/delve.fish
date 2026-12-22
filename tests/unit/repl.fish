@@ -13,6 +13,6 @@ stderr: repl: no file exists named missing.py'
 stderr: repl: no REPL available for .unknown files'
 @test 'repl rejects loading a shell script' "$(invoke repl script.sh)" = 'exit 2
 stderr: repl: loading a file into a .sh REPL is not supported'
-@test 'repl accepts a bare extension' "$(invoke repl py)" = -i
-@test 'repl accepts a dotted extension' "$(invoke repl .py)" = -i
-@test 'repl loads a file with spaces in its name' "$(invoke repl 'my file.py')" = '-i|my file.py'
+@test 'repl accepts a bare extension' "$(invoke repl py)" = --interactive
+@test 'repl accepts a dotted extension' "$(invoke repl .py)" = --interactive
+@test 'repl loads a file with spaces in its name' "$(invoke repl 'my file.py')" = '--interactive|my file.py'

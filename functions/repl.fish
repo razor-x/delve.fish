@@ -63,7 +63,7 @@ function repl \
                 return 2
             end
         case .py
-            set --function cmd bpython -i
+            set --function cmd bpython --interactive
             if $read_from_file
                 set --append cmd "$file"
             end
