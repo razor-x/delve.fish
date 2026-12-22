@@ -38,6 +38,13 @@ shfmt = "3"
 stylua = "2"
 yq = "4"
 
+[tasks.build]
+description = "Package the executable, functions, and completions"
+run = [
+  "mkdir --parents dist",
+  "tar --create --gzip --file dist/delve.fish.tar.gz bin functions completions README.md LICENSE.txt",
+]
+
 [tasks.test]
 extends = "integration"
 description = "Run unit and integration tests"

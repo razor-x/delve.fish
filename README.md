@@ -11,7 +11,10 @@ Only the tools you use need to be on your `PATH`.
 
 ## Installation
 
-### Fish
+Use Fisher for interactive Fish sessions and mise for agent use.
+Install both if you use Delve interactively and through agents.
+
+### Interactive Fish
 
 Install with [Fisher](https://github.com/jorgebucaran/fisher):
 
@@ -23,21 +26,48 @@ This installs `delve`, the standalone commands, and Fish completions.
 No PATH changes are needed.
 Fish completes subcommands, options, extensions, and filenames.
 
-### Other shells and agents
+### Agents and other shells
 
-The `delve` executable works from any shell with Fish installed.
-It has no Bash or Zsh completions and is well suited to agent use.
-Clone this repository and add its `bin/` directory to your `PATH`:
+With Fish installed, install the executable through [mise]:
 
 ```sh
-export PATH="/path/to/delve.fish/bin:$PATH"
-delve --help
+mise use --global github:razor-x/delve.fish
+```
+
+Agents need the executable on PATH; Fisher installs Fish functions instead.
+The executable works from any shell but has no Bash or Zsh completions.
+Run `delve` or `delve --help` to see the available commands.
+
+```sh
 delve format main.py
 delve run main.py
 ```
 
-Keep the cloned repository in place after installation.
-Run `delve` or `delve --help` to see the available commands.
+### Manual installation
+
+With Fish installed, clone the repository:
+
+```sh
+git clone https://github.com/razor-x/delve.fish.git
+```
+
+Or download and extract the latest release:
+
+```sh
+mkdir --parents delve.fish
+gh release download --repo razor-x/delve.fish --pattern delve.fish.tar.gz --dir delve.fish
+tar --extract --gzip --file delve.fish/delve.fish.tar.gz --directory delve.fish
+```
+
+Either option gives you a `delve.fish/bin` directory to add to PATH:
+
+```sh
+export PATH="$PWD/delve.fish/bin:$PATH"
+delve
+```
+
+To keep it available in new shells, add the absolute path to `delve.fish/bin`
+to your shell's PATH configuration.
 
 ## Commands
 
