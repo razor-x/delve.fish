@@ -24,6 +24,16 @@ begin
     popd
 end
 
+test_check devel-world/fish/unchecked.fish 'Missing end' 127
+test_check devel-world/shell/unchecked.zsh 'parse error' 1
+for ext in fish zsh
+    @test "check parses $ext stdin without running it" (echo 'exit 23' | check --extension "$ext") "$status" -eq 0
+end
+@test 'check accepts valid Fish syntax' (check devel-world/fish/main.fish) "$status" -eq 0
+@test 'check accepts Zsh parameter expansion in files' (check devel-world/shell/unformatted.zsh) "$status" -eq 0
+@test 'check accepts Zsh parameter expansion on stdin' (check --extension zsh <devel-world/shell/unformatted.zsh) "$status" -eq 0
+@test 'check accepts valid Zsh syntax with an undefined variable' (check devel-world/shell/unlinted.zsh) "$status" -eq 0
+
 test_check devel-world/go/unchecked.go 'cannot use "not an int"' 1
 mkdir --parents "$TMPDIR/demo/internal/value"; or exit 1
 pushd "$TMPDIR/demo"; or exit 1

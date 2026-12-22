@@ -1,5 +1,5 @@
 function check \
-    --description 'Check a file or stdin with an appropriate static analyzer'
+    --description 'Run a syntax checker, type checker, or static analyzer on a file or stdin'
 
     argparse 'e/extension=' -- $argv
     or return
@@ -80,6 +80,8 @@ function check \
             if $use_stdin
                 set --append cmd /dev/stdin -- --language c -iquote .
             end
+        case .fish
+            set --function cmd fish --no-config --no-execute --
         case .go
             set --function cmd go vet
             set --append tmp_options --directory
@@ -94,6 +96,8 @@ function check \
             set --function cmd tsc --noEmit
         case .tsx
             set --function cmd tsc --noEmit --jsx react-jsx --skipLibCheck
+        case .zsh
+            set --function cmd zsh --no-rcs --no-exec --
         case '*'
             echo "check: no checker available for $extension files" >&2
             return 2

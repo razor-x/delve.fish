@@ -20,7 +20,6 @@ deno = "2"
 "gem:pry" = "0"
 "gem:rubocop" = "1"
 "github:Kampfkarren/selene" = { version = "0", rename_exe = { selene = "selene" } }
-"github:ewhauser/shuck" = "0"
 "github:weavejester/cljfmt" = "0"
 go = "1.27.0"
 golangci-lint = "2"

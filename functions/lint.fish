@@ -93,24 +93,12 @@ function lint \
             else
                 set --append cmd -
             end
-        case .zsh
-            set --function cmd shuck check --extend-per-file-shell '*:zsh'
-            if $read_from_file
-                set --append cmd "$file"
-            else
-                set --append cmd -
-            end
         case .clj
             set --function cmd clj-kondo --lint
             if $read_from_file
                 set --append cmd "$file"
             else
                 set --append cmd -
-            end
-        case .fish
-            set --function cmd fish --no-execute
-            if $read_from_file
-                set --append cmd "$file"
             end
         case .go
             set --function cmd golangci-lint run "$file"

@@ -4,11 +4,13 @@ function __fish_complete_check_files
 
     for file in \
         "$token"*.c \
+        "$token"*.fish \
         "$token"*.go \
         "$token"*.ts \
         "$token"*.tsx \
         "$token"*.php \
         "$token"*.py \
+        "$token"*.zsh \
         "$token"*/
         if test -e "$file"
             echo "$file"
@@ -19,11 +21,13 @@ end
 function __fish_complete_check_extensions
     printf '%s\t%s\n' \
         c C \
+        fish Fish \
         go Go \
         ts TypeScript \
         tsx 'TypeScript JSX' \
         php PHP \
-        py Python
+        py Python \
+        zsh Zsh
 end
 
 complete \
