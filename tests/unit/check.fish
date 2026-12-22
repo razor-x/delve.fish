@@ -3,9 +3,9 @@ source (status dirname)/../helpers.fish; or exit 1
 functions --copy print_args pyright
 functions --copy print_args mago
 
-test_extension_errors check
-expect 1 '' 'usage: check *' check first second
-expect 2 '' 'check: checking .py files requires a filename' check -e py
-expect 0 'my file.py' '' check 'my file.py'
-expect 0 input '' check --extension .py input
-expect 0 'analyse|--stdin-input|/dev/stdin' '' check -e php
+test_filter_errors check checker
+@test 'check requires a filename for Python' "$(invoke check -e py)" = 'exit 2
+stderr: check: checking .py files requires a filename'
+@test 'check preserves spaces in filenames' "$(invoke check 'my file.py')" = 'my file.py'
+@test 'check accepts a dotted extension override' "$(invoke check --extension .py input)" = input
+@test 'check reads PHP from stdin' "$(invoke check -e php)" = 'analyse|--stdin-input|/dev/stdin'

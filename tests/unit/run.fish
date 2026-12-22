@@ -11,7 +11,11 @@ function python
     return 23
 end
 
-test_extension_errors run
-expect 0 'sample input' '' run -e py
-expect 23 'my file.py|two words|--flag' 'script error' run 'my file.py' 'two words' --flag
-expect 23 'source.unknown' 'script error' run --extension .py source.unknown
+test_extension_errors run runner
+@test 'run forwards stdin to the interpreter' "$(invoke run -e py)" = 'sample input'
+@test 'run forwards arguments, stderr and exit status' "$(invoke run 'my file.py' 'two words' --flag)" = 'my file.py|two words|--flag
+exit 23
+stderr: script error'
+@test 'run overrides the file extension' "$(invoke run --extension .py source.unknown)" = 'source.unknown
+exit 23
+stderr: script error'

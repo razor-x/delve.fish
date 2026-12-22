@@ -1,0 +1,3 @@
+set --prepend fish_function_path (path dirname (command -s fishtape.fish))
+set --query argv[1]; or set argv tests/unit/*.fish
+fishtape $argv

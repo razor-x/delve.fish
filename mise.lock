@@ -90,6 +90,39 @@ checksum_source = "mise-versions"
 url = "https://github.com/fish-shell/fish-shell/releases/download/4.9.3/fish-4.9.3.pkg"
 url_api = "https://api.github.com/repos/fish-shell/fish-shell/releases/assets/551147059"
 
+[[tools."http:fishtape"]]
+version = "4.1.1"
+backend = "http:fishtape"
+specifiers = ["4.1.1"]
+
+[tools."http:fishtape"."platforms.linux-arm64"]
+checksum = "sha256:c9c92c42ee816bbf5fab8b4c17a0ef3a35ceb774b983a07df0010d0ca3e143c0"
+url = "https://raw.githubusercontent.com/jorgebucaran/fishtape/4.1.1/functions/fishtape.fish"
+
+[tools."http:fishtape"."platforms.linux-arm64-musl"]
+checksum = "sha256:c9c92c42ee816bbf5fab8b4c17a0ef3a35ceb774b983a07df0010d0ca3e143c0"
+url = "https://raw.githubusercontent.com/jorgebucaran/fishtape/4.1.1/functions/fishtape.fish"
+
+[tools."http:fishtape"."platforms.linux-x64"]
+checksum = "sha256:c9c92c42ee816bbf5fab8b4c17a0ef3a35ceb774b983a07df0010d0ca3e143c0"
+url = "https://raw.githubusercontent.com/jorgebucaran/fishtape/4.1.1/functions/fishtape.fish"
+
+[tools."http:fishtape"."platforms.linux-x64-musl"]
+checksum = "sha256:c9c92c42ee816bbf5fab8b4c17a0ef3a35ceb774b983a07df0010d0ca3e143c0"
+url = "https://raw.githubusercontent.com/jorgebucaran/fishtape/4.1.1/functions/fishtape.fish"
+
+[tools."http:fishtape"."platforms.macos-arm64"]
+checksum = "sha256:c9c92c42ee816bbf5fab8b4c17a0ef3a35ceb774b983a07df0010d0ca3e143c0"
+url = "https://raw.githubusercontent.com/jorgebucaran/fishtape/4.1.1/functions/fishtape.fish"
+
+[tools."http:fishtape"."platforms.macos-x64"]
+checksum = "sha256:c9c92c42ee816bbf5fab8b4c17a0ef3a35ceb774b983a07df0010d0ca3e143c0"
+url = "https://raw.githubusercontent.com/jorgebucaran/fishtape/4.1.1/functions/fishtape.fish"
+
+[tools."http:fishtape"."platforms.windows-x64"]
+checksum = "sha256:c9c92c42ee816bbf5fab8b4c17a0ef3a35ceb774b983a07df0010d0ca3e143c0"
+url = "https://raw.githubusercontent.com/jorgebucaran/fishtape/4.1.1/functions/fishtape.fish"
+
 [[tools.tombi]]
 version = "1.12.1"
 backend = "aqua:tombi-toml/tombi"

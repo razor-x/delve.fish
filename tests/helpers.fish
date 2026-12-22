@@ -1,33 +1,19 @@
 set --prepend fish_function_path (path resolve (status dirname)/../functions)
-set --local workdir (mktemp -d)
-or exit 1
-
-function cleanup --on-event fish_exit --inherit-variable workdir
-    rm -rf -- "$workdir"
-end
-
-cd "$workdir"; or exit 1
+cd "$TMPDIR"; or exit 1
 echo 'sample input' >input
 touch 'my file.py' source.unknown
 
-function expect --argument-names expected_status expected_stdout stderr_pattern
-    set --erase argv[1..3]
+function invoke
     set --local PATH
-    $argv <input >stdout 2>stderr
-    set --local actual_status $status
-    set --local actual_stdout (string collect <stdout)
-    set --local actual_stderr (string collect <stderr)
-
-    if test $actual_status -eq $expected_status
-        and test "$actual_stdout" = "$expected_stdout"
-        and string match --quiet -- "$stderr_pattern" "$actual_stderr"
-        return 0
+    set --local --export LC_ALL C
+    $argv <input 2>stderr
+    set --local code $status
+    if test $code -ne 0
+        echo "exit $code"
     end
-
-    echo "Failed: "(string join ' ' -- (string escape -- $argv)) >&2
-    echo "Expected status $expected_status, stdout '$expected_stdout', stderr matching '$stderr_pattern'" >&2
-    echo "Got status $actual_status, stdout '$actual_stdout', stderr '$actual_stderr'" >&2
-    exit 1
+    if test -s stderr
+        echo "stderr: $(string collect <stderr)"
+    end
 end
 
 function print_args
@@ -35,14 +21,27 @@ function print_args
     return 0
 end
 
-function test_file_errors --argument-names cmd
-    expect 1 '' "$cmd: no file exists named missing.py" $cmd missing.py
-    expect 1 '' "$cmd: cannot *missing a file extension*" $cmd input
-    expect 2 '' "$cmd: no * available for .unknown files" $cmd source.unknown
+function test_file_errors --argument-names cmd tool
+    @test "$cmd rejects missing files" "$(invoke $cmd missing.py)" = "exit 1
+stderr: $cmd: no file exists named missing.py"
+    @test "$cmd rejects unsupported extensions" "$(invoke $cmd source.unknown)" = "exit 2
+stderr: $cmd: no $tool available for .unknown files"
 end
 
-function test_extension_errors --argument-names cmd
-    test_file_errors $cmd
-    expect 1 '' "usage: COMMAND | $cmd *" $cmd
-    expect 2 '' "*$cmd: -e:*" $cmd -e
+function test_extension_errors --argument-names cmd tool
+    test_file_errors $cmd $tool
+    @test "$cmd rejects files without an extension" "$(invoke $cmd input)" = "exit 1
+stderr: $cmd: cannot $cmd files missing a file extension: input
+use '$cmd -e EXT FILE' to $cmd this file"
+    @test "$cmd requires an extension for stdin" "$(invoke $cmd)" = "exit 1
+stderr: usage: COMMAND | $cmd (-e | --extension) EXT"
+    @test "$cmd requires a value for -e" "$(invoke $cmd -e)" = "exit 2
+stderr: $cmd: -e: option requires an argument"
+end
+
+function test_filter_errors --argument-names cmd tool
+    test_extension_errors $cmd $tool
+    @test "$cmd rejects multiple files" "$(invoke $cmd first second)" = "exit 1
+stderr: usage: $cmd [(-e | --extension) EXT] FILE
+       COMMAND | $cmd (-e | --extension) EXT"
 end

@@ -1,11 +1,12 @@
 [tools]
 biome = "2"
 fish = "4"
+"http:fishtape" = { version = "4.1.1", url = "https://raw.githubusercontent.com/jorgebucaran/fishtape/{{ version }}/functions/fishtape.fish" }
 tombi = "1"
 
 [tasks.test]
 description = "Run unit tests"
-run = 'for file in tests/unit/*.fish; do fish --no-config "$file" || exit 1; done'
+run = "fish --no-config tests/run.fish"
 
 [tasks.lint]
 description = "Check"

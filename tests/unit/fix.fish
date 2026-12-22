@@ -2,9 +2,9 @@ source (status dirname)/../helpers.fish; or exit 1
 
 functions --copy print_args ruff
 
-test_extension_errors fix
-expect 1 '' 'usage: fix *' fix first second
-expect 2 '' 'fix: fixing .go files requires a filename' fix -e go
-expect 0 'check|--fix|my file.py' '' fix 'my file.py'
-expect 0 'check|--fix|input' '' fix --extension py input
-expect 0 'check|--fix|--stdin-filename|tmp.py|-' '' fix -e .py
+test_filter_errors fix fixer
+@test 'fix requires a filename for Go' "$(invoke fix -e go)" = 'exit 2
+stderr: fix: fixing .go files requires a filename'
+@test 'fix preserves spaces in filenames' "$(invoke fix 'my file.py')" = 'check|--fix|my file.py'
+@test 'fix accepts an extension override' "$(invoke fix --extension py input)" = 'check|--fix|input'
+@test 'fix reads Python from stdin' "$(invoke fix -e .py)" = 'check|--fix|--stdin-filename|tmp.py|-'

@@ -177,11 +177,11 @@ Format code with
 $ mise run format
 ```
 
-Run all unit tests or just the tests for one command:
+Run all [Fishtape](https://github.com/jorgebucaran/fishtape) unit tests or just the tests for one command:
 
 ```
 $ mise run test
-$ mise exec -- fish --no-config tests/unit/format.fish
+$ mise run test tests/unit/format.fish
 ```
 
 The unit tests use stand-ins for external tools. To try the real tools,
