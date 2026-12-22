@@ -1,5 +1,18 @@
 source (status dirname)/../integration.fish; or exit 1
 
+function test_binary --argument-names fixture
+    set --local ext (path extension $fixture)
+    set --local file "$TMPDIR/main$ext"
+    cp "$fixture" "$file"; or exit 1
+    compile "$file"
+    @test "compile builds a $ext file" $status -eq 0
+    @test "compile produces an executable for $ext" -x "$TMPDIR/main"
+    @test "the compiled $ext program runs" "$("$TMPDIR/main")" = 'Hello, World!'
+    rm "$TMPDIR/main"; or exit 1
+end
+
+test_binary devel-world/c/main.c
+
 for fixture in devel-world/{javascript,typescript}/{,react/}index.*
     set --local ext (path extension $fixture)
     set --local file "$TMPDIR/index$ext"
