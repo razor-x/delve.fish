@@ -3,6 +3,7 @@
 Delve picks a tool by file extension so the same Fish commands work across languages.
 
 - When changing a command in `functions/`, keep its usage text, Fish completions in `completions/`, and `README.md` in sync.
+- In `README.md`, document how to use commands and what users can expect, not implementation details.
 - When adding file types or changing tools, update the support table in `README.md`.
 - In `devel-world/`, preserve the intentional formatting, lint, and type errors in `unformatted.*`, `unlinted.*`, and `unchecked.*`.
 

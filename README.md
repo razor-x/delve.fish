@@ -17,7 +17,6 @@ Run them from that directory with Delve loaded in Fish.
 For `format`, `lint`, `fix`, `check`, and `run`,
 use `-e EXT` or `--extension EXT` to override the file extension.
 When reading from stdin, provide the extension instead of a filename.
-`check` and `fix` need write access to the current directory when they create temporary files.
 
 ### `format`
 
@@ -47,12 +46,6 @@ fix python/unlinted.py
 fix -e go < go/unlinted.go
 ```
 
-For Go and PHP stdin, `fix` runs the linter on a single file in a temporary subdirectory of the current directory.
-Run it from the project so the linter can find its configuration.
-Delve prints the resulting source on stdout and diagnostics on stderr.
-For Go, `fix` preserves the exit status from `golangci-lint`,
-which can be 1 even after applying fixes.
-
 ### `check`
 
 Run a static analyzer or type checker on a file or stdin.
@@ -61,16 +54,6 @@ Run a static analyzer or type checker on a file or stdin.
 check python/unchecked.py
 check -e c < c/unchecked.c
 ```
-
-When piping code, run `check` from the directory where the source belongs.
-
-- C: `clang-check` looks for quoted headers in the current directory.
-  Pass a filename to use the project's compilation database.
-- Go: `go vet` checks one file in a temporary subdirectory of the current directory.
-  Run it inside the module so Go can resolve `internal` imports.
-- Python, TypeScript, and TSX: `check` creates a temporary file in the current directory so relative imports resolve there.
-  This requires a `mktemp` that accepts a suffix after the `X` placeholders, such as GNU `mktemp`.
-  As with a named file, `tsc` checks the file directly and ignores `tsconfig.json`.
 
 ### `compile`
 
