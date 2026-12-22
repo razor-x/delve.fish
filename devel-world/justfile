@@ -163,6 +163,7 @@ check_stdin:
     -check -e c < c/unchecked.c
     -check -e go < go/unchecked.go
     -check -e php < php/unchecked.php
+    -check -e py < python/unchecked.py
 
 serve:
     serve

@@ -65,17 +65,24 @@ function check \
     set --function stdin_extensions \
         .c \
         .go \
-        .php
+        .php \
+        .py
 
     if $use_stdin; and not contains "$extension" $stdin_extensions
         echo "check: checking $extension files requires a filename" >&2
         return 2
     end
 
-    if $use_stdin; and test "$extension" = .go
-        set --function tmp_dir (mktemp -d ./.delve.XXXXXXXXXX)
-        or return
-        set --function file "$tmp_dir/stdin.go"
+    if $use_stdin
+        switch "$extension"
+            case .go
+                set --function tmp_dir (mktemp -d ./.delve.XXXXXXXXXX)
+                or return
+                set --function file "$tmp_dir/stdin.go"
+            case .py
+                set --function file (mktemp "./delve_XXXXXXXXXX$extension")
+                or return
+        end
     end
 
     switch "$extension"
@@ -108,11 +115,13 @@ function check \
             return 2
     end
 
-    if set --query --function tmp_dir
+    if $use_stdin; and set --query --function file
         cat >"$file"; and $cmd
         set --function result $status
         rm -f -- "$file"
-        rmdir -- "$tmp_dir"
+        if set --query --function tmp_dir
+            rmdir -- "$tmp_dir"
+        end
         return $result
     end
 

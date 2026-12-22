@@ -40,6 +40,17 @@ set --local go_source 'package main; import "example.org/demo/internal/value"; v
 popd
 
 test_check devel-world/python/unchecked.py reportAssignmentType 1
+test_check_stdin devel-world/python/unchecked.py reportAssignmentType 1
+pushd "$TMPDIR"; or exit 1
+echo 'n = 42' >local.py
+echo '{"reportUnusedImport": "error"}' >pyrightconfig.json
+set --local output (echo 'from .local import n; value: int = n' | check -e py)
+@test 'check resolves relative Python imports' $status -eq 0
+set output (echo 'import os' | check -e py)
+@test 'check uses the local Pyright configuration' (string match -q '*reportUnusedImport*' $output) $status -eq 0
+@test 'check removes Python input after a type error' (count delve_*.py) -eq 0
+popd
+
 test_check devel-world/typescript/unchecked.ts TS2322 2
 test_check devel-world/typescript/react/unchecked.tsx TS2741 2
 

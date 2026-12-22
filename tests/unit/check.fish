@@ -9,8 +9,8 @@ function go
 end
 
 test_filter_errors check checker
-@test 'check requires a filename for Python' "$(invoke check -e py)" = 'exit 2
-stderr: check: checking .py files requires a filename'
+@test 'check gives Pyright a Python source file for stdin' (string match -q '*.py' (check -e py <input)) $status -eq 0
+@test 'check removes the Python source file' (count delve_*.py) -eq 0
 @test 'check preserves spaces in filenames' "$(invoke check 'my file.py')" = 'my file.py'
 @test 'check accepts a dotted extension override' "$(invoke check --extension .py input)" = input
 @test 'check reads C from stdin' "$(invoke check -e .c)" = '/dev/stdin|--|-x|c|-iquote|.'
