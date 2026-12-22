@@ -1,5 +1,9 @@
 source (status dirname)/../integration.fish; or exit 1
 
+test_lint devel-world/shell/unlinted.sh SC2154 1
+test_lint devel-world/shell/unlinted.sh SC2154 1 .bash
+test_lint devel-world/shell/unlinted.zsh SC1071 1
+
 test_lint devel-world/fish/unlinted.fish 'Missing end' 127
 
 test_lint devel-world/toml/unlinted.toml 'duplicate key: hello' 1

@@ -5,6 +5,7 @@ fish = "4"
 tombi = "1"
 
 [task_templates.integration.tools]
+shellcheck = "0"
 shfmt = "3"
 
 [tasks.test]
