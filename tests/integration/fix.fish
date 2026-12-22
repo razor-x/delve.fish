@@ -6,6 +6,13 @@ end
 
 test_rewrite fix devel-world/python/unlinted.py "$(tail -n +2 devel-world/python/unlinted.py)"
 
+set --local php "$TMPDIR/unlinted.php"
+cp devel-world/php/unlinted.php "$php"; or exit 1
+fix "$php" >/dev/null
+@test 'fix accepts a PHP file' $status -eq 0
+@test 'fix removes the constant PHP condition' (string match -q '*if (true)*' <"$php") $status -eq 1
+@test 'fix keeps the PHP statement' (string match -q '*Hello, World!*' <"$php") $status -eq 0
+
 set --local css "$TMPDIR/unlinted.css"
 cp devel-world/css/unlinted.css "$css"; or exit 1
 set --local diagnostics (fix "$css" 2>&1)

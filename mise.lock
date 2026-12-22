@@ -934,6 +934,77 @@ url = "https://raw.githubusercontent.com/jorgebucaran/fishtape/4.1.1/functions/f
 checksum = "sha256:c9c92c42ee816bbf5fab8b4c17a0ef3a35ceb774b983a07df0010d0ca3e143c0"
 url = "https://raw.githubusercontent.com/jorgebucaran/fishtape/4.1.1/functions/fishtape.fish"
 
+[[tools.mago]]
+version = "1.68.0"
+backend = "aqua:carthage-software/mago"
+specifiers = ["1"]
+
+[tools.mago."platforms.linux-arm64"]
+checksum = "sha256:01c31c8826c5d7252f34dae4407e124590c1abcef0da1df97935e9c60fe18e63"
+url = "https://github.com/carthage-software/mago/releases/download/1.68.0/mago-1.68.0-aarch64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/carthage-software/mago/releases/assets/907919490"
+provenance = "github-attestations"
+
+[tools.mago."platforms.linux-arm64-musl"]
+checksum = "sha256:d531977457be6b6234f5b87b356aea1f2fadc612e459e22e0bf9babdf61e5fe0"
+url = "https://github.com/carthage-software/mago/releases/download/1.68.0/mago-1.68.0-aarch64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/carthage-software/mago/releases/assets/907950716"
+provenance = "github-attestations"
+
+[tools.mago."platforms.linux-x64"]
+checksum = "sha256:106be107c064a55ad1687db1867923b1dba1471e69346edfec0cada634cccf28"
+url = "https://github.com/carthage-software/mago/releases/download/1.68.0/mago-1.68.0-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/carthage-software/mago/releases/assets/907970658"
+provenance = "github-attestations"
+
+[tools.mago."platforms.linux-x64-baseline"]
+checksum = "sha256:106be107c064a55ad1687db1867923b1dba1471e69346edfec0cada634cccf28"
+url = "https://github.com/carthage-software/mago/releases/download/1.68.0/mago-1.68.0-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/carthage-software/mago/releases/assets/907970658"
+provenance = "github-attestations"
+
+[tools.mago."platforms.linux-x64-musl"]
+checksum = "sha256:08039e2ebde5260214e4a4ab06576320ab2ef01cc5675594dad97f6ee088aaab"
+url = "https://github.com/carthage-software/mago/releases/download/1.68.0/mago-1.68.0-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/carthage-software/mago/releases/assets/907982427"
+provenance = "github-attestations"
+
+[tools.mago."platforms.linux-x64-musl-baseline"]
+checksum = "sha256:08039e2ebde5260214e4a4ab06576320ab2ef01cc5675594dad97f6ee088aaab"
+url = "https://github.com/carthage-software/mago/releases/download/1.68.0/mago-1.68.0-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/carthage-software/mago/releases/assets/907982427"
+provenance = "github-attestations"
+
+[tools.mago."platforms.macos-arm64"]
+checksum = "sha256:f4a85a212158dbe84209807aec92a116ffe92f2c2654a764ab1bb237d2f3e843"
+url = "https://github.com/carthage-software/mago/releases/download/1.68.0/mago-1.68.0-aarch64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/carthage-software/mago/releases/assets/908039269"
+provenance = "github-attestations"
+
+[tools.mago."platforms.macos-x64"]
+checksum = "sha256:4ccf19ce67a18d7ea2b51e486b4f2cb0fbb2706019e1ab47cd26e8978b7f7d90"
+url = "https://github.com/carthage-software/mago/releases/download/1.68.0/mago-1.68.0-x86_64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/carthage-software/mago/releases/assets/908011358"
+provenance = "github-attestations"
+
+[tools.mago."platforms.macos-x64-baseline"]
+checksum = "sha256:4ccf19ce67a18d7ea2b51e486b4f2cb0fbb2706019e1ab47cd26e8978b7f7d90"
+url = "https://github.com/carthage-software/mago/releases/download/1.68.0/mago-1.68.0-x86_64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/carthage-software/mago/releases/assets/908011358"
+provenance = "github-attestations"
+
+[tools.mago."platforms.windows-x64"]
+checksum = "sha256:fa57c0af99dde43ea2a9b5d27d748cef92040c2f2eaaf948f1f7b8a90235862b"
+url = "https://github.com/carthage-software/mago/releases/download/1.68.0/mago-1.68.0-x86_64-pc-windows-msvc.zip"
+url_api = "https://api.github.com/repos/carthage-software/mago/releases/assets/908033733"
+provenance = "github-attestations"
+
+[tools.mago."platforms.windows-x64-baseline"]
+checksum = "sha256:fa57c0af99dde43ea2a9b5d27d748cef92040c2f2eaaf948f1f7b8a90235862b"
+url = "https://github.com/carthage-software/mago/releases/download/1.68.0/mago-1.68.0-x86_64-pc-windows-msvc.zip"
+url_api = "https://api.github.com/repos/carthage-software/mago/releases/assets/908033733"
+provenance = "github-attestations"
+
 [[tools."pipx:bpython"]]
 version = "0.26"
 backend = "pipx:bpython"
