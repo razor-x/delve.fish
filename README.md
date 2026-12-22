@@ -4,9 +4,123 @@
 
 I am Delver. I know how format, lint, fix, check, compile, run all the code.
 
-## Description
+Delve gives you the same Fish commands across languages.
+It picks a tool from the file extension,
+so `format python/main.py` runs Ruff and `format go/main.go` runs `gofmt`.
+Only the tools you use need to be on your `PATH`.
 
-TODO
+## Commands
+
+The examples use files from the [devel-world playground](devel-world/).
+Run them from that directory with Delve loaded in Fish.
+
+For `format`, `lint`, `fix`, `check`, and `run`,
+use `-e EXT` or `--extension EXT` to override the file extension.
+When reading from stdin, provide the extension instead of a filename.
+
+### `format`
+
+Preview formatted code by reading from stdin,
+or pass a filename to edit it in place.
+
+```fish
+format -e py < python/unformatted.py
+format python/unformatted.py
+```
+
+### `lint`
+
+Report lint issues without changing the file.
+
+```fish
+lint python/unlinted.py
+```
+
+### `fix`
+
+Apply the linter's automatic fixes in place.
+Only CSS, JavaScript, JSX, TypeScript, TSX, Python, and Ruby support fixes from stdin.
+
+```fish
+fix python/unlinted.py
+```
+
+### `check`
+
+Run a static analyzer or type checker.
+Only PHP supports checks from stdin.
+
+```fish
+check python/unchecked.py
+```
+
+### `compile`
+
+Build an executable or browser bundle next to the source file.
+
+```fish
+compile c/main.c
+compile javascript/index.js
+```
+
+The first command creates `c/main`.
+Go follows the same naming convention.
+The second creates `javascript/index.dist.js` and `javascript/index.html`.
+TypeScript, JSX, and TSX produce the same pair of files.
+
+### `run`
+
+Run a program.
+Any arguments after the filename go to the program.
+
+```fish
+run python/main.py
+```
+
+### `repl`
+
+Start an interactive session by extension, or pass a file to load it first.
+For `.bash`, `.sh`, `.zsh`, `.clj`, and `.php`, pass only the extension.
+
+```fish
+repl py
+repl python/lib.py
+```
+
+### `serve`
+
+Serve files of any type from the current directory with Caddy.
+The default address is `:8080`.
+To listen only on the local machine, specify a loopback address:
+
+```fish
+serve --listen 127.0.0.1:8080
+```
+
+## Supported file types and required tools
+
+| Extension | `format` | `lint` | `fix` | `check` | `compile` | `run` | `repl` |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `.bash` | `shfmt` | `shellcheck` | - | - | - | `bash` | `bash` |
+| `.c` | `clang-format` | - | - | `clang-check` | `clang` | `clang` | - |
+| `.clj` | `cljfmt` | `clj-kondo` | - | - | - | - | `lein` |
+| `.css` | `biome` | `biome` | `biome` | - | - | - | - |
+| `.fish` | `fish_indent` | `fish` | - | - | - | `fish` | `fish` |
+| `.go` | `gofmt` | `golangci-lint` | `golangci-lint` | `go` | `go` | `go` | - |
+| `.graphql`, `.json`, `.jsonc` | `biome` | `biome` | - | - | - | - | - |
+| `.html` | `biome` | - | - | - | - | - | - |
+| `.js` | `biome` | `biome` | `biome` | - | `bun` | `bun` | `deno` |
+| `.jsx` | `biome` | `biome` | `biome` | - | `bun` | `bun` | - |
+| `.lua` | `stylua` | `selene` | - | - | - | `lua` | `lua` |
+| `.md` | `mdformat` | - | - | - | - | - | - |
+| `.php` | `mago` | `mago` | `mago` | `mago` | - | `php` | `php` |
+| `.py` | `ruff` | `ruff` | `ruff` | `pyright` | - | `python` | `bpython` |
+| `.rb` | `rubocop` | `rubocop` | `rubocop` | - | - | `ruby` | `pry` |
+| `.sh` | `shfmt` | `shellcheck` | - | - | - | `bash` | `sh` |
+| `.ts` | `biome` | `biome` | `biome` | `tsc` | `bun` | `bun` | `deno` |
+| `.tsx` | `biome` | `biome` | `biome` | `tsc` | `bun` | `bun` | - |
+| `.yaml`, `.yml` | `yq` | - | - | - | - | - | - |
+| `.zsh` | `shfmt` | `shellcheck` | - | - | - | `zsh` | `zsh` |
 
 ## Development and Testing
 
