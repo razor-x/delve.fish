@@ -62,32 +62,54 @@ function check \
         return 1
     end
 
+    set --function tmp_extensions \
+        .go \
+        .py \
+        .ts .tsx
+
+    if $use_stdin; and contains "$extension" $tmp_extensions
+        set --function use_tmp_file true
+    else
+        set --function use_tmp_file false
+    end
+
+    set --function tmp_options
     switch "$extension"
         case .c
             set --function cmd clang-check
+            if $use_stdin
+                set --append cmd /dev/stdin -- --language c -iquote .
+            end
         case .go
             set --function cmd go vet
+            set --append tmp_options --directory
         case .php
             set --function cmd mago analyse
+            if $use_stdin
+                set --append cmd --stdin-input /dev/stdin
+            end
         case .py
             set --function cmd pyright
-        case .ts .tsx
+        case .ts
             set --function cmd tsc --noEmit
-            if test "$extension" = .tsx
-                set --append cmd --jsx react-jsx --skipLibCheck
-            end
+        case .tsx
+            set --function cmd tsc --noEmit --jsx react-jsx --skipLibCheck
         case '*'
             echo "check: no checker available for $extension files" >&2
             return 2
     end
 
-    if $read_from_file
-        $cmd "$file"
-    else if test "$extension" = .c
-        $cmd /dev/stdin -- --language c -iquote .
-    else if test "$extension" = .php
-        $cmd --stdin-input /dev/stdin
-    else
-        __delve_with_stdin_file check "$extension" $cmd
+    if $use_tmp_file
+        set --function file "$(__delve_stdin_file $tmp_options "$extension")"
+        or return
+        cat >"$file"; and $cmd "$file"
+        set --function result "$status"
+        emit "delve_cleanup:$file"
+        return "$result"
     end
+
+    if $read_from_file
+        set --append cmd "$file"
+    end
+    $cmd
 end

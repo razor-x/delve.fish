@@ -62,32 +62,41 @@ function fix \
         return 1
     end
 
+    set --function tmp_extensions \
+        .go \
+        .php
+
+    if $use_stdin; and contains "$extension" $tmp_extensions
+        set --function use_tmp_file true
+    else
+        set --function use_tmp_file false
+    end
+
     # TODO: if $read_from_file but not $write_to_file don't --write
 
+    set --function tmp_options
     switch "$extension"
         case .go
             set --function cmd golangci-lint run --fix
+            set --append tmp_options --directory
+            set --function print_statuses 0 1
         case .js .jsx .ts .tsx .css
             set --function cmd biome lint --write
-            if $read_from_file
-                set --append cmd "$file"
-            else
+            if $use_stdin
                 set --append cmd --stdin-file-path "tmp.$extension"
             end
         case .php
             set --function cmd mago lint --fix
+            set --append tmp_options --directory
+            set --function print_statuses 0
         case .py
             set --function cmd ruff check --fix
-            if $read_from_file
-                set --append cmd "$file"
-            else
+            if $use_stdin
                 set --append cmd --stdin-filename tmp.py -
             end
         case .rb
             set --function cmd rubocop --enable-pending-cops --lint --autocorrect
-            if $read_from_file
-                set --append cmd "$file"
-            else
+            if $use_stdin
                 set --append cmd --stderr --stdin tmp.rb
             end
         case '*'
@@ -95,13 +104,24 @@ function fix \
             return 2
     end
 
-    if contains "$extension" .go .php
-        if $use_stdin
-            __delve_with_stdin_file fix "$extension" $cmd
-            return
+    if $use_tmp_file
+        set --function file "$(__delve_stdin_file $tmp_options "$extension")"
+        or return
+        cat >"$file"
+        set --function result "$status"
+        if test "$result" -eq 0
+            $cmd "$file" >&2
+            set result "$status"
+            if contains "$result" $print_statuses
+                cat "$file"; or set result "$status"
+            end
         end
-        set --append cmd "$file"
+        emit "delve_cleanup:$file"
+        return "$result"
     end
 
+    if $read_from_file
+        set --append cmd "$file"
+    end
     $cmd
 end

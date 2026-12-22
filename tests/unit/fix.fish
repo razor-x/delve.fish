@@ -27,3 +27,13 @@ set --local output (fix --extension go <input 2>stderr)
 @test 'fix preserves spaces in filenames' "$(invoke fix 'my file.py')" = 'check|--fix|my file.py'
 @test 'fix accepts an extension override' "$(invoke fix --extension py input)" = 'check|--fix|input'
 @test 'fix reads Python from stdin' "$(invoke fix --extension .py)" = 'check|--fix|--stdin-filename|tmp.py|-'
+
+function cat
+    echo incomplete
+    return 1
+end
+fix --extension go <input >stdout 2>stderr
+@test 'fix returns the stdin copy failure' "$status" -eq 1
+@test 'fix skips golangci-lint when copying stdin fails' ! -s stderr
+@test 'fix prints no incomplete Go source' ! -s stdout
+@test 'fix removes the incomplete Go input' (count .delve.*) -eq 0
