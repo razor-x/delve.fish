@@ -1,5 +1,9 @@
 source (status dirname)/../helpers.fish; or exit 1
 
+functions --copy print_args bash
+functions --copy print_args node
+functions --copy print_args luac
+functions --copy print_args ruby
 functions --copy print_args clang-check
 functions --copy print_args fish
 functions --copy print_args zsh
@@ -12,6 +16,12 @@ function go
 end
 
 test_filter_errors check checker
+@test 'check parses Bash files' "$(invoke check --extension bash input)" = '-o|noexec|--|input'
+@test 'check uses Bash for sh stdin' "$(invoke check --extension sh)" = '-o|noexec|--'
+@test 'check parses JavaScript files' "$(invoke check --extension js input)" = '--check|--|input'
+@test 'check parses Lua files' "$(invoke check --extension lua input)" = '-p|--|input'
+@test 'check reads Lua from stdin' "$(invoke check --extension lua)" = '-p|--|-'
+@test 'check parses Ruby files' "$(invoke check --extension rb input)" = '-c|--|input'
 @test 'check gives Pyright a Python source file for stdin' (string match --quiet '*.py' (check --extension py <input)) "$status" -eq 0
 @test 'check removes the Python source file' (count delve_*.py) -eq 0
 @test 'check uses tsc without emitting JavaScript for stdin' (string match --quiet -- '--noEmit|*.ts' (check --extension ts <input)) "$status" -eq 0

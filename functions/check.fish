@@ -75,6 +75,8 @@ function check \
 
     set --function tmp_options
     switch "$extension"
+        case .bash .sh
+            set --function cmd bash -o noexec --
         case .c
             set --function cmd clang-check
             if $use_stdin
@@ -85,6 +87,13 @@ function check \
         case .go
             set --function cmd go vet
             set --append tmp_options --directory
+        case .js
+            set --function cmd node --check --
+        case .lua
+            set --function cmd luac -p --
+            if $use_stdin
+                set --append cmd -
+            end
         case .php
             set --function cmd mago analyse
             if $use_stdin
@@ -92,6 +101,8 @@ function check \
             end
         case .py
             set --function cmd pyright
+        case .rb
+            set --function cmd ruby -c --
         case .ts
             set --function cmd tsc --noEmit
         case .tsx

@@ -224,8 +224,11 @@ recheck:
     check c/main.c
     check fish/main.fish
     check fish/lib.fish
+    check shell/main.sh
     check shell/main.zsh
     check go/main.go
+    check javascript/main.js
+    check lua/main.lua
     check php/main.php
     check php/lib.php
     check python/main.py

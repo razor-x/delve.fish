@@ -3,12 +3,15 @@
 Delve picks a tool by file extension so the same Fish commands work across languages.
 
 - When changing a command in `functions/`, keep its usage text, Fish completions in `completions/`, and `README.md` in sync.
-- In `README.md`, document how to use commands and what users can expect, not implementation details.
 - When adding file types or changing tools, update the support table in `README.md`.
+  Keep command descriptions focused on usage and results.
+  Leave out implementation details and lists of supported languages or tools.
 - In `devel-world/`, preserve the intentional formatting, lint, and type errors in `unformatted.*`, `unlinted.*`, and `unchecked.*`.
 
 ## Conventions
 
+- Follow semantic-release's Angular commit conventions: `feat: ...` for features, `fix: ...` for bug fixes, and `docs: ...` for documentation.
+  Describe breaking changes in a `BREAKING CHANGE:` footer.
 - Use full `--long` CLI flags in project code, tests, and recipes when available, except when testing a short alias.
 - Use `-e` in CLI hints and README examples and show both `-e` and `--extension` in usage text.
 - Preserve the upstream template's contributing instructions and GitHub Actions workflows when applying project conventions.
