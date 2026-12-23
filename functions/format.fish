@@ -123,6 +123,7 @@ function format \
                     --jsx-quote-style=single \
                     --semicolons=as-needed \
                     --javascript-formatter-quote-style=single \
+                    --yaml-formatter-quote-style=single \
                     --html-formatter-enabled=true
             end
             if $write_to_file
