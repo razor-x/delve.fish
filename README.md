@@ -161,7 +161,6 @@ fix -e go < go/unlinted.go
 ### `check`
 
 Run a syntax checker, type checker, or static analyzer on a file or stdin.
-For Fish and Zsh, `check` parses the script without running it.
 
 ```fish
 check python/unchecked.py
@@ -215,7 +214,7 @@ serve --listen 127.0.0.1:8080
 
 | Extension | `format` | `lint` | `fix` | `check` | `compile` | `run` | `repl` |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `.bash` | `shfmt` | `shellcheck` | - | - | - | `bash` | `bash` |
+| `.bash` | `shfmt` | `shellcheck` | - | `bash` | - | `bash` | `bash` |
 | `.c` | `clang-format` | - | - | `clang-check` | `clang` | `clang` | - |
 | `.clj` | `cljfmt` | `clj-kondo` | - | - | - | - | `lein` |
 | `.css` | `biome` | `biome` | `biome` | - | - | - | - |
@@ -223,14 +222,14 @@ serve --listen 127.0.0.1:8080
 | `.go` | `gofmt` | `golangci-lint` | `golangci-lint` | `go` | `go` | `go` | - |
 | `.graphql`, `.json`, `.jsonc` | `biome` | `biome` | - | - | - | - | - |
 | `.html` | `biome` | - | - | - | - | - | - |
-| `.js` | `biome` | `biome` | `biome` | - | `bun` | `bun` | `deno` |
+| `.js` | `biome` | `biome` | `biome` | `node` | `bun` | `bun` | `deno` |
 | `.jsx` | `biome` | `biome` | `biome` | - | `bun` | `bun` | - |
-| `.lua` | `stylua` | `selene` | - | - | - | `lua` | `lua` |
+| `.lua` | `stylua` | `selene` | - | `luac` | - | `lua` | `lua` |
 | `.md` | `mdformat` | - | - | - | - | - | - |
 | `.php` | `mago` | `mago` | `mago` | `mago` | - | `php` | `php` |
 | `.py` | `ruff` | `ruff` | `ruff` | `pyright` | - | `python` | `bpython` |
-| `.rb` | `rubocop` | `rubocop` | `rubocop` | - | - | `ruby` | `pry` |
-| `.sh` | `shfmt` | `shellcheck` | - | - | - | `bash` | `sh` |
+| `.rb` | `rubocop` | `rubocop` | `rubocop` | `ruby` | - | `ruby` | `pry` |
+| `.sh` | `shfmt` | `shellcheck` | - | `bash` | - | `bash` | `sh` |
 | `.toml` | `tombi` | `tombi` | - | - | - | - | - |
 | `.ts` | `biome` | `biome` | `biome` | `tsc` | `bun` | `bun` | `deno` |
 | `.tsx` | `biome` | `biome` | `biome` | `tsc` | `bun` | `bun` | - |

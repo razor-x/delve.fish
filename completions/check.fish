@@ -3,13 +3,18 @@ function __fish_complete_check_files
         (string replace --regex '\.$' '' -- (commandline --cut-at-cursor --current-token))
 
     for file in \
+        "$token"*.bash \
         "$token"*.c \
         "$token"*.fish \
         "$token"*.go \
+        "$token"*.js \
+        "$token"*.lua \
         "$token"*.ts \
         "$token"*.tsx \
         "$token"*.php \
         "$token"*.py \
+        "$token"*.rb \
+        "$token"*.sh \
         "$token"*.zsh \
         "$token"*/
         if test -e "$file"
@@ -20,13 +25,18 @@ end
 
 function __fish_complete_check_extensions
     printf '%s\t%s\n' \
+        bash Bash \
         c C \
         fish Fish \
         go Go \
+        js JavaScript \
+        lua Lua \
         ts TypeScript \
         tsx 'TypeScript JSX' \
         php PHP \
         py Python \
+        rb Ruby \
+        sh Shell \
         zsh Zsh
 end
 

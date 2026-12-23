@@ -26,8 +26,16 @@ end
 
 test_check devel-world/fish/unchecked.fish 'Missing end' 127
 test_check devel-world/shell/unchecked.zsh 'parse error' 1
-for ext in fish zsh
-    @test "check parses $ext stdin without running it" (echo 'exit 23' | check --extension "$ext") "$status" -eq 0
+for ext in bash sh js lua rb
+    set --local fixture "$TMPDIR/unchecked.$ext"
+    echo '(' >"$fixture"
+    @test "check rejects invalid $ext files" (check "$fixture" &>/dev/null) "$status" -ne 0
+    @test "check rejects invalid $ext stdin" (check --extension "$ext" <"$fixture" &>/dev/null) "$status" -ne 0
+end
+@test 'check parses JavaScript without running it' (echo 'process.exit(23)' | check --extension js) "$status" -eq 0
+@test 'check parses Lua without running it' (echo 'os.exit(23)' | check --extension lua) "$status" -eq 0
+for ext in bash fish rb sh zsh
+    @test "check parses $ext stdin without running it" (echo 'exit 23' | check --extension "$ext" >/dev/null) "$status" -eq 0
 end
 @test 'check accepts valid Fish syntax' (check devel-world/fish/main.fish) "$status" -eq 0
 @test 'check accepts Zsh parameter expansion in files' (check devel-world/shell/unformatted.zsh) "$status" -eq 0
