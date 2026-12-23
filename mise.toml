@@ -36,7 +36,6 @@ rumdl = "0"
 shellcheck = "0"
 shfmt = "3"
 stylua = "2"
-yq = "4"
 
 [tasks.build]
 description = "Package the executable, functions, and completions"

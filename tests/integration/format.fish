@@ -44,8 +44,8 @@ for lang in javascript typescript
 end
 
 for ext in .yaml .yml
-    test_rewrite format devel-world/yaml/unformatted.yaml '---
-hello: World' "$ext"
+    test_rewrite format devel-world/yaml/unformatted.yaml "---
+hello: 'World'" "$ext"
 end
 
 for ext in .json .jsonc

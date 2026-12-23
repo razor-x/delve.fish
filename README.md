@@ -233,7 +233,7 @@ serve --listen 127.0.0.1:8080
 | `.toml` | `tombi` | `tombi` | - | - | - | - | - |
 | `.ts` | `biome` | `biome` | `biome` | `tsc` | `bun` | `bun` | `deno` |
 | `.tsx` | `biome` | `biome` | `biome` | `tsc` | `bun` | `bun` | - |
-| `.yaml`, `.yml` | `yq` | - | - | - | - | - | - |
+| `.yaml`, `.yml` | `biome` | - | - | - | - | - | - |
 | `.zsh` | `shfmt` | - | - | `zsh` | - | `zsh` | `zsh` |
 
 ## Development and Testing
