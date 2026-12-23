@@ -3308,7 +3308,7 @@ conda_deps = [
 [[tools.deno]]
 version = "2.9.9"
 backend = "core:deno"
-specifiers = ["2"]
+specifiers = ["2.9.9"]
 
 [tools.deno."platforms.linux-arm64"]
 checksum = "sha256:30dea419548c4eb5c361b4fe4476332f65a8213518af757a316d1e902b413f44"
