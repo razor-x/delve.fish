@@ -10,9 +10,6 @@ on:
 permissions:
   contents: read
 
-env:
-  MISE_LOCKED: "1"
-
 jobs:
   commit:
     name: Format code

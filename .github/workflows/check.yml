@@ -12,9 +12,6 @@ on:
 permissions:
   contents: read
 
-env:
-  MISE_LOCKED: "1"
-
 jobs:
   build:
     name: Build
@@ -50,7 +47,7 @@ jobs:
       - name: Setup
         uses: $/.github/actions/setup
       - name: Test
-        run: mise run test
+        run: mise run --locked test
   lint:
     name: Lint
     runs-on: ubuntu-latest
