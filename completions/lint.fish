@@ -17,6 +17,7 @@ function __fish_complete_lint_files
         "$token"*.graphql \
         "$token"*.toml \
         "$token"*.lua \
+        "$token"*.md \
         "$token"*.php \
         "$token"*.py \
         "$token"*.rb \
@@ -43,6 +44,7 @@ function __fish_complete_lint_extensions
         graphql GraphQL \
         toml TOML \
         lua Lua \
+        md Markdown \
         php PHP \
         py Python \
         rb Ruby

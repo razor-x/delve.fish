@@ -3,18 +3,19 @@ set --prepend fish_function_path (path resolve functions)
 function test_rewrite --argument-names cmd fixture expected ext
     set --query argv[4]; or set ext (path extension "$fixture")
     set --function file "$TMPDIR/input$ext"
+    set fixture (path resolve "$fixture")
     cp "$fixture" "$file"; or exit 1
 
     pushd "$TMPDIR"; or exit 1
     set --function output "$("$cmd" --extension "$ext" <"$file")"
     @test "$cmd accepts $ext on stdin" "$status" -eq 0
     @test "$cmd writes rewritten $ext to stdout" "$output" = "$expected"
-    popd
     @test "$cmd leaves the $ext input unchanged in stdin mode" (cmp --silent "$fixture" "$file") "$status" -eq 0
 
     "$cmd" "$file" >/dev/null
     @test "$cmd accepts a $ext file" "$status" -eq 0
     @test "$cmd rewrites $ext in place" "$(string collect <"$file")" = "$expected"
+    popd
 end
 
 function test_lint --argument-names fixture diagnostic code ext

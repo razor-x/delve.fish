@@ -4,6 +4,10 @@ for fixture in devel-world/{javascript,typescript}/{,react/}unlinted.*
     test_rewrite fix "$fixture" "$(string replace '!!x' x <"$fixture")"
 end
 
+test_rewrite fix devel-world/markdown/unlinted.md '# Greeting
+
+Hello, World!'
+
 test_rewrite fix devel-world/python/unlinted.py "$(tail --lines=+2 devel-world/python/unlinted.py)"
 
 test_rewrite fix devel-world/ruby/unlinted.rb 'def hello_world

@@ -225,7 +225,7 @@ serve --listen 127.0.0.1:8080
 | `.js` | `biome` | `biome` | `biome` | `node` | `bun` | `bun` | `deno` |
 | `.jsx` | `biome` | `biome` | `biome` | - | `bun` | `bun` | - |
 | `.lua` | `stylua` | `selene` | - | `luac` | - | `lua` | `lua` |
-| `.md` | `mdformat` | - | - | - | - | - | - |
+| `.md` | `rumdl` | `rumdl` | `rumdl` | - | - | - | - |
 | `.php` | `mago` | `mago` | `mago` | `mago` | - | `php` | `php` |
 | `.py` | `ruff` | `ruff` | `ruff` | `pyright` | - | `python` | `bpython` |
 | `.rb` | `rubocop` | `rubocop` | `rubocop` | `ruby` | - | `ruby` | `pry` |

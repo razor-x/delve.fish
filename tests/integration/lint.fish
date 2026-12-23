@@ -6,6 +6,7 @@ test_lint devel-world/shell/unlinted.sh SC2154 1 .bash
 test_lint devel-world/clojure/unlinted.clj 'inline def' 2
 test_lint devel-world/go/unlinted.go S1038 1
 test_lint devel-world/lua/unlinted.lua unused_variable 1
+test_lint devel-world/markdown/unlinted.md MD022 1
 test_lint devel-world/php/unlinted.php block-statement 0
 test_lint devel-world/python/unlinted.py F401 1
 test_lint devel-world/ruby/unlinted.rb Lint/UselessAssignment 1

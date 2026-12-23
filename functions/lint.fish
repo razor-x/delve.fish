@@ -106,6 +106,11 @@ function lint \
             if $use_stdin
                 set --append cmd -
             end
+        case .md
+            set --function cmd rumdl check --
+            if $use_stdin
+                set --append cmd -
+            end
         case .php
             set --function cmd mago lint
             if $use_stdin

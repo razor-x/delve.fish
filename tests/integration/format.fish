@@ -27,7 +27,7 @@ test_rewrite format devel-world/lua/unformatted.lua 'function hello_world()
 	print("Hello, World!")
 end'
 
-test_rewrite format devel-world/markdown/unformatted.md '# Hello, World!'
+test_rewrite format devel-world/markdown/unformatted.md '# Hello, World'
 
 test_rewrite format devel-world/php/unformatted.php "$(string collect <devel-world/php/lib.php)"
 test_rewrite format devel-world/python/unformatted.py "$(string collect <devel-world/python/lib.py)"

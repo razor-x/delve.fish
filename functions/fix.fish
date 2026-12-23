@@ -85,6 +85,11 @@ function fix \
             if $use_stdin
                 set --append cmd --stdin-file-path "tmp.$extension"
             end
+        case .md
+            set --function cmd rumdl check --fix --
+            if $use_stdin
+                set --append cmd -
+            end
         case .php
             set --function cmd mago lint --fix
             set --append tmp_options --directory

@@ -9,6 +9,7 @@ function __fish_complete_fix_files
         "$token"*.ts \
         "$token"*.tsx \
         "$token"*.css \
+        "$token"*.md \
         "$token"*.php \
         "$token"*.py \
         "$token"*.rb \
@@ -27,6 +28,7 @@ function __fish_complete_fix_extensions
         ts TypeScript \
         tsx 'TypeScript JSX' \
         css CSS \
+        md Markdown \
         php PHP \
         py Python \
         rb Ruby

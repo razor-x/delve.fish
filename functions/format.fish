@@ -134,7 +134,7 @@ function format \
                 set --append cmd --stdin-file-path "tmp.$extension"
             end
         case .md
-            set --function cmd mdformat
+            set --function cmd rumdl fmt --silent --
             if $read_from_file
                 set --append cmd "$file"
             else

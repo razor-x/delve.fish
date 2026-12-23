@@ -13,6 +13,7 @@ fix:
     -fix go/unlinted.go
     -fix javascript/unlinted.js
     -fix javascript/react/unlinted.jsx
+    -fix markdown/unlinted.md
     -fix php/unlinted.php
     -fix python/unlinted.py
     -fix ruby/unlinted.rb
@@ -24,6 +25,7 @@ fix_stdin:
     -fix --extension go < go/unlinted.go
     -fix --extension js < javascript/unlinted.js
     -fix --extension jsx < javascript/react/unlinted.jsx
+    -fix --extension md < markdown/unlinted.md
     -fix --extension php < php/unlinted.php
     -fix --extension py < python/unlinted.py
     -fix --extension rb < ruby/unlinted.rb
@@ -86,6 +88,7 @@ lint:
     -lint javascript/react/unlinted.jsx
     -lint json/unlinted.json
     -lint lua/unlinted.py
+    -lint markdown/unlinted.md
     -lint php/unlinted.php
     -lint python/unlinted.py
     -lint ruby/unlinted.rb
@@ -103,6 +106,7 @@ lint_stdin:
     -cat javascript/react/unlinted.jsx | lint --extension jsx
     -cat json/unlinted.json | lint --extension json
     -cat lua/unlinted.lua | lint --extension lua
+    -lint --extension md < markdown/unlinted.md
     -cat php/unlinted.php | lint --extension php
     -cat python/unlinted.py | lint --extension py
     -cat ruby/unlinted.rb | lint --extension rb
@@ -203,6 +207,7 @@ reset:
         javascript/react/unlinted.jsx \
         json/unformatted.json \
         markdown/unformatted.md \
+        markdown/unlinted.md \
         php/unformatted.php \
         php/unlinted.php \
         python/unformatted.py \
