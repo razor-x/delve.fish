@@ -47,7 +47,7 @@ jobs:
       - name: Setup
         uses: $/.github/actions/setup
       - name: Test
-        run: mise run test
+        run: mise run --locked test
   lint:
     name: Lint
     runs-on: ubuntu-latest
