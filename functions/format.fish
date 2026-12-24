@@ -114,7 +114,7 @@ function format \
             if $read_from_file
                 set --append cmd "$file"
             end
-        case .js .jsx .ts .tsx .json .jsonc .html .css .graphql
+        case .js .jsx .ts .tsx .json .jsonc .html .css .graphql .yaml .yml
             set --function cmd biome format
             if not biome rage 2>/dev/null \
                     | string match --quiet '*Status:*Loaded successfully*'
@@ -146,11 +146,6 @@ function format \
                 set --append cmd "$file"
             else
                 set --append cmd -
-            end
-        case .yaml .yml
-            set --function cmd yq --prettyPrint
-            if $read_from_file
-                set --append cmd --inplace "$file"
             end
         case .lua
             set --function cmd stylua
