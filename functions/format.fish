@@ -134,12 +134,7 @@ function format \
                 set --append cmd --stdin-file-path "tmp.$extension"
             end
         case .md
-            set --function cmd rumdl fmt --silent --
-            if $read_from_file
-                set --append cmd "$file"
-            else
-                set --append cmd -
-            end
+            set --function cmd __delve_format_markdown $argv
         case .toml
             set --function cmd tombi format
             if $read_from_file

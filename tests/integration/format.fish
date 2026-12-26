@@ -29,6 +29,40 @@ end'
 
 test_rewrite format devel-world/markdown/unformatted.md '# Hello, World'
 
+echo '[global]
+disable = ["MD018"]' >"$TMPDIR/.rumdl.toml"
+echo '#Example
+
+```python
+x=1
+```
+
+```fish
+if true
+echo hello
+end
+```
+
+```unknown
+x=1
+```' >"$TMPDIR/fences.md"
+test_rewrite format "$TMPDIR/fences.md" '#Example
+
+```python
+x = 1
+```
+
+```fish
+if true
+    echo hello
+end
+```
+
+```unknown
+x=1
+```'
+rm -- "$TMPDIR/.rumdl.toml"
+
 test_rewrite format devel-world/php/unformatted.php "$(string collect <devel-world/php/lib.php)"
 test_rewrite format devel-world/python/unformatted.py "$(string collect <devel-world/python/lib.py)"
 

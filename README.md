@@ -135,6 +135,10 @@ When reading from stdin, provide the extension instead of a filename.
 Preview formatted code by reading from stdin,
 or pass a filename to edit it in place.
 
+In Markdown, Delve also formats fenced code blocks tagged with a supported file extension
+or a language name such as `python` or `javascript`.
+Delve leaves the contents of unrecognized and untagged blocks unchanged.
+
 ```fish
 format -e py < python/unformatted.py
 format python/unformatted.py
